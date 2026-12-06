@@ -2,7 +2,12 @@
 
 ## Unreleased
 
+## 0.1.12
+
+- Update Retail compatibility to 12.1.7.
 - Show the current level and listed quest minimum for low-level share targets on Retail and Forever. The optional **View → Hide quests with low-level share targets** filter hides quests only when every possible recipient is below the listed minimum and there are no other differences to show. Quests reappear automatically when a recipient reaches that level. **Share** stays available on visible quests; WoW makes the final eligibility check.
+- Hide the scrollbar when there are no quest rows.
+- Refactor party synchronization into separate modules for sending updates, tracking peers, and encoding snapshots, without changing the wire protocol.
 
 ## 0.1.11
 
