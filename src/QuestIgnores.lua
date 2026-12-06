@@ -255,7 +255,12 @@ function Ignores:filter(groups, indices, roster, myself)
 		if not entry then
 			result[#result + 1] = group
 		elseif not entry.whole then
-			local filtered = { questID = group.questID, title = group.title, differences = {} }
+			local filtered = {
+				questID = group.questID,
+				title = group.title,
+				differences = {},
+				shareLevelLimited = group.shareLevelLimited,
+			}
 			for _, difference in ipairs(group.differences) do
 				local index = indices[difference]
 				local key = index == 0 and myself or (roster[index] and roster[index].key)

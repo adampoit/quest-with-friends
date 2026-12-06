@@ -851,6 +851,50 @@ describe("Quest With Friends panel", function()
 		assert.are.equal("View", panel.filter.text)
 	end)
 
+	it("shows listed minimums beside missing players and provides a level filter", function()
+		loadPanel()
+		local filtered, shared = false, nil
+		local data = group(42)
+		data.shareQuestID, data.shareLevelLimited = 42, true
+		data.differences[1].shareLevel, data.differences[1].shareMinimumLevel = 19, 20
+		local function show()
+			QuestWithFriends.Panel.show(
+				filtered and {} or { data },
+				true,
+				true,
+				nil,
+				function(id)
+					shared = id
+				end,
+				nil,
+				{
+					hideLowLevel = filtered,
+					levelHidden = filtered and 1 or 0,
+					toggleLowLevel = function()
+						filtered = not filtered
+						show()
+					end,
+				}
+			)
+		end
+		show()
+		assert.are.equal("Julia: Missing · Level 19 (min. 20)", fontStrings[5].text)
+		local row = fontStrings[4]
+		assert.is_true(row.shareButton.enabled)
+		row.shareButton.OnClick()
+		assert.are.equal(42, shared)
+		row.toggleButton.OnClick()
+		assert.are.equal("1 below listed level", row.toggleButton.summary.text)
+		panel.filter:OpenMenu()
+		local checkbox = panel.filter.entries[4]
+		assert.are.equal("Hide quests with low-level share targets", checkbox.text)
+		assert.is_false(checkbox.isSelected())
+		checkbox.responder()
+		assert.is_true(panel.filter.entries[4].isSelected())
+		assert.are.equal("Current zone · Standard quests · 1 hidden by level", panel.scope.text)
+		assert.are.equal("Party in sync", panel.status.text)
+	end)
+
 	it("offers exclusive Smart and Title A–Z sort choices and redraws the selection", function()
 		loadPanel()
 		local mode = "smart"

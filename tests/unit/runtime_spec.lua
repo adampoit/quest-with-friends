@@ -8,6 +8,9 @@ describe("Quest With Friends party sync", function()
 	local registeredEvents, originalDiagnostics, originalPrint
 	local diagnosticGlobals = {
 		"UnitIsPlayer",
+		"UnitLevel",
+		"issecretvalue",
+		"C_QuestSession",
 		"QuestMapQuestOptions_AbandonQuest",
 		"GetTime",
 		"InCombatLockdown",
@@ -257,7 +260,7 @@ describe("Quest With Friends party sync", function()
 		assert(batches ~= nil or #timers == 0, "Transport did not settle")
 	end
 
-	local function receiveSnapshot(quests, serial)
+	local function receiveSnapshot(quests, serial, sender)
 		local payload = QuestWithFriends.SnapshotCodec.encode(quests)
 		local total = math.ceil(#payload / 220)
 		for part = 1, total do
@@ -273,10 +276,129 @@ describe("Quest With Friends party sync", function()
 					.. ":"
 					.. payload:sub((part - 1) * 220 + 1, part * 220),
 				"PARTY",
-				"Julia-Realm"
+				sender or "Julia-Realm"
 			)
 		end
 	end
+
+	it(
+		"keeps Share available for a low-level target and restores filtered quests on level-up without syncing",
+		function()
+			assert(loadfile("src/QuestMinimumLevels.lua"))()
+			local level = 6
+			_G.UnitLevel = function(unit)
+				assert.are.equal("party1", unit)
+				return level
+			end
+			entries = { { questID = 2, title = "Sharptalon's Claw" } }
+			pushable[2] = true
+			fire("PLAYER_ENTERING_WORLD")
+			flush()
+			receiveSnapshot({}, 1)
+			flush()
+			assert.is_true(registeredEvents.UNIT_LEVEL)
+			assert.is_false(view.filters.hideLowLevel)
+			assert.is_true(view.groups[1].shareLevelLimited)
+			assert.are.equal(2, view.groups[1].shareQuestID)
+			assert.are.equal(6, view.groups[1].differences[1].shareLevel)
+			assert.are.equal(7, view.groups[1].differences[1].shareMinimumLevel)
+			view.share(2)
+			assert.same({ 1 }, pushed)
+			view.filters.toggleLowLevel()
+			assert.is_true(QuestWithFriendsDB.hideLowLevelQuests)
+			assert.are.equal(1, view.filters.levelHidden)
+			assert.same({}, view.groups)
+			assert.is_false(view.presentation.hasDifferences)
+			local sent = #messages
+			level = 7
+			fire("UNIT_LEVEL", "party1")
+			flush()
+			assert.are.equal(sent, #messages)
+			assert.are.equal(0, view.filters.levelHidden)
+			assert.are.equal(2, view.groups[1].shareQuestID)
+			assert.is_nil(view.groups[1].differences[1].shareMinimumLevel)
+			fire("ADDON_LOADED", "QuestWithFriends")
+			assert.is_true(QuestWithFriendsDB.hideLowLevelQuests)
+		end
+	)
+
+	it("does not suppress quests for unknown, offline, secret, or Party Sync targets", function()
+		local level, online, synced = 6, true, false
+		_G.UnitLevel = function()
+			return level
+		end
+		_G.UnitIsConnected = function()
+			return online
+		end
+		_G.C_QuestSession = {
+			Exists = function()
+				return synced
+			end,
+		}
+		_G.issecretvalue = function(value)
+			return value == 5
+		end
+		assert(loadfile("src/QuestMinimumLevels.lua"))()
+		assert(loadfile("src/QuestWithFriends.lua"))()
+		entries = { { questID = 2, title = "Sharptalon's Claw" } }
+		pushable[2] = true
+		fire("PLAYER_ENTERING_WORLD")
+		flush()
+		receiveSnapshot({}, 1)
+		view.filters.toggleLowLevel()
+		assert.are.equal(1, view.filters.levelHidden)
+		for _, unreadable in ipairs({ -1, 5 }) do
+			level = unreadable
+			fire("UNIT_LEVEL", "party1")
+			assert.are.equal(0, view.filters.levelHidden)
+			assert.is_nil(view.groups[1].shareLevelLimited)
+		end
+		level, synced = 6, true
+		assert.is_true(registeredEvents.QUEST_SESSION_JOINED)
+		fire("QUEST_SESSION_JOINED")
+		assert.are.equal(0, view.filters.levelHidden)
+		synced = false
+		fire("QUEST_SESSION_LEFT")
+		assert.are.equal(1, view.filters.levelHidden)
+		online = false
+		fire("UNIT_CONNECTION", "party1")
+		assert.are.equal(0, view.filters.levelHidden)
+		assert.are.equal("offline", view.notices[1].reason)
+		assert.is_nil(view.groups[1].shareLevelLimited)
+	end)
+
+	it("does not hide a quest while another online recipient has unknown or sufficient eligibility", function()
+		_G.UnitExists = function(unit)
+			return unit == "party1" or unit == "party2"
+		end
+		_G.UnitFullName = function(unit)
+			return unit == "party2" and "Bob" or (unit == "party1" and "Julia" or "Adam"), "Realm"
+		end
+		_G.UnitName = function(unit)
+			return UnitFullName(unit)
+		end
+		_G.UnitLevel = function(unit)
+			return unit == "party1" and 6 or 7
+		end
+		assert(loadfile("src/QuestMinimumLevels.lua"))()
+		entries = { { questID = 2, title = "Sharptalon's Claw" } }
+		pushable[2] = true
+		fire("PLAYER_ENTERING_WORLD")
+		flush()
+		receiveSnapshot({}, 1)
+		view.filters.toggleLowLevel()
+		assert.are.equal(0, view.filters.levelHidden)
+		assert.are.equal(6, view.groups[1].differences[1].shareLevel)
+		receiveSnapshot({}, 1, "Bob-Realm")
+		assert.are.equal(0, view.filters.levelHidden)
+		assert.is_nil(view.groups[1].shareLevelLimited)
+		-- Julia is the only missing peer; Bob's readiness still matters.
+		receiveSnapshot({ [2] = { title = "Sharptalon's Claw", state = "ready", objectives = {} } }, 2, "Bob-Realm")
+		assert.are.equal(0, view.filters.levelHidden)
+		assert.is_true(view.groups[1].shareLevelLimited)
+		receiveSnapshot({ [2] = { title = "Sharptalon's Claw", state = "active", objectives = {} } }, 3, "Bob-Realm")
+		assert.are.equal(1, view.filters.levelHidden)
+	end)
 
 	for _, case in ipairs({
 		{ text = "0/1 Felix's Chest", expected = "Felix's Chest" },

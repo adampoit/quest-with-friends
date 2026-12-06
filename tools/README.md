@@ -29,7 +29,18 @@ python3 tools/generate_quest_equivalences.py \
 
 `--revision` is the operator-supplied full upstream SHA. Local file hashes and a deterministic inventory SHA256 capture the actual imported contents, including local modifications. Source directories are read-only inputs; choose output paths outside them.
 
-The default output is `.cache/quest-sources/<game>/report.json`; `--report` selects another path. Reports include provenance, quest records, title/exclusion candidates, reviewed families and category leads. [QUEST_DATA.md](QUEST_DATA.md) collects source-field interpretation, shipped coverage and variant decisions.
+The default output is `.cache/quest-sources/<game>/report.json`; `--report` selects another path. Reports include provenance, quest records, title/exclusion candidates, reviewed families and category leads. [QUEST_DATA.md](QUEST_DATA.md) collects source-field interpretation, coverage and variant decisions.
+
+## Generate minimum-level tables
+
+Generate both inventory reports above, then run:
+
+```sh
+python3 tools/generate_quest_levels.py --output-dir tools/data/quest_levels \
+  --lua-output src/QuestMinimumLevels.lua
+```
+
+Omit `--output-dir` to preview under `.cache/quest-levels/tables`. Use `--retail-report` and `--forever-report` for non-default report paths. The generator checks the report hashes and emits separate, numerically sorted `quest_id,minimum_level` CSVs and a manifest with source revisions, row counts, and file hashes. Review the CSVs, manifest, and bundled Lua lookup together. See [minimum-level coverage and limitations](QUEST_DATA.md#minimum-level-tables) before using the data in-game.
 
 ## Review a family
 

@@ -73,6 +73,22 @@ class BundleTests(unittest.TestCase):
 			self.assertEqual(b"MIT License\n", archive.read("QuestWithFriends/LICENSE"))
 		_ = bundle(self.root)
 
+	def test_release_bundles_level_lookup_and_attribution_without_source_csvs(self):
+		with tempfile.TemporaryDirectory() as directory:
+			output = bundle(ADDON_ROOT, Path(directory) / "release.zip")
+			with ZipFile(output) as archive:
+				for name in (
+					"src/QuestMinimumLevels.lua",
+					"tools/data/quest_levels/NOTICE.md",
+				):
+					self.assertEqual(
+						(ADDON_ROOT / name).read_bytes(),
+						archive.read(f"QuestWithFriends/{name}"),
+					)
+				self.assertFalse(
+					any(name.endswith(".csv") for name in archive.namelist())
+				)
+
 	def test_release_excludes_development_files_and_toc(self):
 		for name in (*DEV_FILES, "QuestWithFriendsDev.toc"):
 			(self.root / name).parent.mkdir(parents=True, exist_ok=True)

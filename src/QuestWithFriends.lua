@@ -17,6 +17,7 @@ local lastShareAttempt
 local shareAttemptSequence = 0
 local sync
 local members = {}
+local rosterIdentityPending = false
 local completed = {}
 local completedOrder = {}
 local localQuests = {}
@@ -46,6 +47,7 @@ local function initializeSettings()
 	_G[savedVariables] = QWF.db
 	QWF.db.debugMode = QWF.db.debugMode == true
 	QWF.db.panelLocked = QWF.db.panelLocked ~= false
+	QWF.db.hideLowLevelQuests = QWF.db.hideLowLevelQuests == true
 	if QWF.db.joinQuestBehavior ~= "auto" and QWF.db.joinQuestBehavior ~= "keep" then
 		QWF.db.joinQuestBehavior = "ask"
 	end
@@ -474,6 +476,37 @@ local function shareableQuestIndex(id)
 	end
 end
 
+local function partyShareLevels(roster)
+	-- The listed minimums do not model Party Sync scaling or replay.
+	if
+		not QWF.questMinimumLevel
+		or not UnitLevel
+		or (C_QuestSession and C_QuestSession.Exists and C_QuestSession.Exists())
+	then
+		return
+	end
+	local levels, possibleUnknownTarget = {}, rosterIdentityPending
+	for index, member in ipairs(roster) do
+		local status = member.syncStatus
+		if status ~= "offline" then
+			if member.quests and not member.partial and (not status or status == "updating") then
+				local level = UnitLevel(member.unit)
+				if
+					not (issecretvalue and issecretvalue(level))
+					and type(level) == "number"
+					and level > 0
+					and level % 1 == 0
+				then
+					levels[index] = level
+				end
+			else
+				possibleUnknownTarget = true
+			end
+		end
+	end
+	return levels, possibleUnknownTarget
+end
+
 local function shareContext()
 	local context = {
 		game = isForever and "forever" or "retail",
@@ -765,7 +798,7 @@ local function settleIgnoreOffer()
 	end
 end
 
-local function showPanel(groups, complete, notices, trigger)
+local function showPanel(groups, complete, notices, trigger, levelHidden)
 	local updating, warnings = false, {}
 	for _, notice in ipairs(notices) do
 		if notice.reason == "updating" then
@@ -805,6 +838,12 @@ local function showPanel(groups, complete, notices, trigger)
 		{
 			professions = QWF.db.showProfessionQuests,
 			classes = QWF.db.showClassQuests,
+			hideLowLevel = QWF.db.hideLowLevelQuests,
+			levelHidden = levelHidden or 0,
+			toggleLowLevel = function()
+				QWF.db.hideLowLevelQuests = not QWF.db.hideLowLevelQuests
+				render("level_filter_changed")
+			end,
 			toggleProfessions = function()
 				QWF.db.showProfessionQuests = not QWF.db.showProfessionQuests
 				render("profession_filter_changed")
@@ -943,7 +982,11 @@ render = function(trigger)
 			screenshotMode and screenshotScenario or nil,
 			QWF.db.objectiveProgress
 		)
-		showPanel(groups, complete, notices, trigger)
+		local hidden
+		if QWF.db.hideLowLevelQuests then
+			groups, hidden = Core.hideLowLevelQuests(groups)
+		end
+		showPanel(groups, complete, notices, trigger, hidden)
 		return
 	end
 	if not inParty() then
@@ -1090,6 +1133,22 @@ render = function(trigger)
 		end
 		groups = visible
 	end
+	local levels, possibleUnknownTarget = partyShareLevels(roster)
+	for _, group in ipairs(groups) do
+		if group.shareQuestID then
+			if not shareableQuestIndex(group.shareQuestID) then
+				group.shareQuestID = nil
+			elseif levels then
+				Core.annotateShareLevel(
+					group,
+					indices,
+					levels,
+					possibleUnknownTarget,
+					QWF.questMinimumLevel(group.shareQuestID)
+				)
+			end
+		end
+	end
 	if ignores then
 		local visible = ignores:filter(groups, indices, roster, identity("player"))
 		if QWF.db.debugMode then
@@ -1105,17 +1164,18 @@ render = function(trigger)
 		end
 		groups = ignoreView and ignores:list() or visible
 	end
-	recordObjectiveDiagnostics("selection", selectionDiagnostics, trigger)
-	for _, group in ipairs(groups) do
-		if group.shareQuestID and not shareableQuestIndex(group.shareQuestID) then
-			group.shareQuestID = nil
-		end
+	local hidden
+	if QWF.db.hideLowLevelQuests and not ignoreView then
+		groups, hidden = Core.hideLowLevelQuests(groups, QWF.db.debugMode and function(group)
+			selectionDiagnostics[group.questID].result = "level_filter"
+		end or nil)
 	end
+	recordObjectiveDiagnostics("selection", selectionDiagnostics, trigger)
 	if sync.isOversized() then
 		complete = false
 		table.insert(notices, 1, { player = "You", reason = "oversized" })
 	end
-	showPanel(groups, complete, notices, trigger)
+	showPanel(groups, complete, notices, trigger, hidden)
 end
 
 setPreviewMode = function(enabled, screenshot, scenario)
@@ -1246,6 +1306,7 @@ local function updateRoster(force, trigger)
 			end
 		end
 	end
+	rosterIdentityPending = rosterPending
 	local changed = sync.setRoster(nextMembers, connections, party, trigger)
 	members = nextMembers
 	if party then
@@ -1338,6 +1399,12 @@ frame:RegisterEvent("PLAYER_ENTERING_WORLD")
 frame:RegisterEvent("GROUP_ROSTER_UPDATE")
 frame:RegisterEvent("GROUP_LEFT")
 frame:RegisterEvent("UNIT_CONNECTION")
+frame:RegisterEvent("UNIT_LEVEL")
+if C_QuestSession and C_QuestSession.Exists then
+	frame:RegisterEvent("QUEST_SESSION_JOINED")
+	frame:RegisterEvent("QUEST_SESSION_LEFT")
+	frame:RegisterEvent("QUEST_SESSION_DESTROYED")
+end
 frame:RegisterEvent("QUEST_LOG_UPDATE")
 frame:RegisterEvent("UNIT_QUEST_LOG_CHANGED")
 frame:RegisterEvent("NAME_PLATE_UNIT_ADDED")
@@ -1396,6 +1463,15 @@ frame:SetScript("OnEvent", function(_, event, ...)
 		local unit = ...
 		if type(unit) == "string" and unit:match("^party[1-4]$") then
 			updateRoster(false, event)
+		end
+	elseif event == "UNIT_LEVEL" then
+		local unit = ...
+		if inParty() and type(unit) == "string" and unit:match("^party[1-4]$") then
+			render(event)
+		end
+	elseif event == "QUEST_SESSION_JOINED" or event == "QUEST_SESSION_LEFT" or event == "QUEST_SESSION_DESTROYED" then
+		if inParty() then
+			render(event)
 		end
 	elseif event == "UNIT_QUEST_LOG_CHANGED" then
 		local unit = ...

@@ -104,6 +104,50 @@ function Core.hasDifferences(groups)
 	return false
 end
 
+function Core.annotateShareLevel(group, indices, levels, possibleUnknownTarget, minimum)
+	if not minimum then
+		return
+	end
+	local lowTarget, otherTarget = false, possibleUnknownTarget
+	for _, difference in ipairs(group.differences) do
+		local index = indices[difference]
+		if difference.reason == "missing" and index and index > 0 then
+			local level = levels[index]
+			if level and level < minimum then
+				difference.shareLevel, difference.shareMinimumLevel = level, minimum
+				lowTarget = true
+			else
+				otherTarget = true
+			end
+		end
+	end
+	group.shareLevelLimited = lowTarget and not otherTarget or nil
+end
+
+function Core.hideLowLevelQuests(groups, onHide)
+	local visible, hidden = {}, 0
+	for _, group in ipairs(groups) do
+		local hide = group.shareQuestID and group.shareLevelLimited
+		if hide then
+			for _, difference in ipairs(group.differences) do
+				if not difference.shareMinimumLevel then
+					hide = false
+					break
+				end
+			end
+		end
+		if hide then
+			hidden = hidden + 1
+			if onHide then
+				onHide(group)
+			end
+		else
+			visible[#visible + 1] = group
+		end
+	end
+	return visible, hidden
+end
+
 -- Informational progress rows do not affect party status. Roster index 0 identifies You.
 function Core.compare(localQuests, members, zoneID, progressMode)
 	local groups, notices, playerIndices = {}, {}, {}

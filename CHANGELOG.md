@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Show the current level and listed quest minimum for low-level share targets on Retail and Forever. The optional **View → Hide quests with low-level share targets** filter hides quests only when every possible recipient is below the listed minimum and there are no other differences to show. Quests reappear automatically when a recipient reaches that level. **Share** stays available on visible quests; WoW makes the final eligibility check.
+
 ## 0.1.11
 
 - Show limited Blizzard quest-tooltip progress for friends without the addon, including observations from nameplate, target and mouseover tooltips. Unknown quest states stay unknown, addon snapshots take precedence, and partial coverage keeps party status incomplete.

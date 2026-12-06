@@ -1,0 +1,33 @@
+{
+  "games": {
+    "forever": {
+      "counts": {
+        "conflicting": 0,
+        "included": 4990,
+        "missing": 20,
+        "unusable": 0
+      },
+      "csv_sha256": "0b4be0ddc8d71557057b1ee1ccdb7a9bbdb4a5be6247cd3fb4dd1f48b13cc61b",
+      "maximum_player_level": 60,
+      "revision": "e0a6eaa86f181ac99262e34126bcd2ed1a1712d6",
+      "source": "questiedb",
+      "source_quests": 5010,
+      "source_sha256": "14717b77f49e0f5b99eb0c1596a8af72c5493d913da7fffb963c7567779babfa"
+    },
+    "retail": {
+      "counts": {
+        "conflicting": 717,
+        "included": 35438,
+        "missing": 19978,
+        "unusable": 504
+      },
+      "csv_sha256": "7f847f57f2827a54a04e3d95b3dda2be9aa8ed8ee1a7fb071c00b5980ab2647e",
+      "maximum_player_level": 90,
+      "revision": "c269971e856a1da16883cc94cba33d2ec5a90b02",
+      "source": "att",
+      "source_quests": 56637,
+      "source_sha256": "eea2369fd97d7f9d546916b987bfbc74defcecf3d6ff40b24b2e39b717f66180"
+    }
+  },
+  "schema": 1
+}

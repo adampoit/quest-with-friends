@@ -1,6 +1,7 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/">
 	<Script file="QuestEquivalences.lua"/>
 	<Script file="Client.lua"/>
+	<Script file="QuestMinimumLevels.lua"/>
 	<Script file="QuestCategories.lua"/>
 	<Script file="Core.lua"/>
 	<Script file="sync/SnapshotCodec.lua"/>

@@ -63,11 +63,14 @@ local syncedMembers = { { name = "Alex", quests = mine }, { name = "Sam", quests
 
 function QWF.Preview.compare(zoneFilter, professions, classes, scenario, progressMode)
 	local roster = scenario == "synced" and syncedMembers or members
-	local groups, complete, notices = QWF.Core.compare(mine, roster, zoneFilter and 1 or nil, progressMode)
+	local groups, complete, notices, indices = QWF.Core.compare(mine, roster, zoneFilter and 1 or nil, progressMode)
 	local visible = {}
 	for _, group in ipairs(groups) do
 		local category = mine[group.questID] and mine[group.questID].category
 		if (category ~= "profession" or professions) and (category ~= "class" or classes) then
+			if not scenario and group.shareQuestID == -1 then
+				QWF.Core.annotateShareLevel(group, indices, { 18, 19 }, false, 20)
+			end
 			visible[#visible + 1] = group
 		end
 	end

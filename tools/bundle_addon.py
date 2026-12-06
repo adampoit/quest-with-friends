@@ -107,6 +107,8 @@ def bundle(
 
 	for name in names:
 		add_file(name, PurePosixPath())
+	if "src/QuestMinimumLevels.lua" in files:
+		add_file("tools/data/quest_levels/NOTICE.md", PurePosixPath())
 
 	output = (
 		output or root / "dist" / f"{addon_name}-{version_match[1]}.zip"

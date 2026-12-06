@@ -36,6 +36,8 @@ The panel highlights **missing quests**, **unfinished objectives**, and **ready-
 
 Click **Share** beside a quest to offer it through WoW's normal party-wide sharing flow. WoW checks eligibility, and recipients accept the offer. Right-click a quest heading and choose **Abandon quest…** to open WoW's confirmation, including its quest-item removal warning when applicable. This action is available only for abandonable quests in your own log and is disabled for sample data. Most comparisons use exact quest IDs; a small set of reviewed Retail Northshire quest variants also compare across class and race versions.
 
+If a missing party member is below a quest’s listed minimum, QWF shows both levels on their row. **Share** stays available: the listed minimum is a hint, and WoW still decides who can accept. The hint clears when the member reaches the listed level.
+
 ### Friends without the addon
 
 QWF reads Blizzard's party quest-tooltip data for members without an addon snapshot. Nameplate, target, and mouseover tooltips can also reveal quests and objective counts. Readable counts use the same objective-progress filters as addon-shared counts.
@@ -48,6 +50,7 @@ Open **View** in the panel header to choose:
 
 - **Current zone only** — on by default.
 - **Show profession quests** and **Show class quests** — off by default.
+- **Hide quests with low-level share targets** — off by default. Hides a quest only if every possible share target is known to be below the listed minimum and there are no other differences. The quest reappears as soon as someone reaches that level. The scope line shows how many quests this filter hides.
 - **Smart** sorting — missing quests first, then most recent quest activity within each group — or **Title A–Z**.
 - **Objective progress:** **When anyone finishes** (default), **When I finish**, or **Always**.
 

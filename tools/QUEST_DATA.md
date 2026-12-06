@@ -14,6 +14,20 @@ This page collects shipped coverage, source-field interpretation and approved va
 
 `src/QuestEquivalences.lua` defines the Retail families below. Other quests and Forever compare by exact ID. `src/QuestCategories.lua` classifies the 94 reviewed Forever Camping IDs; `tests/fixtures/forever_camping_quests.json` records revision/snapshot pins and hashes each ID/title/category tuple.
 
+## Minimum-level tables
+
+[Retail](data/quest_levels/retail.csv) and [Forever](data/quest_levels/forever.csv) map exact quest IDs to the source's minimum player level, **not** the displayed or scaled quest difficulty. The [manifest](data/quest_levels/manifest.json) pins the two inventories and their generated file hashes.
+
+| Source inventory    | Quests with a minimum | No minimum found | Unusable minimum | Conflicting minima |
+| ------------------- | --------------------: | ---------------: | ---------------: | -----------------: |
+| Retail / ATT        |                35,438 |           19,978 |              504 |                717 |
+| Forever / QuestieDB |                 4,990 |               20 |                0 |                  0 |
+
+- **Retail:** Use ATT's [minimum level field `lvl`](https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/shared/functions/Shortcuts.lua#L179) on a quest's own constructor or reward catalog record. Take the lower bound of a level tuple, or the [post-Shadowlands argument of `lvlsquish`](https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/shared/functions/Shortcuts.lua#L1231-L1254) when all arguments are literal. Do not inherit values from enclosing groups or read requirements from rewards or nested quests. Omit IDs with disagreeing source minima, unresolved expressions, or values outside 1–90.
+- **Forever:** Use the corrected, materialized [`requiredLevel`](https://github.com/Questie/QuestieDB/blob/e0a6eaa86f181ac99262e34126bcd2ed1a1712d6/src/meta/questMeta.lua#L23-L27) only where the field is present, within 1–60. Never substitute `questLevel`.
+
+These inventories include historical and conditional definitions; their counts are not coverage of currently playable quests. A missing ID means **unknown**, not unrestricted. The tables have not been validated against live party shares or Retail scaling modes. The bundled Lua lookup uses the same tables to show hints and support an opt-in View filter; it never prevents a Share attempt. See [reproduction instructions](README.md#generate-minimum-level-tables) and [source attribution](data/quest_levels/NOTICE.md).
+
 ## All The Things
 
 Pinned contributor revision: [`c269971e856a1da16883cc94cba33d2ec5a90b02`](https://github.com/ATTWoWAddon/AllTheThings/tree/c269971e856a1da16883cc94cba33d2ec5a90b02).

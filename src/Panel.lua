@@ -142,6 +142,7 @@ local function scopeText()
 	return (currentZoneOnly and "Current zone" or "All zones")
 		.. " · "
 		.. categories
+		.. (questFilters.hideLowLevel and ((questFilters.levelHidden or 0) > 0 and (" · " .. questFilters.levelHidden .. " hidden by level") or " · Level filter on") or "")
 		.. ((ignoreActions.ignoredCount or 0) > 0 and (" · " .. ignoreActions.ignoredCount .. " ignored") or "")
 end
 
@@ -186,6 +187,24 @@ local function generateFilterMenu(_, root)
 			questFilters.toggleClasses()
 		end
 	end):SetEnabled(questFilters.toggleClasses ~= nil)
+	if questFilters.toggleLowLevel then
+		local label = "Hide quests with low-level share targets"
+		local entry = root:CreateCheckbox(label, function()
+			return questFilters.hideLowLevel == true
+		end, function()
+			questFilters.toggleLowLevel()
+		end)
+		entry:SetTooltip(function(tooltip)
+			tooltip:SetText(label)
+			tooltip:AddLine(
+				"Hide quests when the only differences are missing players below the listed minimum. WoW still decides who can accept a share.",
+				1,
+				1,
+				1,
+				true
+			)
+		end)
+	end
 	root:CreateDivider()
 	root:CreateTitle("Sort by")
 	for _, option in ipairs({ { "smart", "Smart" }, { "title", "Title A–Z" } }) do
@@ -462,6 +481,9 @@ local function collapsedSummary(group)
 		return count .. " tracking", styles.progress.color
 	end
 	if reason == "missing" then
+		if group.shareQuestID and group.shareLevelLimited then
+			return count .. " below listed level", styles.missing.color
+		end
 		return count .. " missing", styles.missing.color
 	elseif reason == "active" or reason == "objective" then
 		return count .. " need" .. (count == 1 and "s" or "") .. " progress", styles.needs.color
@@ -607,6 +629,7 @@ local function addRow(text, y, kind, questID, group, collapsed, parent, availabl
 	end
 	row.questID = questID
 	row.restoreID = group and group.ignored and group.questID or nil
+	row.shareLevelLimited = group and group.shareLevelLimited or nil
 	if questID and not row.shareButton then
 		row.shareButton = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
 		row.shareButton:SetSize(52, 20)
@@ -631,6 +654,9 @@ local function addRow(text, y, kind, questID, group, collapsed, parent, availabl
 				1,
 				true
 			)
+			if not row.restoreID and row.shareLevelLimited then
+				GameTooltip:AddLine("All known share targets are below the listed minimum level.", 1, 0.82, 0.55, true)
+			end
 			GameTooltip:Show()
 		end)
 		row.shareButton:SetScript("OnLeave", function()
@@ -717,7 +743,9 @@ local labels = {
 local function differenceText(difference)
 	local objective = difference.objective
 	local text = labels[difference.reason] or "Status unknown"
-	if objective then
+	if difference.shareMinimumLevel then
+		text = text .. " · Level " .. difference.shareLevel .. " (min. " .. difference.shareMinimumLevel .. ")"
+	elseif objective then
 		local have = objective.spare ~= nil and math.min(objective.have, objective.need) or objective.have
 		text = objective.text .. " " .. have .. "/" .. objective.need
 		if objective.spare and objective.spare > 0 then

@@ -43,11 +43,12 @@ A hidden **Screenshot tools** section in addon settings offers quest-difference,
 
 ### Focus the view
 
-A **View** dropdown groups visibility and ordering controls. Its **Show** section contains three independent choices:
+A **View** dropdown groups visibility and ordering controls. Its **Show** section contains four independent choices:
 
 - **Current zone only**, enabled by default.
 - **Show profession quests**, hidden by default.
 - **Show class quests**, hidden by default.
+- **Hide quests with low-level share targets**, off by default. Hide only when every possible recipient is known to be below the listed minimum and the quest has no other visible differences. The scope reports how many quests were hidden; pending, offline, and unknown data do not count as evidence for hiding a quest.
 
 A muted scope label, such as **Current zone · Standard quests**, summarizes the selection. The synchronization status applies to that scope. WoW Forever's Camping quests use the profession filter.
 
@@ -83,6 +84,8 @@ Compare missing, active, ready-to-turn-in and known-completed states across all 
 For identifiable tradeable item objectives, also show finished members' counts while someone else still needs the objective. Cap displayed progress at the target and append positive surplus as **10/10 · 2 spare**. Reserve the player's logged quest requirements, including filtered quests, before counting spare carried items; exclude banks, bound and locked stacks. Keep readiness/completion labels distinct and do not add noise when everyone is finished. Unknown item identity or tradeability retains the baseline display. Exact localized-name matching and agreeing carried/progress counts provide conservative coverage, not a quest-API guarantee of item identity.
 
 Reviewed Retail variant families let friends on different class/race versions of the same task compare progress and completion. Sharing always uses the real active quest ID.
+
+For shareable quests, a missing member below the listed minimum shows their current level and the minimum. A collapsed quest can summarize that its targets are below the listed level. The hint and filter use the real share quest ID and readable party levels, update on party level changes without sync messages, and are suspended during Blizzard Party Sync. These are hints, not server eligibility decisions; visible quests retain the **Share** action. Appearance preview demonstrates the hint and filter with sample levels.
 
 ### Show connection health
 
