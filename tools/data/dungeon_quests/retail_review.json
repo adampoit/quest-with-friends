@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "client_build": "12.1.7.71319",
+  "att_revision": "51611c22e7d64ebb0edf87e2ab06a3cf96f6d0b4",
+  "files": {
+    "Instances.lua": "ccb6d5076a3229044f3501ecc12ee8cd773e7c7b561d0f9f307989f3b91c88bc",
+    "Map.csv": "d70b9653b139a292913802d43d52c1f3a0a42294aef4c59473052d914401bbd5",
+    "JournalInstance.csv": "86fa8069ef8454b90826f27581a2b0ce705295083a1f5374bb733abc051c7840",
+    "QuestV2.csv": "cbf706875d4d46408e8357ae9e2ecd9d8bea0691fb20da294dd791b4545f8adb"
+  },
+  "overrides": [
+    { "instance_id": 2648, "include": [83432] },
+    { "instance_id": 2649, "include": [79650, 83458] },
+    { "instance_id": 2651, "include": [83443] },
+    { "instance_id": 2652, "include": [83457] },
+    { "instance_id": 2660, "include": [83465] },
+    { "instance_id": 2661, "include": [83436] },
+    { "instance_id": 2662, "include": [83459] },
+    { "instance_id": 2669, "include": [83469] },
+    { "instance_id": 2773, "include": [86203, 86728] },
+    { "instance_id": 2805, "include": [93751] },
+    { "instance_id": 2811, "include": [86543, 93753] },
+    { "instance_id": 2825, "include": [91958, 93755] },
+    { "instance_id": 2830, "include": [86458, 91442] },
+    { "instance_id": 2859, "include": [93651, 93756] },
+    { "instance_id": 2915, "include": [86521] },
+    { "instance_id": 2923, "include": [93757] },
+    { "instance_id": 2993, "include": [93417] }
+  ]
+}

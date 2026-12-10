@@ -22,4 +22,6 @@ Keep additions focused on the core question: **“Are we good to move on?”**
 - [x] **Use quest completion history.** Broadcast character-completed states for quests still logged by party members, including reviewed equivalent variants. Avoid false missing-quest notices after joins/reloads without sending the full completion history; discard history-only replies when no logged quest needs them.
 - [ ] Can we know numbers for people who don't have addon from tooltip info?
 - [x] Show listed level requirements for missing share recipients and offer a filter that restores quests when their targets level up.
-- [ ] Verify level gates in live shares before disabling **Share** for any case; consider an optional share prompt when a level gate clears.
+- [x] Verify level gates in live shares before disabling **Share** for any case; consider an optional share prompt when a level gate clears.
+- [ ] Craftman's Writ and Special Deliveries quests seem to be showing up, even across zones. Are these not categorized correctly?
+- [ ] Should ready to turn in show the "?" quest symbol instead?

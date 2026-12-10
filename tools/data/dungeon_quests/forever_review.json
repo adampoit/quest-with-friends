@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "client_build": "1.60.1.71346",
+  "source_sha256": "9ab787fab231e187273da8d4245047e5bc7e7073eb3098710ea36546a41fc5dd",
+  "dungeons": [
+    {
+      "instance_id": 33,
+      "name": "Shadowfang Keep",
+      "area_ids": [209],
+      "include": [1740, 78261]
+    },
+    { "instance_id": 34, "name": "Stormwind Stockade", "area_ids": [717] },
+    {
+      "instance_id": 36,
+      "name": "Deadmines",
+      "area_ids": [1581],
+      "include": [373, 92819],
+      "exclude": [167, 168]
+    },
+    {
+      "instance_id": 43,
+      "name": "Wailing Caverns",
+      "area_ids": [718],
+      "exclude": [959, 1489, 1490]
+    },
+    {
+      "instance_id": 47,
+      "name": "Razorfen Kraul",
+      "area_ids": [491, 1717],
+      "include": [6522, 79360, 96264]
+    },
+    {
+      "instance_id": 48,
+      "name": "Blackfathom Deeps",
+      "area_ids": [719],
+      "include": [1740],
+      "exclude": [1275, 6562, 6563, 6564]
+    },
+    {
+      "instance_id": 70,
+      "name": "Uldaman",
+      "area_ids": [1337, 1517],
+      "include": [1956],
+      "exclude": [
+        17, 704, 721, 722, 2198, 2199, 2202, 2283, 2318, 2338, 2340, 2341, 2361,
+        3375
+      ]
+    },
+    {
+      "instance_id": 90,
+      "name": "Gnomeregan",
+      "area_ids": [133, 721],
+      "include": [95041],
+      "exclude": [2842, 2843, 2922, 2923, 2925, 2926, 2927, 2931, 2947, 2949]
+    },
+    {
+      "instance_id": 109,
+      "name": "Sunken Temple",
+      "area_ids": [1417, 1477],
+      "include": [
+        4143, 4146, 8232, 8236, 8253, 8257, 8413, 8418, 8422, 8425, 9053, 96088
+      ],
+      "exclude": [3380, 8733]
+    },
+    {
+      "instance_id": 129,
+      "name": "Razorfen Downs",
+      "area_ids": [722],
+      "exclude": [6522, 6626]
+    },
+    {
+      "instance_id": 189,
+      "name": "Scarlet Monastery",
+      "area_ids": [796],
+      "include": [1951, 78676, 79946, 79963]
+    },
+    {
+      "instance_id": 209,
+      "name": "Zul'Farrak",
+      "area_ids": [978, 1176],
+      "include": [80411],
+      "exclude": [2861, 2864]
+    },
+    {
+      "instance_id": 229,
+      "name": "Blackrock Spire",
+      "area_ids": [1583],
+      "include": [
+        5063, 5067, 5068, 5103, 5166, 5167, 5306, 8949, 9319, 9386, 96075
+      ],
+      "exclude": [4765, 4766, 4769, 4907, 4983, 5002, 5047, 98325]
+    },
+    {
+      "instance_id": 230,
+      "name": "Blackrock Depths",
+      "area_ids": [1584, 1585],
+      "include": [7848, 96075],
+      "exclude": [
+        3801, 4002, 4004, 4121, 4122, 4128, 4133, 4242, 4324, 4361, 4363
+      ]
+    },
+    {
+      "instance_id": 289,
+      "name": "Scholomance",
+      "area_ids": [2057],
+      "include": [7629, 7647, 7666, 7668, 7669, 8258, 9319, 9386, 97169, 97185],
+      "exclude": [5531]
+    },
+    {
+      "instance_id": 329,
+      "name": "Stratholme",
+      "area_ids": [2017],
+      "include": [
+        5305, 5307, 7642, 8869, 9257, 9269, 9270, 9271, 9319, 9386, 84330, 97179
+      ]
+    },
+    {
+      "instance_id": 349,
+      "name": "Maraudon",
+      "area_ids": [2100],
+      "exclude": [7066]
+    },
+    {
+      "instance_id": 389,
+      "name": "Ragefire Chasm",
+      "area_ids": [2437],
+      "exclude": [5724]
+    },
+    {
+      "instance_id": 429,
+      "name": "Dire Maul",
+      "area_ids": [2557],
+      "include": [5526, 7463, 7581, 7631, 7643, 9319, 9386, 96076, 97182],
+      "exclude": [7492, 7494]
+    },
+    {
+      "instance_id": 2959,
+      "name": "City of Dalaran",
+      "area_ids": [16544, 16560],
+      "include": [92459]
+    },
+    { "instance_id": 2970, "name": "The Drowned City", "area_ids": [16550] },
+    {
+      "instance_id": 2974,
+      "name": "Blackmaw Hold",
+      "area_ids": [16554],
+      "include": [96088, 99187],
+      "exclude": [92070]
+    },
+    {
+      "instance_id": 2994,
+      "name": "Alcaz Prison",
+      "area_ids": [16620],
+      "exclude": [95263, 95483, 96376, 96377, 96379]
+    },
+    {
+      "instance_id": 2998,
+      "name": "Excavation Site: Wetlands",
+      "area_ids": [16732, 17732],
+      "exclude": [95663, 95664, 95737, 95795, 95809, 98823, 98824]
+    },
+    {
+      "instance_id": 2999,
+      "name": "Ruins of Lordaeron",
+      "area_ids": [16611],
+      "include": [95161],
+      "exclude": [97289, 97291, 97292]
+    },
+    {
+      "instance_id": 3001,
+      "name": "The Shaper's Terrace",
+      "area_ids": [16667],
+      "include": [96088]
+    },
+    {
+      "instance_id": 3039,
+      "name": "Krol'dok Stronghold",
+      "area_ids": [16842],
+      "exclude": [94974, 94981, 94997, 94998]
+    },
+    {
+      "instance_id": 3065,
+      "name": "The Hall of Thanes",
+      "area_ids": [16919],
+      "include": [98423]
+    }
+  ]
+}

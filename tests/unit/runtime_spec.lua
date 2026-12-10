@@ -13,6 +13,7 @@ describe("Quest With Friends party sync", function()
 		"C_QuestSession",
 		"QuestMapQuestOptions_AbandonQuest",
 		"GetTime",
+		"GetInstanceInfo",
 		"InCombatLockdown",
 		"UnitAffectingCombat",
 		"issecure",
@@ -3142,6 +3143,117 @@ describe("Quest With Friends party sync", function()
 		fire("ZONE_CHANGED_NEW_AREA")
 		assert.is_true(view.zoneFilter)
 		checkGroups()
+	end)
+
+	it("uses Retail dungeon IDs without requiring a UI map or reusing Forever quests", function()
+		assert(loadfile("src/QuestDungeons.lua"))()
+		local instanceID = 43
+		_G.GetInstanceInfo = function()
+			return "Dungeon", "party", nil, nil, nil, nil, nil, instanceID
+		end
+		currentMap = nil
+		entries = {
+			{ questID = 914, title = "Leaders of the Fang (Forever)" },
+			{ questID = 26870, title = "Cleansing the Caverns (Retail)" },
+			{ questID = 93850, title = "Windrunner Spire: Haunting Melodies" },
+		}
+		questMaps[93850] = 202 -- Outdoor quest giver.
+		fire("PLAYER_ENTERING_WORLD")
+		flush()
+		receiveSnapshot({ [93751] = { title = "Windrunner Spire", state = "active", objectives = {} } }, 1)
+		flush()
+		assert.are.equal(1, #view.groups)
+		assert.are.equal(26870, view.groups[1].questID)
+
+		instanceID = 2805
+		fire("ZONE_CHANGED_NEW_AREA")
+		assert.are.equal(2, #view.groups)
+		assert.are.equal(93751, view.groups[1].questID)
+		assert.are.equal(93850, view.groups[2].questID)
+		assert.is_true(view.zoneFilter)
+		assert.is_true(view.complete)
+
+		view.toggle()
+		assert.are.equal(4, #view.groups)
+		view.toggle()
+		assert.are.equal(2, #view.groups)
+
+		_G.issecretvalue = function(value)
+			return value == 2805
+		end
+		currentMap = 101
+		fire("ZONE_CHANGED_NEW_AREA")
+		assert.are.equal(3, #view.groups) -- Unreadable instance ID: normal map fallback.
+	end)
+
+	it("uses the Forever dungeon quest list across instance transitions without changing party snapshots", function()
+		QuestWithFriends.QuestEquivalencesGame = "forever"
+		assert(loadfile("src/QuestDungeons.lua"))()
+		local records = captureLogs()
+		local instanceType, instanceID = "none", 1
+		_G.GetInstanceInfo = function()
+			return "Instance", instanceType, nil, nil, nil, nil, nil, instanceID
+		end
+		assert(loadfile("src/QuestWithFriends.lua"))()
+		foreverNames({ player = { "Carola", "Goodspeed" }, party1 = { "Florace", "Bastille" } })
+		_G.QuestWithFriendsDB = { debugMode = true, joinQuestBehavior = "keep" }
+		entries = {
+			{ questID = 480, title = "The Weaver" },
+			{ questID = 914, title = "Leaders of the Fang" },
+			{ questID = 1013, title = "The Book of Ur" },
+		}
+		questMaps[480], questMaps[914], questMaps[1013] = 101, 1456, 1458
+		fire("ADDON_LOADED", "QuestWithFriends")
+		fire("PLAYER_ENTERING_WORLD")
+		flush()
+		receiveSnapshot({
+			[1487] = { title = "Deviate Eradication", state = "active", objectives = {} },
+			[94259] = { title = "Unrelated quest without a map", state = "active", objectives = {} },
+		}, 1, "Florace Bastille")
+		flush()
+
+		local function checkIDs(expected)
+			local ids = {}
+			for _, group in ipairs(view.groups) do
+				ids[#ids + 1] = group.questID
+			end
+			table.sort(ids)
+			assert.same(expected, ids)
+			assert.is_true(view.complete)
+		end
+
+		checkIDs({ 480, 1487, 94259 })
+		local sent = #messages
+		instanceType, instanceID, currentMap = "party", 43, nil
+		fire("ZONE_CHANGED_NEW_AREA")
+		checkIDs({ 914, 1487 })
+		assert.is_true(view.zoneFilter)
+		local selections = {}
+		for _, record in ipairs(stockRecords(records, "Quest comparison selection changed")) do
+			if record.instanceID == 43 then
+				selections[record.questID] = record.result
+				assert.is_nil(record.zoneID)
+			end
+		end
+		assert.are.equal("included", selections[914])
+		assert.are.equal("zone_filter", selections[480])
+
+		view.toggle()
+		checkIDs({ 480, 914, 1013, 1487, 94259 })
+		assert.is_false(view.zoneFilter)
+		view.toggle()
+		checkIDs({ 914, 1487 })
+
+		instanceID, currentMap = 33, 101 -- A usable world map must not override a known instance.
+		fire("ZONE_CHANGED_NEW_AREA")
+		checkIDs({ 1013 })
+		instanceID = 99999 -- Unlisted dungeon: preserve the client-map behavior.
+		fire("ZONE_CHANGED_NEW_AREA")
+		checkIDs({ 480, 1487, 94259 })
+		instanceType, instanceID = "none", 33
+		fire("ZONE_CHANGED_NEW_AREA")
+		checkIDs({ 480, 1487, 94259 })
+		assert.are.equal(sent, #messages)
 	end)
 
 	for _, game in ipairs({ "retail", "forever" }) do

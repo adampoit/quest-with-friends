@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fix **Current zone only** in supported Retail and WoW Forever dungeons. Use separate dungeon quest lists for the two clients and filter even without a usable player map. Party sync and outdoor filtering are unchanged.
+
 ## 0.1.12
 
 - Update Retail compatibility to 12.1.7.

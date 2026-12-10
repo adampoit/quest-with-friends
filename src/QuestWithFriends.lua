@@ -246,6 +246,18 @@ local function zoneMapID(mapID)
 	return nil
 end
 
+local function currentDungeon()
+	if QWF.DungeonQuests and GetInstanceInfo then
+		local _, instanceType, _, _, _, _, _, instanceID = GetInstanceInfo()
+		if issecretvalue and (issecretvalue(instanceType) or issecretvalue(instanceID)) then
+			return
+		end
+		if instanceType == "party" then
+			return QWF.DungeonQuests[instanceID], instanceID
+		end
+	end
+end
+
 local function questCategory(id)
 	local overrides = QWF.QuestCategories and QWF.QuestCategories[QWF.QuestEquivalencesGame]
 	if overrides and overrides[id] then
@@ -1066,14 +1078,27 @@ render = function(trigger)
 		native.timer = nil
 	end
 	recordObjectiveDiagnostics("peer", peerDiagnostics, trigger)
-	local zoneID = QWF.db.zoneFilter
-			and C_Map
-			and C_Map.GetBestMapForUnit
-			and zoneMapID(C_Map.GetBestMapForUnit("player"))
-		or nil
+	local zoneID, dungeonQuests, instanceID
+	if QWF.db.zoneFilter then
+		dungeonQuests, instanceID = currentDungeon()
+		if not dungeonQuests and C_Map and C_Map.GetBestMapForUnit then
+			zoneID = zoneMapID(C_Map.GetBestMapForUnit("player"))
+		end
+	end
 	local allGroups, complete, notices, allIndices = Core.compare(localView, roster, nil, QWF.db.objectiveProgress)
 	local groups, indices = allGroups, allIndices
-	if zoneID then
+	if dungeonQuests then
+		-- Quest map pins can point to the turn-in outside the instance.
+		groups = {}
+		for _, group in ipairs(allGroups) do
+			for _, id in ipairs(Core.questIDs(group.questID)) do
+				if dungeonQuests[id] then
+					groups[#groups + 1] = group
+					break
+				end
+			end
+		end
+	elseif zoneID then
 		groups, complete, notices, indices = Core.compare(localView, roster, zoneID, QWF.db.objectiveProgress)
 	end
 	if ignores and localSnapshotKnown then
@@ -1090,6 +1115,7 @@ render = function(trigger)
 					title = quest.title,
 					result = "no_difference",
 					zoneID = zoneID,
+					instanceID = instanceID,
 					mode = "live",
 				}
 			end

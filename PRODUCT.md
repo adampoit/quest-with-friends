@@ -45,7 +45,7 @@ A hidden **Screenshot tools** section in addon settings offers quest-difference,
 
 A **View** dropdown groups visibility and ordering controls. Its **Show** section contains four independent choices:
 
-- **Current zone only**, enabled by default.
+- **Current zone only**, enabled by default. Inside a supported Retail or WoW Forever dungeon, use that client’s dungeon quest list instead of map pins. Outdoors and in unsupported instances, use the normal map filter.
 - **Show profession quests**, hidden by default.
 - **Show class quests**, hidden by default.
 - **Hide quests with low-level share targets**, off by default. Hide only when every possible recipient is known to be below the listed minimum and the quest has no other visible differences. The scope reports how many quests were hidden; pending, offline, and unknown data do not count as evidence for hiding a quest.

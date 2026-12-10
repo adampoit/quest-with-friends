@@ -48,7 +48,7 @@ This is **limited coverage**, not a full quest log: unavailable objectives stay 
 
 Open **View** in the panel header to choose:
 
-- **Current zone only** — on by default.
+- **Current zone only** — on by default. In supported Retail and WoW Forever dungeons, this shows quests associated with the dungeon even if WoW doesn’t provide a player map.
 - **Show profession quests** and **Show class quests** — off by default.
 - **Hide quests with low-level share targets** — off by default. Hides a quest only if every possible share target is known to be below the listed minimum and there are no other differences. The quest reappears as soon as someone reaches that level. The scope line shows how many quests this filter hides.
 - **Smart** sorting — missing quests first, then most recent quest activity within each group — or **Title A–Z**.

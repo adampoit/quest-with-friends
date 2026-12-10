@@ -89,6 +89,27 @@ class BundleTests(unittest.TestCase):
 					any(name.endswith(".csv") for name in archive.namelist())
 				)
 
+	def test_packages_bundle_dungeon_lookup_without_review_inputs(self):
+		with tempfile.TemporaryDirectory() as directory:
+			for dev, addon in (
+				(False, "QuestWithFriends"),
+				(True, "QuestWithFriendsDev"),
+			):
+				with self.subTest(addon=addon):
+					output = bundle(
+						ADDON_ROOT, Path(directory) / f"{addon}.zip", development=dev
+					)
+					with ZipFile(output) as archive:
+						path = "src/QuestDungeons.lua"
+						self.assertEqual(
+							(ADDON_ROOT / path).read_bytes(),
+							archive.read(f"{addon}/{path}"),
+						)
+						self.assertNotIn(
+							f"{addon}/tools/data/dungeon_quests/forever_review.json",
+							archive.namelist(),
+						)
+
 	def test_release_excludes_development_files_and_toc(self):
 		for name in (*DEV_FILES, "QuestWithFriendsDev.toc"):
 			(self.root / name).parent.mkdir(parents=True, exist_ok=True)
@@ -134,6 +155,10 @@ class BundleTests(unittest.TestCase):
 		runtime = [element.attrib["file"] for element in root]
 		self.assertLess(
 			runtime.index("Core.lua"), runtime.index("QuestWithFriends.lua")
+		)
+		self.assertLess(runtime.index("Client.lua"), runtime.index("QuestDungeons.lua"))
+		self.assertLess(
+			runtime.index("QuestDungeons.lua"), runtime.index("QuestWithFriends.lua")
 		)
 		sync_order = [
 			runtime.index(f"sync/{module}.lua")

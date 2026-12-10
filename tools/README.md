@@ -31,6 +31,10 @@ python3 tools/generate_quest_equivalences.py \
 
 The default output is `.cache/quest-sources/<game>/report.json`; `--report` selects another path. Reports include provenance, quest records, title/exclusion candidates, reviewed families and category leads. [QUEST_DATA.md](QUEST_DATA.md) collects source-field interpretation, coverage and variant decisions.
 
+## Generate the dungeon quest lookups
+
+See [dungeon quest data](data/dungeon_quests/README.md) for coverage, source pins, and regeneration. Current zone uses separate instance-map lookups for Retail and Forever.
+
 ## Generate minimum-level tables
 
 Generate both inventory reports above, then run:
