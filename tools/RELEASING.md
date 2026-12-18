@@ -8,10 +8,10 @@ Pushed version tags prepare releases. Publishing the resulting GitHub draft is t
 2. Set the source `QuestWithFriends.toc` version to the next **stable base**, such as `0.1.11`, before its first alpha/beta. Keep that base throughout testing; the packager overrides only the version inside prerelease ZIPs. The checked-in development TOC keeps its fixed `dev` version; do not regenerate it when changing the release base. Keep Interface metadata aligned in both TOCs when changing supported game patches.
 3. Get branch CI green, then create and push a tag at the candidate commit:
 
-   ```sh
-   jj tag set v0.1.11-beta.1 -r <candidate-change-or-commit>
-   jj git push --remote origin --tag v0.1.11-beta.1
-   ```
+    ```sh
+    jj tag set v0.1.11-beta.1 -r <candidate-change-or-commit>
+    jj git push --remote origin --tag v0.1.11-beta.1
+    ```
 
 4. Watch **Actions → Prepare release**. It validates the tag and client targets, tests the pinned commit, builds one normal-installation ZIP, and creates a **draft** GitHub release. The ZIP and `release-plan.json` checksum/provenance manifest are attached together.
 5. Open the draft under **Releases**. Review/edit the notes and optionally download and test the ZIP. Keep the prerelease checkbox consistent with the tag; do not replace the reviewed ZIP or manifest.

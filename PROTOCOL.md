@@ -52,17 +52,17 @@ Fields, in order:
 2. Protocol minor: `3` for this release; older and higher minors are accepted.
 3. Quest count: 0–500.
 4. For each quest, sorted by actual quest ID:
-   - Quest ID: 1–100,000,000; duplicates are invalid.
-   - Title: up to 300 bytes.
-   - State: `active`, `ready`, or `completed`.
-   - UI map ID: 0–100,000,000; 0 means unknown.
-   - Category: empty (unclassified), `profession`, or `class`.
-   - Objective count: 0–30.
-   - For each objective, in quest-log order:
-     - Text: up to 500 bytes.
-     - Fulfilled count: 0–100,000,000.
-     - Required count: 0–100,000,000.
-   - Quest extension block: one length-prefixed field; optionally contains `item_stock` in 1.1.
+    - Quest ID: 1–100,000,000; duplicates are invalid.
+    - Title: up to 300 bytes.
+    - State: `active`, `ready`, or `completed`.
+    - UI map ID: 0–100,000,000; 0 means unknown.
+    - Category: empty (unclassified), `profession`, or `class`.
+    - Objective count: 0–30.
+    - For each objective, in quest-log order:
+        - Text: up to 500 bytes.
+        - Fulfilled count: 0–100,000,000.
+        - Required count: 0–100,000,000.
+    - Quest extension block: one length-prefixed field; optionally contains `item_stock` in 1.1.
 5. Snapshot extension block: one length-prefixed field, empty in 1.0 and 1.1; optionally contains `sync` in 1.2 and `repair` in 1.3.
 
 Numeric values contain decimal digits only; signed, fractional, and exponent forms are invalid. Version components additionally require canonical spelling. The complete payload is limited to **22,000 bytes**. An empty 1.3 snapshot without extensions encodes as `1:11:31:00:`; the 1.0 encoding `1:11:01:00:`, 1.1 encoding `1:11:11:00:` and 1.2 encoding `1:11:21:00:` remain accepted.

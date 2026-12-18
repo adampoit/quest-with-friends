@@ -50,12 +50,12 @@ Omit `--output-dir` to preview under `.cache/quest-levels/tables`. Use `--retail
 
 1. Select candidates from the report and inspect their source context.
 2. Record per-member evidence and the inventory SHA256 in the matching registry:
-   - `reviewed_quest_groups.json`: Retail / ATT.
-   - `reviewed_quest_groups.forever.json`: Forever / QuestieDB.
+    - `reviewed_quest_groups.json`: Retail / ATT.
+    - `reviewed_quest_groups.forever.json`: Forever / QuestieDB.
 3. Choose the comparison policy explicitly:
-   - `progress = "objectives"`: matching ordered targets and positive quantities.
-   - `progress = "state"`: reviewed same-task/transition identity and readiness comparison.
-   - `history`: a boolean selecting completion sharing.
+    - `progress = "objectives"`: matching ordered targets and positive quantities.
+    - `progress = "state"`: reviewed same-task/transition identity and readiness comparison.
+    - `history`: a boolean selecting completion sharing.
 4. Generate a preview, review the diff, then promote the reviewed table.
 
 Every family supplies sorted, unique, nonoverlapping IDs, an equivalence rationale, evidence references and a source snapshot pin. Review applicability, restrictions and one-time quest status for each member. A changed source pin triggers re-review.
@@ -72,10 +72,10 @@ Completion sharing uses a separate review. Set `history = true` and add:
 
 ```json
 {
-  "completion": {
-    "scope": "party-comparison",
-    "rationale": "Completing any member finishes this same reviewed task or story step."
-  }
+	"completion": {
+		"scope": "party-comparison",
+		"rationale": "Completing any member finishes this same reviewed task or story step."
+	}
 }
 ```
 
@@ -89,41 +89,37 @@ Synthetic registry example:
 
 ```json
 {
-  "schema": 1,
-  "game": "retail",
-  "source": "att",
-  "groups": [
-    {
-      "ids": [1, 2],
-      "source_sha256": "<source_sha256 from the report>",
-      "rationale": "Reviewed class variants of the same task",
-      "evidence": ["<source permalink or client capture>"],
-      "progress": "objectives",
-      "history": false,
-      "quests": {
-        "1": {
-          "start": [["npc", 10]],
-          "end": [["npc", 20]],
-          "restrictions": [["class", 1]],
-          "repeatable": false,
-          "objectives_complete": true,
-          "objectives": [
-            { "kind": "monster", "targets": [["npc", 30]], "count": 6 }
-          ]
-        },
-        "2": {
-          "start": [["npc", 10]],
-          "end": [["npc", 20]],
-          "restrictions": [["class", 2]],
-          "repeatable": false,
-          "objectives_complete": true,
-          "objectives": [
-            { "kind": "monster", "targets": [["npc", 30]], "count": 6 }
-          ]
-        }
-      }
-    }
-  ]
+	"schema": 1,
+	"game": "retail",
+	"source": "att",
+	"groups": [
+		{
+			"ids": [1, 2],
+			"source_sha256": "<source_sha256 from the report>",
+			"rationale": "Reviewed class variants of the same task",
+			"evidence": ["<source permalink or client capture>"],
+			"progress": "objectives",
+			"history": false,
+			"quests": {
+				"1": {
+					"start": [["npc", 10]],
+					"end": [["npc", 20]],
+					"restrictions": [["class", 1]],
+					"repeatable": false,
+					"objectives_complete": true,
+					"objectives": [{ "kind": "monster", "targets": [["npc", 30]], "count": 6 }]
+				},
+				"2": {
+					"start": [["npc", 10]],
+					"end": [["npc", 20]],
+					"restrictions": [["class", 2]],
+					"repeatable": false,
+					"objectives_complete": true,
+					"objectives": [{ "kind": "monster", "targets": [["npc", 30]], "count": 6 }]
+				}
+			}
+		}
+	]
 }
 ```
 

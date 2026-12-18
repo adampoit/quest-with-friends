@@ -2,7 +2,7 @@ name: Check client compatibility candidates
 
 on:
   schedule:
-    - cron: "23 8 * * *"
+    - cron: '23 8 * * *'
   workflow_dispatch:
 
 permissions:

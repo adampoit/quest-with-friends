@@ -2,7 +2,7 @@ name: Tests
 
 on:
   push:
-    branches: ["**"]
+    branches: ['**']
   pull_request:
   create:
   workflow_dispatch:
@@ -12,7 +12,7 @@ on:
         description: Immutable source commit to test
         type: string
         required: false
-        default: ""
+        default: ''
 
 permissions:
   contents: read
@@ -26,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.10", "3.13"]
+        python: ['3.10', '3.13']
     steps:
       - uses: actions/checkout@v4
         with:
