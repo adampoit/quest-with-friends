@@ -377,7 +377,7 @@ test("solo preview uses the real panel and filters without sending or sharing sa
 		assertTrue(panel:IsShown())
 		assertEquals("Preview · Sample party data", panel.status:GetText())
 		assertContains(panelTexts(), QuestWithFriends.title)
-		assertEquals("GameFontHighlightSmall", panel.status:GetFontObject():GetName())
+		assertEquals(QuestWithFriends.Appearance.font("small"), panel.status:GetFontObject():GetName())
 		assertEquals("LEFT", panel.status:GetJustifyH())
 		assertContains(panelTexts(), "The Lost Supplies")
 		assertContains(panelTexts(), "Alex: Gnolls slain 5/8")
@@ -419,7 +419,7 @@ test("solo preview uses the real panel and filters without sending or sharing sa
 		A_Admin.SetPartyMember(1, "Julia", 8, 80)
 		assertFalse(setting:GetValue())
 		assertEquals("Party status incomplete", panel.status:GetText())
-		assertEquals("GameFontHighlight", panel.status:GetFontObject():GetName())
+		assertEquals(QuestWithFriends.Appearance.font("highlight"), panel.status:GetFontObject():GetName())
 		assertEquals("LEFT", panel.status:GetJustifyH())
 		assertFalse(panel.stopPreview:IsShown())
 	end)
@@ -446,8 +446,6 @@ end
 local NATIVE_SETTING_NAMES = {
 	"Debug mode",
 	"Lock panel",
-	"Background color",
-	"Background opacity",
 	"Existing quests when the party changes",
 	"Preview appearance",
 }
@@ -533,7 +531,7 @@ if QuestWithFriends.isDevelopment then
 			assertTrue(panel:IsShown())
 			assertEquals("Party out of sync", panel.status:GetText())
 			assertEquals("Quest With Friends", panel.heading:GetText())
-			assertEquals("GameFontHighlight", panel.status:GetFontObject():GetName())
+			assertEquals(QuestWithFriends.Appearance.font("highlight"), panel.status:GetFontObject():GetName())
 			assertFalse(panel.stopPreview:IsShown())
 			assertContains(panelTexts(), "Alex: Gnolls slain 5/8")
 			assertContains(panelTexts(), "Alex: Linen Cloth 3/10")
@@ -1496,49 +1494,106 @@ partyTest("header lock toggle and native settings stay in sync in both direction
 	QuestWithFriendsDB.panelSize = nil
 end)
 
-partyTest("native appearance settings drive the panel backdrop and exact opacity entry", function(quests)
+local function appearanceCategory()
+	local main = screenshotSettings()
+	for _, category in ipairs(SettingsPanel:GetAllCategories()) do
+		if category:GetName() == "Appearance" and category:GetParentCategory() == main then
+			return category
+		end
+	end
+	for _, category in ipairs(main:GetSubcategories()) do
+		if category:GetName() == "Appearance" then
+			return category
+		end
+	end
+	error("Appearance settings category not found")
+end
+
+local function sliderRow(name)
+	local row
+	local function find(frame, depth)
+		if row or depth > 12 then
+			return
+		end
+		if frame.SliderWithSteppers and frame.data and frame.data.name == name and frame:IsShown() then
+			row = frame
+			return
+		end
+		for _, child in ipairs({ frame:GetChildren() }) do
+			find(child, depth + 1)
+		end
+	end
+	find(SettingsPanel, 0)
+	assertNotNil(row)
+	for _, child in ipairs({ row:GetChildren() }) do
+		if child:GetObjectType() == "EditBox" and child:IsShown() then
+			return row, child
+		end
+	end
+	error("Exact entry missing for " .. name)
+end
+
+partyTest("native appearance settings drive the panel and exact percentage entries", function(quests)
 	sendSnapshot(quests)
 	local panel = QuestWithFriendsPanel
-	local opacity = Settings.GetSetting(QuestWithFriends.name .. "PanelOpacity")
-	local color = Settings.GetSetting(QuestWithFriends.name .. "PanelColor")
-	assertNotNil(opacity)
-	assertNotNil(color)
-	local savedOpacity, savedColor = QuestWithFriendsDB.panelOpacity, QuestWithFriendsDB.panelColor
+	local saved = {}
+	local keys = {
+		"panelScale",
+		"panelTextScale",
+		"panelOpacity",
+		"panelColor",
+		"panelBorder",
+		"panelBorderColor",
+		"panelFont",
+		"panelTextOutline",
+	}
+	for _, key in ipairs(keys) do
+		saved[key] = QuestWithFriendsDB[key]
+	end
+	local function setting(suffix)
+		local found = Settings.GetSetting(QuestWithFriends.name .. suffix)
+		assertNotNil(found)
+		return found
+	end
 	local ok, err = pcall(function()
-		opacity:SetValue(37)
-		local _, _, _, alpha = panel:GetBackdropColor()
-		assertAlmostEquals(0.37, alpha)
-		color:SetValue("ff336699")
+		setting("PanelOpacity"):SetValue(37)
+		setting("PanelColor"):SetValue("ff336699")
 		local r, g, b, a = panel:GetBackdropColor()
 		assertAlmostEquals(0.2, r)
 		assertAlmostEquals(0.4, g)
 		assertAlmostEquals(0.6, b)
 		assertAlmostEquals(0.37, a)
 
-		local category = screenshotSettings()
-		SettingsPanel:OpenToCategory(category:GetID())
-		local row
-		local function find(frame, depth)
-			if row or depth > 12 then
-				return
-			end
-			if frame.SliderWithSteppers and frame.data and frame.data.name == "Background opacity" then
-				row = frame
-				return
-			end
-			for _, child in ipairs({ frame:GetChildren() }) do
-				find(child, depth + 1)
-			end
-		end
-		find(SettingsPanel, 0)
-		assertNotNil(row)
-		local box
-		for _, child in ipairs({ row:GetChildren() }) do
-			if child:GetObjectType() == "EditBox" and child:IsShown() then
-				box = child
-			end
-		end
-		assertNotNil(box)
+		setting("PanelBorderColor"):SetValue("ffcc0000")
+		local br, bg, bb = panel:GetBackdropBorderColor()
+		assertAlmostEquals(0.8, br)
+		assertAlmostEquals(0, bg)
+		assertAlmostEquals(0, bb)
+		setting("PanelBorder"):SetValue("none")
+		local edge = panel:GetBackdrop().edgeFile
+		assertTrue(edge == nil or edge == "")
+
+		local left, top = panel:GetLeft() * panel:GetEffectiveScale(), panel:GetTop() * panel:GetEffectiveScale()
+		setting("PanelScale"):SetValue(150)
+		assertAlmostEquals(1.5, panel:GetScale())
+		assertAlmostEquals(left, panel:GetLeft() * panel:GetEffectiveScale())
+		assertAlmostEquals(top, panel:GetTop() * panel:GetEffectiveScale())
+
+		local scope = panel.scope
+		local _, baseSize = scope:GetFont()
+		setting("PanelTextScale"):SetValue(130)
+		local path, size, flags = scope:GetFont()
+		assertAlmostEquals(baseSize * 1.3, size)
+		setting("PanelTextOutline"):SetValue("outline")
+		path, size, flags = scope:GetFont()
+		assertEquals("OUTLINE", flags)
+		setting("PanelFont"):SetValue("arialn")
+		path = scope:GetFont()
+		assertEquals("fonts\\arialn.ttf", path:lower():gsub("/", "\\"))
+		assertEquals("LEFT", scope:GetJustifyH())
+
+		SettingsPanel:OpenToCategory(appearanceCategory():GetID())
+		local row, box = sliderRow("Background opacity")
 		assertEquals("37", box:GetText())
 		box:SetText("82")
 		box:GetScript("OnEnterPressed")(box)
@@ -1547,10 +1602,99 @@ partyTest("native appearance settings drive the panel backdrop and exact opacity
 		row.SliderWithSteppers.Slider:SetValue(64)
 		assertEquals(64, QuestWithFriendsDB.panelOpacity)
 		assertEquals("64", box:GetText())
+		local scaleRow, scaleBox = sliderRow("Panel scale")
+		assertEquals("150", scaleBox:GetText())
+		scaleBox:SetText("90")
+		scaleBox:GetScript("OnEnterPressed")(scaleBox)
+		assertAlmostEquals(0.9, panel:GetScale())
+		assertAlmostEquals(90, scaleRow.SliderWithSteppers.Slider:GetValue())
 	end)
 	SettingsPanel:Hide()
-	QuestWithFriends.Panel.setOpacity(savedOpacity)
-	QuestWithFriends.Panel.setColor(savedColor)
+	for _, key in ipairs(keys) do
+		QuestWithFriends.Appearance.set(key, saved[key])
+	end
+	if not ok then
+		error(err)
+	end
+end)
+
+partyTest("appearance Defaults restores only appearance settings and updates the panel", function(quests)
+	sendSnapshot(quests)
+	local panel = QuestWithFriendsPanel
+	local db = QuestWithFriendsDB
+	local Appearance = QuestWithFriends.Appearance
+	local wasLocked = db.panelLocked
+	local savedPosition = db.panelPosition and { x = db.panelPosition.x, y = db.panelPosition.y }
+	local function setting(suffix)
+		local found = Settings.GetSetting(QuestWithFriends.name .. suffix)
+		assertNotNil(found)
+		return found
+	end
+	local function findDefaultsButton()
+		local found
+		local function visit(frame, depth)
+			if found or depth > 10 then
+				return
+			end
+			if frame:GetObjectType() == "Button" and frame:IsVisible() and frame:GetText() == SETTINGS_DEFAULTS then
+				found = frame
+				return
+			end
+			for _, child in ipairs({ frame:GetChildren() }) do
+				visit(child, depth + 1)
+			end
+		end
+		visit(SettingsPanel, 0)
+		assertNotNil(found)
+		return found
+	end
+	local ok, err = pcall(function()
+		setting("PanelLocked"):SetValue(not wasLocked)
+		setting("PanelScale"):SetValue(150)
+		setting("PanelTextScale"):SetValue(130)
+		setting("PanelOpacity"):SetValue(40)
+		setting("PanelColor"):SetValue("ff336699")
+		setting("PanelBorder"):SetValue("none")
+		setting("PanelBorderColor"):SetValue("ffcc0000")
+		setting("PanelFont"):SetValue("arialn")
+		setting("PanelTextOutline"):SetValue("thick")
+		local left = panel:GetLeft() * panel:GetEffectiveScale()
+		local top = panel:GetTop() * panel:GetEffectiveScale()
+
+		SettingsPanel:OpenToCategory(appearanceCategory():GetID())
+		findDefaultsButton():Click()
+		local dialog = StaticPopup_FindVisible("GAME_SETTINGS_APPLY_DEFAULTS")
+		assertNotNil(dialog)
+		-- Button 3 is "These Settings": reset only the open category, never the whole game.
+		local current = dialog.button3 or _G[dialog:GetName() .. "Button3"]
+		assertEquals(SETTINGS_CURRENT_CATEGORY or "These Settings", current:GetText())
+		current:Click()
+
+		for key, field in pairs(Appearance.fields) do
+			assertEquals(field.default, db[key])
+		end
+		assertAlmostEquals(1, panel:GetScale())
+		assertAlmostEquals(left, panel:GetLeft() * panel:GetEffectiveScale())
+		assertAlmostEquals(top, panel:GetTop() * panel:GetEffectiveScale())
+		local r, g, b, a = panel:GetBackdropColor()
+		local dr, dg, db_ = Appearance.colorComponents(Appearance.fields.panelColor.default)
+		assertAlmostEquals(dr, r)
+		assertAlmostEquals(dg, g)
+		assertAlmostEquals(db_, b)
+		assertAlmostEquals(Appearance.fields.panelOpacity.default / 100, a)
+		assertEquals("Interface\\Tooltips\\UI-Tooltip-Border", panel:GetBackdrop().edgeFile)
+		local _, _, flags = panel.scope:GetFont()
+		assertTrue(flags == nil or flags == "")
+		assertEquals(not wasLocked, db.panelLocked)
+	end)
+	SettingsPanel:Hide()
+	setting("PanelLocked"):SetValue(wasLocked)
+	for key, field in pairs(Appearance.fields) do
+		Appearance.set(key, field.default)
+	end
+	if savedPosition then
+		db.panelPosition = savedPosition
+	end
 	if not ok then
 		error(err)
 	end

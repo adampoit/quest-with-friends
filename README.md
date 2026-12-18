@@ -68,7 +68,7 @@ Ignores affect only your view and last until **you leave the party**. They survi
 
 ### Arrange the panel
 
-Click the lock icon beside **View** to unlock the panel. Drag the header to move it and the bottom-right corner to resize it, then lock it again. The locked panel shrinks to fit its content, scrolling when needed. In addon settings, **Background color** opens WoW's color picker (including hex codes), and **Background opacity** accepts any whole percentage from 0–100 by dragging or typing; text and buttons stay fully visible. Layout, filters, sorting, objective-progress mode, and collapse choices are saved across reloads and characters.
+Click the lock icon beside **View** to unlock the panel. Drag the header to move it and the bottom-right corner to resize it, then lock it again. The locked panel shrinks to fit its content, scrolling when needed. **Settings → AddOns → Quest With Friends → Appearance** adjusts panel scale, text size, font, text outline, background color and opacity, and border style and color. Percentages can be dragged or typed exactly; color swatches open WoW's color picker, which accepts hex codes. Use `/qwf preview` to try them while solo. Layout, filters, sorting, objective-progress mode, and collapse choices are saved across reloads and characters.
 
 The panel hides when you leave the party. Use `/qwf` to request a fresh party comparison if something looks out of date. **Party status incomplete** means a member is offline or the addon is waiting for fresh, compatible data—not that everyone is caught up.
 

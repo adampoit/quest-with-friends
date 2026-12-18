@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Add panel appearance settings: **Background color** opens WoW's color picker, and **Background opacity** can be dragged or typed as an exact percentage. Text and buttons stay fully visible; choices are shared across characters.
+- Add an **Appearance** settings page: panel scale, text size, font, text outline, background color and opacity, and border style and color. Percentages can be dragged or typed exactly, and color swatches open WoW's color picker. Text and buttons stay fully visible at any opacity; choices are shared across characters.
 - Fix **Current zone only** in supported Retail and WoW Forever dungeons. Use separate dungeon quest lists for the two clients and filter even without a usable player map. Party sync and outdoor filtering are unchanged.
 
 ## 0.1.12

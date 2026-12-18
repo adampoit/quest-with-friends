@@ -21,6 +21,12 @@ describe("Quest With Friends panel", function()
 		function w:GetEffectiveScale()
 			return self.scale or 1
 		end
+		function w:SetScale(scale)
+			self.scale = scale
+		end
+		function w:GetScale()
+			return self.scale or 1
+		end
 		function w:GetWidth()
 			return self.width
 		end
@@ -88,8 +94,10 @@ describe("Quest With Friends panel", function()
 			self.points = self.points or {}
 			self.points[point] = { relativeTo, relativePoint, x, y }
 			if self == panel and relativeTo == UIParent then
-				self.left = point == "TOPRIGHT" and UIParent.width - self.width + x or x
-				self.top = UIParent.top + y
+				-- Like WoW, report edges in the panel's own scaled coordinate space.
+				local scale = self.scale or 1
+				self.left = point == "TOPRIGHT" and UIParent.width / scale - self.width + x or UIParent.left / scale + x
+				self.top = UIParent.top / scale + y
 			end
 		end
 		function w:SetFrameStrata(...) end
@@ -1685,35 +1693,139 @@ describe("Quest With Friends panel", function()
 		assert.is_nil(panel.stopPreview)
 	end)
 
-	it("applies the saved background opacity and updates it live", function()
-		QuestWithFriendsDB.panelOpacity = nil
+	local function setAppearance(key, value)
+		QuestWithFriends.Appearance.set(key, value)
+	end
+
+	it("applies saved background opacity and color live without fading the border", function()
 		loadPanel()
-		assert.are.equal(0.94, panel.backdropColor[4])
+		assert.same({ 6 / 255, 9 / 255, 14 / 255, 0.94 }, panel.backdropColor)
 		assert.are.equal(0.8, panel.backdropBorderColor[4])
-		QuestWithFriends.Panel.setOpacity(47)
+		setAppearance("panelOpacity", 47)
 		assert.are.equal(47, QuestWithFriendsDB.panelOpacity)
 		assert.are.equal(0.47, panel.backdropColor[4])
-		assert.is_true(math.abs(panel.backdropBorderColor[4] - 0.4) < 1e-9)
-		QuestWithFriends.Panel.setOpacity(0)
-		assert.are.equal(0, panel.backdropColor[4])
-		assert.are.equal(0, panel.backdropBorderColor[4])
-		QuestWithFriends.Panel.setOpacity(250)
-		assert.are.equal(100, QuestWithFriendsDB.panelOpacity)
 		assert.are.equal(0.8, panel.backdropBorderColor[4])
+		setAppearance("panelOpacity", 250)
+		assert.are.equal(100, QuestWithFriendsDB.panelOpacity)
+		setAppearance("panelColor", "ff336699")
+		assert.are.equal("336699", QuestWithFriendsDB.panelColor)
+		assert.same({ 0.2, 0.4, 0.6, 1 }, panel.backdropColor)
+		setAppearance("panelColor", "not a color")
+		assert.are.equal("06090e", QuestWithFriendsDB.panelColor)
 	end)
 
-	it("applies the saved background color without changing opacity", function()
-		QuestWithFriendsDB.panelColor, QuestWithFriendsDB.panelOpacity = "336699", 60
+	it("switches border styles and colors independently of the background", function()
+		local backdrops = {}
 		loadPanel()
-		assert.same({ 0.2, 0.4, 0.6, 0.6 }, panel.backdropColor)
-		QuestWithFriends.Panel.setColor("ff804000")
-		assert.are.equal("804000", QuestWithFriendsDB.panelColor)
-		assert.is_true(math.abs(panel.backdropColor[1] - 128 / 255) < 1e-9)
-		assert.is_true(math.abs(panel.backdropColor[2] - 64 / 255) < 1e-9)
-		assert.are.equal(0, panel.backdropColor[3])
-		assert.are.equal(0.6, panel.backdropColor[4])
-		QuestWithFriends.Panel.setColor("not a color")
-		assert.are.equal("06090e", QuestWithFriendsDB.panelColor)
+		function panel:SetBackdrop(backdrop)
+			backdrops[#backdrops + 1] = backdrop
+		end
+		setAppearance("panelBorder", "thin")
+		local thin = backdrops[#backdrops]
+		assert.are.equal("Interface\\Buttons\\WHITE8X8", thin.edgeFile)
+		assert.are.equal(1, thin.edgeSize)
+		assert.are.equal(1, thin.insets.left)
+		setAppearance("panelBorderColor", "ff804000")
+		assert.is_true(math.abs(panel.backdropBorderColor[1] - 128 / 255) < 1e-9)
+		assert.is_true(math.abs(panel.backdropBorderColor[2] - 64 / 255) < 1e-9)
+		assert.are.equal(0, panel.backdropBorderColor[3])
+		local before = panel.backdropBorderColor
+		setAppearance("panelBorder", "none")
+		local none = backdrops[#backdrops]
+		assert.is_nil(none.edgeFile)
+		assert.are.equal(0, none.insets.left)
+		assert.are.equal(before, panel.backdropBorderColor)
+		setAppearance("panelBorder", "rounded")
+		assert.are.equal("tooltip", QuestWithFriendsDB.panelBorder)
+		assert.are.equal("Interface\\Tooltips\\UI-Tooltip-Border", backdrops[#backdrops].edgeFile)
+	end)
+
+	it("scales the panel around its saved top-left corner", function()
+		QuestWithFriendsDB.panelPosition = { x = 300, y = -20 }
+		QuestWithFriendsDB.panelScale = 125
+		loadPanel()
+		assert.are.equal(1.25, panel:GetScale())
+		assert.same({ "TOPLEFT", "TOPLEFT", 300, -20 }, panel.point)
+		setAppearance("panelScale", 150)
+		assert.are.equal(1.5, panel:GetScale())
+		assert.are.equal(250, QuestWithFriendsDB.panelPosition.x)
+		assert.is_true(math.abs(QuestWithFriendsDB.panelPosition.y + 50 / 3) < 1e-9)
+		setAppearance("panelScale", 10)
+		assert.are.equal(50, QuestWithFriendsDB.panelScale)
+		assert.are.equal(0.5, panel:GetScale())
+	end)
+
+	it("uses addon font objects for text size, font and outline and restores alignment", function()
+		local fonts = {}
+		local function font(path, size, flags)
+			local object = { path = path, size = size, flags = flags }
+			function object:GetFont()
+				return self.path, self.size, self.flags
+			end
+			function object:CopyFontObject(other)
+				self.path, self.size, self.flags = other:GetFont()
+			end
+			function object:SetFont(newPath, newSize, newFlags)
+				self.path, self.size, self.flags = newPath, newSize, newFlags
+			end
+			return object
+		end
+		_G.GameFontNormal = font("Fonts\\FRIZQT__.TTF", 12, "")
+		_G.GameFontHighlight = font("Fonts\\FRIZQT__.TTF", 12, "")
+		_G.GameFontHighlightSmall = font("Fonts\\FRIZQT__.TTF", 10, "")
+		_G.CreateFont = function(name)
+			fonts[name] = font()
+			return fonts[name]
+		end
+		local ok, err = pcall(function()
+			QuestWithFriendsDB.panelTextScale = 120
+			loadPanel()
+			local small = fonts.QuestWithFriendsFont_small
+			assert.are.equal("QuestWithFriendsFont_small", panel.scope.fontObject)
+			assert.are.equal(12, small.size)
+			assert.are.equal("Fonts\\FRIZQT__.TTF", small.path)
+			panel.scope.justifyH = nil
+			setAppearance("panelFont", "arialn")
+			setAppearance("panelTextOutline", "thick")
+			assert.are.equal("Fonts\\ARIALN.TTF", small.path)
+			assert.are.equal("THICKOUTLINE", small.flags)
+			assert.are.equal("LEFT", panel.scope.justifyH)
+			setAppearance("panelTextScale", 150)
+			assert.are.equal(15, small.size)
+			assert.are.equal(18, fonts.QuestWithFriendsFont_normal.size)
+			setAppearance("panelFont", "lsm:Missing")
+			assert.are.equal("Fonts\\FRIZQT__.TTF", small.path)
+		end)
+		_G.CreateFont, _G.GameFontNormal, _G.GameFontHighlight, _G.GameFontHighlightSmall = nil, nil, nil, nil
+		assert(ok, err)
+	end)
+
+	it("offers built-in fonts only on Latin clients and adds shared-media fonts", function()
+		loadPanel()
+		local function keys()
+			local result = {}
+			for _, choice in ipairs(QuestWithFriends.Appearance.fontChoices()) do
+				result[#result + 1] = choice.key
+			end
+			return table.concat(result, ",")
+		end
+		local locale = "koKR"
+		_G.GetLocale = function()
+			return locale
+		end
+		assert.are.equal("default", keys())
+		locale = "enUS"
+		_G.LibStub = setmetatable({}, {
+			__call = function()
+				return {
+					List = function()
+						return { "Arial Narrow", "Expressway" }
+					end,
+				}
+			end,
+		})
+		assert.are.equal("default,arialn,frizqt,morpheus,skurri,lsm:Expressway", keys())
+		_G.GetLocale, _G.LibStub = nil, nil
 	end)
 
 	it("only permits moving and resizing while unlocked and shrinks again when locked", function()

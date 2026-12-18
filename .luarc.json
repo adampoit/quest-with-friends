@@ -45,6 +45,14 @@
     "UnitIsConnected",
     "UnitName",
     "QuestWithFriends",
-    "SLASH_QUESTWITHFRIENDS1"
+    "SLASH_QUESTWITHFRIENDS1",
+    "CreateFont",
+    "GetLocale",
+    "LibStub",
+    "GameFontNormal",
+    "GameFontHighlight",
+    "GameFontHighlightSmall",
+    "SETTINGS_DEFAULTS",
+    "SETTINGS_CURRENT_CATEGORY"
   ]
 }

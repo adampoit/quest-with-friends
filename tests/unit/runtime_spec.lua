@@ -2154,9 +2154,17 @@ describe("Quest With Friends party sync", function()
 				captured.category = { name = name }
 				return captured.category, captured.layout
 			end,
+			RegisterVerticalLayoutSubcategory = function(parent, name)
+				assert.are.equal(captured.category, parent)
+				captured.subcategories = captured.subcategories or {}
+				captured.subcategories[name] = { name = name, parent = parent }
+				return captured.subcategories[name]
+			end,
 			RegisterProxySetting = function(category, variable, varType, name, default, getter, setter)
-				assert.are.equal(captured.category, category)
-				local record = { variable = variable, varType = varType, name = name, default = default }
+				local subcategory = captured.subcategories and captured.subcategories.Appearance
+				assert.is_true(category == captured.category or category == subcategory)
+				local record =
+					{ variable = variable, varType = varType, name = name, default = default, category = category }
 				record.setting = {
 					GetValue = getter,
 					SetValue = function(_, value)
@@ -2523,49 +2531,77 @@ describe("Quest With Friends party sync", function()
 		assert.is_true(QuestWithFriendsDB.panelLocked)
 	end)
 
-	it("registers account-wide background appearance settings and sanitizes saved values", function()
+	it("registers account-wide appearance settings on their own page and sanitizes saved values", function()
 		local settings = captureSettings()
 		_G.ColorPickerFrame = {}
-		local opacities, colors = {}, {}
-		rawset(QuestWithFriends.Panel, "setOpacity", function(value)
-			opacities[#opacities + 1] = value
-			QuestWithFriendsDB.panelOpacity = QuestWithFriends.Appearance.normalizeOpacity(value)
-		end)
-		rawset(QuestWithFriends.Panel, "setColor", function(value)
-			colors[#colors + 1] = value
-			QuestWithFriendsDB.panelColor = QuestWithFriends.Appearance.normalizeColor(value)
+		local applied = {}
+		rawset(QuestWithFriends.Panel, "applyAppearance", function()
+			applied[#applied + 1] = true
 		end)
 		assert(loadfile("src/QuestWithFriends.lua"))()
 		_G.ColorPickerFrame = nil
-		local opacity = settings.settings.QuestWithFriendsPanelOpacity
-		assert.are.equal("Background opacity", opacity.name)
-		assert.are.equal("number", opacity.varType)
-		assert.are.equal(94, opacity.default)
-		assert.same({ minValue = 0, maxValue = 100, step = 1 }, opacity.options)
-		assert.are.equal(94, opacity.setting:GetValue())
-		local color = settings.settings.QuestWithFriendsPanelColor
-		assert.are.equal("Background color", color.name)
-		assert.are.equal("string", color.varType)
-		assert.are.equal("ff06090e", color.default)
-		assert.are.equal("ff06090e", color.setting:GetValue())
+		local page = settings.subcategories.Appearance
+		assert.is_not_nil(page)
+		local expected = {
+			PanelScale = { "Panel scale", "number", 100, { minValue = 50, maxValue = 200, step = 1 } },
+			PanelTextScale = { "Text size", "number", 100, { minValue = 80, maxValue = 150, step = 1 } },
+			PanelOpacity = { "Background opacity", "number", 94, { minValue = 0, maxValue = 100, step = 1 } },
+			PanelColor = { "Background color", "string", "ff06090e" },
+			PanelBorder = { "Border", "string", "tooltip" },
+			PanelBorderColor = { "Border color", "string", "ff47576e" },
+			PanelFont = { "Font", "string", "default" },
+			PanelTextOutline = { "Text outline", "string", "none" },
+		}
+		for suffix, values in pairs(expected) do
+			local record = settings.settings["QuestWithFriends" .. suffix]
+			assert(record, suffix)
+			assert.are.equal(page, record.category)
+			assert.are.equal(values[1], record.name)
+			assert.are.equal(values[2], record.varType)
+			assert.are.equal(values[3], record.default)
+			assert.are.equal(values[3], record.setting:GetValue())
+			if values[4] then
+				assert.same(values[4], record.options)
+			end
+		end
+		assert.are.equal(settings.category, settings.settings.QuestWithFriendsPanelLocked.category)
 
-		_G.QuestWithFriendsDB = { panelOpacity = 140, panelColor = "ZZZZZZ" }
+		_G.QuestWithFriendsDB = {
+			panelScale = 900,
+			panelOpacity = 37.4,
+			panelColor = "4A2B10",
+			panelBorder = "ornate",
+			panelBorderColor = "ZZZ",
+			panelFont = "lsm:Expressway",
+			panelTextOutline = "glow",
+			panelTextScale = "big",
+		}
 		fire("ADDON_LOADED", "QuestWithFriends")
-		assert.are.equal(100, opacity.setting:GetValue())
-		assert.are.equal("ff06090e", color.setting:GetValue())
-		_G.QuestWithFriendsDB = { panelOpacity = 37.4, panelColor = "4A2B10" }
-		fire("ADDON_LOADED", "QuestWithFriends")
-		assert.are.equal(37, opacity.setting:GetValue())
-		assert.are.equal("ff4a2b10", color.setting:GetValue())
+		local function value(suffix)
+			return settings.settings["QuestWithFriends" .. suffix].setting:GetValue()
+		end
+		assert.are.equal(200, value("PanelScale"))
+		assert.are.equal(37, value("PanelOpacity"))
+		assert.are.equal("ff4a2b10", value("PanelColor"))
+		assert.are.equal("tooltip", value("PanelBorder"))
+		assert.are.equal("ff47576e", value("PanelBorderColor"))
+		assert.are.equal("lsm:Expressway", value("PanelFont"))
+		assert.are.equal("none", value("PanelTextOutline"))
+		assert.are.equal(100, value("PanelTextScale"))
 
-		opacity.setting:SetValue(43)
-		color.setting:SetValue("ff102030")
-		assert.same({ 43 }, opacities)
-		assert.same({ "ff102030" }, colors)
+		settings.settings.QuestWithFriendsPanelBorder.setting:SetValue("thin")
+		settings.settings.QuestWithFriendsPanelColor.setting:SetValue("ff102030")
+		assert.are.equal("thin", QuestWithFriendsDB.panelBorder)
 		assert.are.equal("102030", QuestWithFriendsDB.panelColor)
+		assert.are.equal(2, #applied)
+		local outlines = {}
+		for _, option in ipairs(settings.settings.QuestWithFriendsPanelTextOutline.options) do
+			outlines[#outlines + 1] = option.value
+		end
+		assert.same({ "none", "outline", "thick" }, outlines)
 	end)
 
-	it("pairs only the opacity slider row with an exact percentage box", function()
+	it("pairs each percentage slider row with an exact entry box that follows pooled rows", function()
 		local settings = captureSettings()
 		local initializers = {}
 		local base = {
@@ -2573,10 +2609,14 @@ describe("Quest With Friends party sync", function()
 			Resetter = function() end,
 		}
 		local createSlider = Settings.CreateSlider
-		Settings.CreateSlider = function(...)
-			createSlider(...)
+		Settings.CreateSlider = function(_, setting, ...)
+			createSlider(_, setting, ...)
 			local initializer = setmetatable({}, { __index = base })
-			initializers[#initializers + 1] = initializer
+			for variable, record in pairs(settings.settings) do
+				if record.setting == setting then
+					initializers[variable] = initializer
+				end
+			end
 			return initializer
 		end
 		local boxes = {}
@@ -2633,15 +2673,16 @@ describe("Quest With Friends party sync", function()
 			boxes[#boxes + 1] = box
 			return box
 		end
-		rawset(QuestWithFriends.Panel, "setOpacity", function(value)
-			QuestWithFriendsDB.panelOpacity = QuestWithFriends.Appearance.normalizeOpacity(value)
-		end)
+		rawset(QuestWithFriends.Panel, "applyAppearance", function() end)
 		local ok, err = pcall(function()
 			assert(loadfile("src/QuestWithFriends.lua"))()
 			fire("ADDON_LOADED", "QuestWithFriends")
-			assert.are.equal(1, #initializers)
+			local opacity = initializers.QuestWithFriendsPanelOpacity
+			local scale = initializers.QuestWithFriendsPanelScale
+			assert.is_not_nil(opacity)
+			assert.is_not_nil(scale)
 			local row = { SliderWithSteppers = { Slider = {} } }
-			initializers[1]:InitFrame(row)
+			opacity:InitFrame(row)
 			assert.are.equal(1, #boxes)
 			local box = boxes[1]
 			assert.is_true(box.shown)
@@ -2655,7 +2696,6 @@ describe("Quest With Friends party sync", function()
 			box.focused, box.text = true, "250"
 			box.scripts.OnEnterPressed(box)
 			assert.are.equal(100, QuestWithFriendsDB.panelOpacity)
-			assert.are.equal("100", box.text)
 
 			box.focused, box.text = true, ""
 			box.scripts.OnEnterPressed(box)
@@ -2665,11 +2705,17 @@ describe("Quest With Friends party sync", function()
 			settings.settings.QuestWithFriendsPanelOpacity.setting:SetValue(12)
 			assert.are.equal("12", box.text)
 
-			initializers[1]:Resetter(row)
+			-- The pooled row is reused for Panel scale; the same box must now edit scale, not opacity.
+			opacity:Resetter(row)
 			assert.is_false(box.shown)
-			initializers[1]:InitFrame(row)
+			scale:InitFrame(row)
 			assert.are.equal(1, #boxes)
 			assert.is_true(box.shown)
+			assert.are.equal("100", box.text)
+			box.focused, box.text = true, "20"
+			box.scripts.OnEnterPressed(box)
+			assert.are.equal(50, QuestWithFriendsDB.panelScale)
+			assert.are.equal(12, QuestWithFriendsDB.panelOpacity)
 		end)
 		_G.CreateFrame = originalCreateFrame
 		assert(ok, err)

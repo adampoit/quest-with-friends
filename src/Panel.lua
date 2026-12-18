@@ -114,32 +114,89 @@ local function finishLayout()
 end
 
 local BORDER_ALPHA = 0.8
+local borders = {
+	tooltip = { edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border", edgeSize = 12, inset = 3 },
+	thin = { edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = 1, inset = 1 },
+	none = { inset = 0 },
+}
+local themedStrings = setmetatable({}, { __mode = "k" })
 
-local function applyAppearance()
-	local Appearance = QWF.Appearance
-	local alpha = Appearance.normalizeOpacity(QWF.db.panelOpacity) / 100
-	local r, g, b = Appearance.colorComponents(QWF.db.panelColor)
-	panel:SetBackdropColor(r, g, b, alpha)
-	-- Fade the border with the background so a fully transparent panel leaves only text.
-	panel:SetBackdropBorderColor(
-		0.28,
-		0.34,
-		0.43,
-		BORDER_ALPHA * math.min(1, alpha / (Appearance.DEFAULT_OPACITY / 100))
-	)
-end
-
-function QWF.Panel.setOpacity(percent)
-	QWF.db.panelOpacity = QWF.Appearance.normalizeOpacity(percent)
-	if panel then
-		applyAppearance()
+-- Font objects reset justification and color, so restore each string's own presentation.
+local function setThemedFont(text, role, justifyH)
+	themedStrings[text] = { role = role, justifyH = justifyH }
+	local color = text.GetTextColor and { text:GetTextColor() }
+	local fontName = QWF.Appearance.font(role)
+	text:SetFontObject(fontName)
+	-- Not every client re-reads a font object's later changes, so apply the resolved font directly too.
+	local object = _G[fontName]
+	if object and object.GetFont and text.SetFont then
+		local path, size, flags = object:GetFont()
+		if path and size then
+			text:SetFont(path, size, flags or "")
+		end
+	end
+	if justifyH then
+		text:SetJustifyH(justifyH)
+	end
+	if color and color[1] then
+		text:SetTextColor(unpack(color))
 	end
 end
 
-function QWF.Panel.setColor(hex)
-	QWF.db.panelColor = QWF.Appearance.normalizeColor(hex)
-	if panel then
-		applyAppearance()
+local function themedText(parent, role, justifyH)
+	local text = parent:CreateFontString(nil, "OVERLAY", QWF.Appearance.font(role))
+	setThemedFont(text, role, justifyH)
+	return text
+end
+
+local function applyBackdrop()
+	local Appearance = QWF.Appearance
+	local border = borders[Appearance.get("panelBorder")]
+	panel:SetBackdrop({
+		bgFile = "Interface\\ChatFrame\\ChatFrameBackground",
+		edgeFile = border.edgeFile,
+		tile = true,
+		tileSize = 16,
+		edgeSize = border.edgeSize,
+		insets = { left = border.inset, right = border.inset, top = border.inset, bottom = border.inset },
+	})
+	local r, g, b = Appearance.colorComponents(Appearance.get("panelColor"))
+	panel:SetBackdropColor(r, g, b, Appearance.get("panelOpacity") / 100)
+	if border.edgeFile then
+		r, g, b = Appearance.colorComponents(Appearance.get("panelBorderColor"))
+		panel:SetBackdropBorderColor(r, g, b, BORDER_ALPHA)
+	end
+end
+
+-- Saved offsets are in the panel's own scaled units; convert them so the top-left corner stays put.
+local function applyScale()
+	local target = QWF.Appearance.get("panelScale") / 100
+	local current = panel:GetScale()
+	if math.abs(target - current) < 0.001 then
+		return false
+	end
+	panel:SetScale(target)
+	local position = QWF.db.panelPosition
+	if type(position) == "table" and finite(position.x) and finite(position.y) then
+		local x, y = position.x * current / target, position.y * current / target
+		panel:ClearAllPoints()
+		panel:SetPoint("TOPLEFT", UIParent, "TOPLEFT", x, y)
+		QWF.db.panelPosition = { x = x, y = y }
+	end
+	return true
+end
+
+function QWF.Panel.applyAppearance()
+	if not panel then
+		return
+	end
+	applyScale()
+	applyBackdrop()
+	for text, theme in pairs(themedStrings) do
+		setThemedFont(text, theme.role, theme.justifyH)
+	end
+	if redraw and panel:IsShown() then
+		redraw()
 	end
 end
 
@@ -293,6 +350,8 @@ end
 local function createPanel()
 	QWF.db.collapsedQuests = type(QWF.db.collapsedQuests) == "table" and QWF.db.collapsedQuests or {}
 	panel = CreateFrame("Frame", "QuestWithFriendsPanel", UIParent, "BackdropTemplate")
+	-- Saved offsets were recorded at the saved scale, so apply it before anchoring.
+	panel:SetScale(QWF.Appearance.get("panelScale") / 100)
 	panel:SetSize(DEFAULT_WIDTH, 78)
 	local position = QWF.db.panelPosition
 	if type(position) == "table" and finite(position.x) and finite(position.y) then
@@ -301,15 +360,7 @@ local function createPanel()
 		panel:SetPoint("TOPRIGHT", UIParent, "TOPRIGHT", -36, -180)
 	end
 	panel:SetFrameStrata("MEDIUM")
-	panel:SetBackdrop({
-		bgFile = "Interface\\ChatFrame\\ChatFrameBackground",
-		edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
-		tile = true,
-		tileSize = 16,
-		edgeSize = 12,
-		insets = { left = 3, right = 3, top = 3, bottom = 3 },
-	})
-	applyAppearance()
+	applyBackdrop()
 	panel:SetMovable(true)
 	panel:SetResizable(true)
 	panel:SetClampedToScreen(true)
@@ -346,7 +397,7 @@ local function createPanel()
 		end
 	end)
 
-	local heading = panel:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+	local heading = themedText(panel, "normal", "LEFT")
 	heading:SetPoint("LEFT", panel, "TOPLEFT", PANEL_INSET, -CONTROL_INSET - 12)
 	heading:SetText(QWF.title or "Quest With Friends")
 	heading:SetTextColor(0.94, 0.95, 0.97)
@@ -362,23 +413,20 @@ local function createPanel()
 		finishLayout()
 	end)
 
-	panel.status = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+	panel.status = themedText(panel, "highlight", "LEFT")
 	panel.status:SetPoint("TOPLEFT", PANEL_INSET, -STATUS_Y)
 	panel.status:SetWidth(DEFAULT_WIDTH - 2 * PANEL_INSET)
-	panel.status:SetJustifyH("LEFT")
 
-	panel.scope = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+	panel.scope = themedText(panel, "small", "LEFT")
 	panel.scope:SetPoint("TOPLEFT", PANEL_INSET, -STATUS_Y - 18)
 	panel.scope:SetWidth(DEFAULT_WIDTH - 2 * PANEL_INSET)
-	panel.scope:SetJustifyH("LEFT")
 	panel.scope:SetTextColor(0.72, 0.78, 0.85)
 
 	panel.updating = CreateFrame("Frame", nil, panel)
 	panel.updating:SetSize(UPDATING_WIDTH, 15)
 	panel.updating:EnableMouse(true)
-	local updatingText = panel.updating:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+	local updatingText = themedText(panel.updating, "small", "RIGHT")
 	updatingText:SetAllPoints()
-	updatingText:SetJustifyH("RIGHT")
 	updatingText:SetTextColor(0.72, 0.78, 0.85)
 	updatingText:SetText("Updating")
 	panel.updating:SetScript("OnEnter", function(self)
@@ -405,7 +453,6 @@ local function createPanel()
 	lockHighlight:SetAllPoints()
 	lockHighlight:SetColorTexture(1, 1, 1, 0.08)
 	heading:SetPoint("RIGHT", panel.lock, "LEFT", -8, 0)
-	heading:SetJustifyH("LEFT")
 	heading:SetWordWrap(false)
 	panel.lock:RegisterForClicks("LeftButtonUp")
 	panel.lock:SetScript("OnClick", function()
@@ -424,8 +471,7 @@ local function createPanel()
 		end
 	end)
 	panel.lock:SetScript("OnHide", panel.lock:GetScript("OnLeave"))
-	panel.hint = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-	panel.hint:SetJustifyH("LEFT")
+	panel.hint = themedText(panel, "small", "LEFT")
 	panel.hint:SetTextColor(0.72, 0.78, 0.85)
 	panel.hint:SetText("Drag header or corner")
 
@@ -533,9 +579,8 @@ local function setQuestHeading(row, group, collapsed, y, width)
 		button.indicator:SetSize(12, 12)
 		button.indicator:SetTexture((QWF.assetPath or "Interface\\AddOns\\QuestWithFriends\\Media\\") .. "QuestToggle")
 		button.indicator:SetVertexColor(0.72, 0.79, 0.88)
-		button.summary = button:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+		button.summary = themedText(button, "small", "RIGHT")
 		button.summary:SetPoint("RIGHT", 0, 0)
-		button.summary:SetJustifyH("RIGHT")
 		button.summary:SetWordWrap(false)
 		button:SetScript("OnClick", function(self, mouseButton)
 			if mouseButton == "RightButton" then
@@ -647,8 +692,7 @@ local function addRow(text, y, kind, questID, group, collapsed, parent, availabl
 	activeRows = activeRows + 1
 	local row = rows[activeRows]
 	if not row then
-		row = parent:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-		row:SetJustifyH("LEFT")
+		row = themedText(parent, "small", "LEFT")
 		row:SetJustifyV("TOP")
 		row:SetWordWrap(true)
 		rows[#rows + 1] = row
@@ -742,7 +786,12 @@ local function addRow(text, y, kind, questID, group, collapsed, parent, availabl
 		row:SetTextColor(0.94, 0.95, 0.97)
 	end
 	row:Show()
-	return y + math.max(group and 20 or 15, row:GetStringHeight()) + (kind == "quest" and 2 or 3)
+	local height = math.max(group and 20 or 15, row:GetStringHeight() + (group and 5 or 0))
+	if group then
+		-- Larger text sizes need a taller click target than the default heading row.
+		row.toggleButton:SetHeight(height)
+	end
+	return y + height + (kind == "quest" and 2 or 3)
 end
 
 function QWF.Panel.hide()
@@ -827,8 +876,7 @@ function QWF.Panel.show(groups, complete, zoneFilter, onToggle, onShare, notices
 	end
 	panel.updating:SetShown(updating)
 	panel.filter:GenerateMenu()
-	panel.status:SetFontObject(showPreviewNotice and "GameFontHighlightSmall" or "GameFontHighlight")
-	panel.status:SetJustifyH("LEFT")
+	setThemedFont(panel.status, showPreviewNotice and "small" or "highlight", "LEFT")
 	if ignoredView then
 		panel.status:SetText("Ignored quests (" .. #groups .. ")")
 		panel.status:SetTextColor(0.72, 0.78, 0.85)
@@ -879,8 +927,7 @@ function QWF.Panel.show(groups, complete, zoneFilter, onToggle, onShare, notices
 				ignoreActions.onUndo()
 			end
 		end)
-		panel.sessionText = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-		panel.sessionText:SetJustifyH("LEFT")
+		panel.sessionText = themedText(panel, "small", "LEFT")
 		panel.sessionText:SetTextColor(0.72, 0.78, 0.85)
 	end
 	if panel.sessionAction then
