@@ -5,3 +5,9 @@ dist/
 __pycache__/
 QuestEquivalences.generated.lua
 QuestEquivalences.forever.generated.lua
+
+# DO NOT EDIT: gitignore-common convention
+.DS_Store
+Thumbs.db
+*.log
+# END DO NOT EDIT
