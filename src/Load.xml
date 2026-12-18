@@ -14,6 +14,7 @@
 	<Script file="ItemStock.lua"/>
 	<Script file="NativeProgress.lua"/>
 	<Script file="Preview.lua"/>
+	<Script file="Appearance.lua"/>
 	<Script file="QuestWithFriends.lua"/>
 	<Script file="Panel.lua"/>
 </Ui>

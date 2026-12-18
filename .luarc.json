@@ -23,6 +23,8 @@
     "GetInstanceInfo",
     "GameTooltip",
     "MenuUtil",
+    "ColorPickerFrame",
+    "Settings",
     "Menu",
     "StaticPopupDialogs",
     "StaticPopup_Show",

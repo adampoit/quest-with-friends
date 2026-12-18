@@ -94,8 +94,12 @@ describe("Quest With Friends panel", function()
 		end
 		function w:SetFrameStrata(...) end
 		function w:SetBackdrop(...) end
-		function w:SetBackdropColor(...) end
-		function w:SetBackdropBorderColor(...) end
+		function w:SetBackdropColor(...)
+			self.backdropColor = { ... }
+		end
+		function w:SetBackdropBorderColor(...)
+			self.backdropBorderColor = { ... }
+		end
 		function w:SetMovable(...) end
 		function w:EnableMouse(value)
 			self.mouseEnabled = value
@@ -259,6 +263,7 @@ describe("Quest With Friends panel", function()
 
 	local function loadPanel()
 		_G.QuestWithFriends = { db = QuestWithFriendsDB }
+		assert(loadfile("src/Appearance.lua"))()
 		assert(loadfile("src/Panel.lua"))()
 		QuestWithFriends.Panel.show({}, true, true, function() end)
 	end
@@ -1678,6 +1683,37 @@ describe("Quest With Friends panel", function()
 		assert.same({ panel, "BOTTOMLEFT", 14, 19 }, panel.status.points.LEFT)
 		assert.are.equal(35, panel.scroll.points.BOTTOMRIGHT[4])
 		assert.is_nil(panel.stopPreview)
+	end)
+
+	it("applies the saved background opacity and updates it live", function()
+		QuestWithFriendsDB.panelOpacity = nil
+		loadPanel()
+		assert.are.equal(0.94, panel.backdropColor[4])
+		assert.are.equal(0.8, panel.backdropBorderColor[4])
+		QuestWithFriends.Panel.setOpacity(47)
+		assert.are.equal(47, QuestWithFriendsDB.panelOpacity)
+		assert.are.equal(0.47, panel.backdropColor[4])
+		assert.is_true(math.abs(panel.backdropBorderColor[4] - 0.4) < 1e-9)
+		QuestWithFriends.Panel.setOpacity(0)
+		assert.are.equal(0, panel.backdropColor[4])
+		assert.are.equal(0, panel.backdropBorderColor[4])
+		QuestWithFriends.Panel.setOpacity(250)
+		assert.are.equal(100, QuestWithFriendsDB.panelOpacity)
+		assert.are.equal(0.8, panel.backdropBorderColor[4])
+	end)
+
+	it("applies the saved background color without changing opacity", function()
+		QuestWithFriendsDB.panelColor, QuestWithFriendsDB.panelOpacity = "336699", 60
+		loadPanel()
+		assert.same({ 0.2, 0.4, 0.6, 0.6 }, panel.backdropColor)
+		QuestWithFriends.Panel.setColor("ff804000")
+		assert.are.equal("804000", QuestWithFriendsDB.panelColor)
+		assert.is_true(math.abs(panel.backdropColor[1] - 128 / 255) < 1e-9)
+		assert.is_true(math.abs(panel.backdropColor[2] - 64 / 255) < 1e-9)
+		assert.are.equal(0, panel.backdropColor[3])
+		assert.are.equal(0.6, panel.backdropColor[4])
+		QuestWithFriends.Panel.setColor("not a color")
+		assert.are.equal("06090e", QuestWithFriendsDB.panelColor)
 	end)
 
 	it("only permits moving and resizing while unlocked and shrinks again when locked", function()

@@ -69,6 +69,7 @@ describe("Quest With Friends installation identity", function()
 				"src/QuestIgnores.lua",
 				"src/ItemStock.lua",
 				"src/Preview.lua",
+				"src/Appearance.lua",
 				"dev/Development.lua",
 				"src/QuestWithFriends.lua",
 				"src/Panel.lua",

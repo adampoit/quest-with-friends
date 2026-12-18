@@ -47,6 +47,7 @@ local function initializeSettings()
 	_G[savedVariables] = QWF.db
 	QWF.db.debugMode = QWF.db.debugMode == true
 	QWF.db.panelLocked = QWF.db.panelLocked ~= false
+	QWF.Appearance.normalizeSaved(QWF.db)
 	QWF.db.hideLowLevelQuests = QWF.db.hideLowLevelQuests == true
 	if QWF.db.joinQuestBehavior ~= "auto" and QWF.db.joinQuestBehavior ~= "keep" then
 		QWF.db.joinQuestBehavior = "ask"
@@ -1656,6 +1657,7 @@ then
 		"Uncheck to move and resize the panel. While unlocked, it shows its full maximum height. "
 			.. "The lock icon beside View also toggles this setting. Layout is shared across characters."
 	)
+	QWF.Appearance.addSettings(category, addonName)
 	if Settings.CreateDropdown and Settings.CreateControlTextContainer then
 		local joinSetting = Settings.RegisterProxySetting(
 			category,

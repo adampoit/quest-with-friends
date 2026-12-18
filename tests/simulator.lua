@@ -443,6 +443,26 @@ local function screenshotSettings()
 	error("Addon settings category not found")
 end
 
+local NATIVE_SETTING_NAMES = {
+	"Debug mode",
+	"Lock panel",
+	"Background color",
+	"Background opacity",
+	"Existing quests when the party changes",
+	"Preview appearance",
+}
+
+local function assertNativeSettingRows(names)
+	local seen = {}
+	for _, initializer in ipairs(names) do
+		seen[initializer:GetName()] = true
+	end
+	for _, name in ipairs(NATIVE_SETTING_NAMES) do
+		assertTrue(seen[name] == true)
+	end
+	assertEquals(#NATIVE_SETTING_NAMES, #names)
+end
+
 local function screenshotControl(name)
 	local _, layout = screenshotSettings()
 	for _, initializer in ipairs(layout:GetInitializers()) do
@@ -475,14 +495,19 @@ if QuestWithFriends.isDevelopment then
 		local header = screenshotControl("Screenshot tools")
 		assertFalse(header:ShouldShow())
 		local provider = SettingsPanel:GetSettingsList().ScrollBox:GetDataProvider()
-		assertEquals(4, provider:GetSize())
+		local visible = {}
+		provider:ForEach(function(initializer)
+			visible[#visible + 1] = initializer
+		end)
+		assertNativeSettingRows(visible)
 		SlashCmdList.QUESTWITHFRIENDS("screenshot")
 		assertTrue(header:ShouldShow())
-		assertEquals(9, provider:GetSize())
+		-- Header plus the five screenshot buttons appear only while tools are revealed.
+		assertEquals(#NATIVE_SETTING_NAMES + 5, provider:GetSize())
 		assertFalse(QuestWithFriendsPanel:IsShown())
 		SlashCmdList.QUESTWITHFRIENDS("screenshot")
 		assertFalse(header:ShouldShow())
-		assertEquals(4, provider:GetSize())
+		assertEquals(#NATIVE_SETTING_NAMES, provider:GetSize())
 		assertTrue(SettingsPanel:IsShown())
 		SettingsPanel:Hide()
 	end)
@@ -569,7 +594,7 @@ if QuestWithFriends.isDevelopment then
 else
 	test("release settings omit screenshot tools", function()
 		local _, layout = screenshotSettings()
-		assertEquals(4, #layout:GetInitializers())
+		assertNativeSettingRows(layout:GetInitializers())
 		assertEquals(nil, QuestWithFriends.Development)
 	end)
 end
@@ -1469,4 +1494,64 @@ partyTest("header lock toggle and native settings stay in sync in both direction
 	panel.lock:Click()
 	assertTrue(setting:GetValue())
 	QuestWithFriendsDB.panelSize = nil
+end)
+
+partyTest("native appearance settings drive the panel backdrop and exact opacity entry", function(quests)
+	sendSnapshot(quests)
+	local panel = QuestWithFriendsPanel
+	local opacity = Settings.GetSetting(QuestWithFriends.name .. "PanelOpacity")
+	local color = Settings.GetSetting(QuestWithFriends.name .. "PanelColor")
+	assertNotNil(opacity)
+	assertNotNil(color)
+	local savedOpacity, savedColor = QuestWithFriendsDB.panelOpacity, QuestWithFriendsDB.panelColor
+	local ok, err = pcall(function()
+		opacity:SetValue(37)
+		local _, _, _, alpha = panel:GetBackdropColor()
+		assertAlmostEquals(0.37, alpha)
+		color:SetValue("ff336699")
+		local r, g, b, a = panel:GetBackdropColor()
+		assertAlmostEquals(0.2, r)
+		assertAlmostEquals(0.4, g)
+		assertAlmostEquals(0.6, b)
+		assertAlmostEquals(0.37, a)
+
+		local category = screenshotSettings()
+		SettingsPanel:OpenToCategory(category:GetID())
+		local row
+		local function find(frame, depth)
+			if row or depth > 12 then
+				return
+			end
+			if frame.SliderWithSteppers and frame.data and frame.data.name == "Background opacity" then
+				row = frame
+				return
+			end
+			for _, child in ipairs({ frame:GetChildren() }) do
+				find(child, depth + 1)
+			end
+		end
+		find(SettingsPanel, 0)
+		assertNotNil(row)
+		local box
+		for _, child in ipairs({ row:GetChildren() }) do
+			if child:GetObjectType() == "EditBox" and child:IsShown() then
+				box = child
+			end
+		end
+		assertNotNil(box)
+		assertEquals("37", box:GetText())
+		box:SetText("82")
+		box:GetScript("OnEnterPressed")(box)
+		assertEquals(82, QuestWithFriendsDB.panelOpacity)
+		assertAlmostEquals(82, row.SliderWithSteppers.Slider:GetValue())
+		row.SliderWithSteppers.Slider:SetValue(64)
+		assertEquals(64, QuestWithFriendsDB.panelOpacity)
+		assertEquals("64", box:GetText())
+	end)
+	SettingsPanel:Hide()
+	QuestWithFriends.Panel.setOpacity(savedOpacity)
+	QuestWithFriends.Panel.setColor(savedColor)
+	if not ok then
+		error(err)
+	end
 end)

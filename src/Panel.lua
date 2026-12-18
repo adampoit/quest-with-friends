@@ -113,6 +113,36 @@ local function finishLayout()
 	end
 end
 
+local BORDER_ALPHA = 0.8
+
+local function applyAppearance()
+	local Appearance = QWF.Appearance
+	local alpha = Appearance.normalizeOpacity(QWF.db.panelOpacity) / 100
+	local r, g, b = Appearance.colorComponents(QWF.db.panelColor)
+	panel:SetBackdropColor(r, g, b, alpha)
+	-- Fade the border with the background so a fully transparent panel leaves only text.
+	panel:SetBackdropBorderColor(
+		0.28,
+		0.34,
+		0.43,
+		BORDER_ALPHA * math.min(1, alpha / (Appearance.DEFAULT_OPACITY / 100))
+	)
+end
+
+function QWF.Panel.setOpacity(percent)
+	QWF.db.panelOpacity = QWF.Appearance.normalizeOpacity(percent)
+	if panel then
+		applyAppearance()
+	end
+end
+
+function QWF.Panel.setColor(hex)
+	QWF.db.panelColor = QWF.Appearance.normalizeColor(hex)
+	if panel then
+		applyAppearance()
+	end
+end
+
 function QWF.Panel.setLocked(locked)
 	QWF.db.panelLocked = locked ~= false
 	if panel then
@@ -279,8 +309,7 @@ local function createPanel()
 		edgeSize = 12,
 		insets = { left = 3, right = 3, top = 3, bottom = 3 },
 	})
-	panel:SetBackdropColor(0.025, 0.035, 0.055, 0.94)
-	panel:SetBackdropBorderColor(0.28, 0.34, 0.43, 0.8)
+	applyAppearance()
 	panel:SetMovable(true)
 	panel:SetResizable(true)
 	panel:SetClampedToScreen(true)
