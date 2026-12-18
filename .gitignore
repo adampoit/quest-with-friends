@@ -11,3 +11,12 @@ QuestEquivalences.forever.generated.lua
 Thumbs.db
 *.log
 # END DO NOT EDIT
+
+# DO NOT EDIT: gitignore-ide convention
+.vs/
+.idea/
+*.cache
+*.user
+*.userprefs
+_ReSharper*
+# END DO NOT EDIT
