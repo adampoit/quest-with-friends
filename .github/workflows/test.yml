@@ -65,7 +65,7 @@ jobs:
           context: ./tools/simulator
           platforms: linux/amd64
           target: test
-          tags: wow-ui-sim:0.1.32-portable
+          tags: wow-ui-sim:0.1.42-portable
           load: true
           cache-from: type=gha
           cache-to: type=gha,mode=max
@@ -74,8 +74,8 @@ jobs:
           docker run --rm \
             -e WOW_SIM_LOAD_OUT_OF_DATE_ADDONS=1 \
             -v "$GITHUB_WORKSPACE:/app/Interface/AddOns/QuestWithFriends:ro" \
-            wow-ui-sim:0.1.32-portable run-tests QuestWithFriends
+            wow-ui-sim:0.1.42-portable run-tests QuestWithFriends
           docker run --rm \
             -e WOW_SIM_LOAD_OUT_OF_DATE_ADDONS=1 \
             -v "$GITHUB_WORKSPACE:/app/Interface/AddOns/QuestWithFriendsDev:ro" \
-            wow-ui-sim:0.1.32-portable run-tests QuestWithFriendsDev
+            wow-ui-sim:0.1.42-portable run-tests QuestWithFriendsDev

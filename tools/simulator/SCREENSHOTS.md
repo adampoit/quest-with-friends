@@ -1,6 +1,6 @@
 # Screenshot scenes
 
-Use `bash tools/capture_preview.sh` from the repository root for the normal `/qwf preview` scene, centered at 1.5× scale on an 800×600 canvas. Build prerequisites, asset discovery and faithful/debug color modes are described in [DEVELOPING.md](../../DEVELOPING.md#simulator-screenshots).
+Use `bash tools/capture_preview.sh` from the repository root for the normal `/qwf preview` scene, centered at 1.5× scale on an 800×600 canvas. Build prerequisites, local renderer patches and asset discovery are described in [tools/README.md](../README.md#simulator).
 
 Use `--dev` when a scene needs the promotional screenshot controls. This loads **Quest With Friends (Dev)** with its separate settings category; locate it by `QuestWithFriends.title` rather than a hardcoded release title. Read or change the active settings through `QuestWithFriends.db`, not `QuestWithFriendsDB`. Normal appearance-preview captures do not need `--dev`.
 
@@ -103,4 +103,4 @@ For sort or filter states, use their menu responders or saved preferences before
 - The runner logs the scene, filter, canvas, asset source and renderer output. Docker failures, reported setup errors and missing/empty images fail without replacing the previous screenshot. Temporary capture directories and containers are cleaned up; the log remains.
 - Add scene assertions for the UI state you expect. Capture success alone cannot prove the relevant UI is visible. Open the generated image and check for clipping, incorrect scale, missing assets and unexpected overlays.
 - `--visibility-boost` is for debugging dark surfaces, not color judgments. Label images as **simulator previews**; they do not replace live-client validation.
-- The preview renderer applies a two-UI-unit optical correction to top-aligned FontStrings. `--stock-text-position` disables it and preserves a separately named capture. This is a small-font visual calibration, not native font-metrics parity; see [Simulator screenshots](../../DEVELOPING.md#simulator-screenshots) for the calibration scope and comparison flags.
+- The preview renderer applies a two-UI-unit optical correction to top-aligned FontStrings. `--stock-text-position` disables it and preserves a separately named capture. This is a small-font visual calibration, not native font-metrics parity; see [tools/README.md](../README.md#simulator) for the calibration scope.

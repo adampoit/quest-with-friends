@@ -1,0 +1,19 @@
+diff --git a/src/lua_api/rect_geometry.rs b/src/lua_api/rect_geometry.rs
+index b0321a9..6506652 100644
+--- a/src/lua_api/rect_geometry.rs
++++ b/src/lua_api/rect_geometry.rs
+@@ -86,6 +86,14 @@ fn anchor_targets(state: &LuaState, id: u64) -> LuaResult<(Vec<(u64, bool)>, boo
+                 unresolved_name = true;
+                 continue;
+             }
++            // StartMoving re-anchors to the screen coordinate root, which is always
++            // resolvable but is not a registered widget.
++            if anchor.relative_to_id
++                == Some(crate::widget::clamp_geometry::COORDINATE_ROOT)
++                && crate::widget::clamp_geometry::uses_retail_clamp_producers()
++            {
++                continue;
++            }
+             let Some(target_id) = anchor
+                 .relative_to_id
+                 .map(|target_id| target_id as u64)

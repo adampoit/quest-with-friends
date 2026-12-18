@@ -50,7 +50,7 @@ class SimulatorBuildTests(unittest.TestCase):
 				"--target",
 				"test",
 				"--tag",
-				"wow-ui-sim:0.1.32-portable",
+				"wow-ui-sim:0.1.42-portable",
 				"--progress=plain",
 				str(ROOT / "tools" / "simulator"),
 			],
@@ -60,7 +60,7 @@ class SimulatorBuildTests(unittest.TestCase):
 		result, calls = self.run_build(["--preview", "--no-cache"])
 		self.assertEqual(result.returncode, 0, result.stderr)
 		self.assertEqual(
-			calls[3:7], ["--target", "preview", "--tag", "wow-ui-sim:0.1.32-preview"]
+			calls[3:7], ["--target", "preview", "--tag", "wow-ui-sim:0.1.42-preview"]
 		)
 		self.assertEqual(calls[7], "--no-cache")
 		self.assertNotIn("--preview", calls)

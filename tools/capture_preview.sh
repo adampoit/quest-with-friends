@@ -129,12 +129,12 @@ if [[ "$no_game_assets" == 0 ]]; then
 		done
 		asset_source="auto-discovered above addon"
 		if [[ -z "$install_path" ]]; then
-			asset_source="not found; fallback assets may be missing"
+			asset_source="not found; fallback assets may be missing (set WOW_INSTALL_PATH to the WoW root containing Data and .build.info)"
 		fi
 	fi
 fi
 
-image=wow-ui-sim:0.1.32-preview
+image=wow-ui-sim:0.1.42-preview
 if ! image_color=$(docker image inspect --format '{{index .Config.Labels "local.wow-ui-sim.preview-color"}}' "$image" 2>/dev/null); then
 	printf 'Build the renderer first: bash "%s/build_simulator_image.sh" --preview\n' "$script_dir" >&2
 	exit 1

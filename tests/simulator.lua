@@ -134,9 +134,7 @@ local function chooseFilter(text)
 end
 
 local function rightClickHeading(row)
-	-- v0.1.32's Button:Click does not forward the right-button argument.
-	local button = row.toggleButton
-	button:GetScript("OnClick")(button, "RightButton")
+	row.toggleButton:Click("RightButton")
 end
 
 local function abandonAction(row)
@@ -265,8 +263,8 @@ local function outgoingSnapshot(messages)
 	return quests
 end
 
--- v0.1.32 drops timers queued inside timer callbacks. Pump short transport
--- timers on successive frames; watchdog timing is covered by the clocked suite.
+-- Pump short transport timers on successive frames for deterministic ordering;
+-- watchdog timing is covered by the clocked suite.
 local function partyTest(name, callback)
 	async_test(name, function(done)
 		local originalSend = C_ChatInfo.SendAddonMessage

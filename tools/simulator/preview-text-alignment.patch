@@ -1,6 +1,8 @@
+diff --git a/src/iced_app/quad_builders.rs b/src/iced_app/quad_builders.rs
+index 31af59e..ddf8264 100644
 --- a/src/iced_app/quad_builders.rs
 +++ b/src/iced_app/quad_builders.rs
-@@ -181,6 +181,9 @@
+@@ -204,6 +204,9 @@ pub(super) fn emit_widget_text_quads(
      let color = color_with_alpha(&f.text_color, layout.alpha);
      let shadow = (f.shadow_color.a > 0.0).then(|| color_with_alpha(&f.shadow_color, layout.alpha));
      let clip_bounds = layout.bounds;
@@ -8,14 +10,12 @@
 +        layout.bounds.y -= preview_text_top_inset(f.widget_type, layout.justify_v, f.effective_scale);
 +    }
      let vert_before = text_renderer.batch.vertices.len();
-     if !f.text_segments.is_empty() {
-         emit_widget_text_segment_quads(text_renderer, f, layout, shadow);
-@@ -207,6 +210,36 @@
-         f.text_stripped.as_deref(),
-     );
+     if widget_text_has_inline_icons(f, layout.text) {
+         emit_widget_inline_text_quads(text_renderer, f, &layout, color, shadow);
+@@ -215,6 +218,36 @@ pub(super) fn emit_widget_text_quads(
      clip_recent_quads(text_renderer.batch, vert_before, clip_bounds);
-+}
-+
+ }
+ 
 +// Visual calibration against small top-aligned text in the game client; not native font metrics.
 +// Keep anchors, clipping, line spacing, and measured sizes unchanged.
 +fn preview_text_top_inset(kind: WidgetType, justify_v: TextJustify, scale: f32) -> f32 {
@@ -44,6 +44,8 @@
 +        }
 +        assert_eq!(preview_text_top_inset(WidgetType::Button, TextJustify::Left, 1.5), 0.0);
 +    }
- }
- 
- fn emit_widget_text_segment_quads(
++}
++
+ fn emit_plain_widget_text(
+     renderer: &mut WidgetTextRenderer<'_>,
+     frame: &crate::widget::Frame,

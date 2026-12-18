@@ -3,10 +3,10 @@ set -euo pipefail
 
 script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 target="test"
-image=wow-ui-sim:0.1.32-portable
+image=wow-ui-sim:0.1.42-portable
 if [[ ${1:-} == --preview ]]; then
 	target=preview
-	image=wow-ui-sim:0.1.32-preview
+	image=wow-ui-sim:0.1.42-preview
 	shift
 fi
 exec docker build \

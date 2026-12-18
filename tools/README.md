@@ -229,3 +229,28 @@ inspection and must not be compared across players as a party-wide state checksu
 python3 -m unittest discover -s tools/tests -v
 busted tests -v
 ```
+
+## Simulator
+
+[**wow-ui-sim**](https://github.com/Osso/wow-ui-sim) loads the shipped TOC and exercises simulated frames, party APIs, events and timers. `tools/simulator/Dockerfile` pins **v0.1.42**: the Rust toolchain image, source revision and runtime image digest. It rebuilds the executable with `target-cpu=x86-64`, because upstream native builds can crash with `SIGILL` on Intel CPUs.
+
+```sh
+bash tools/build_simulator_image.sh
+for addon in QuestWithFriends QuestWithFriendsDev; do
+	docker run --rm -e WOW_SIM_LOAD_OUT_OF_DATE_ADDONS=1 \
+		-v "$PWD:/app/Interface/AddOns/$addon:ro" \
+		wow-ui-sim:0.1.42-portable run-tests "$addon"
+done
+```
+
+The first build compiles Rust for 10–15 minutes and needs several GiB of disk and memory. `--preview` builds the heavier `wow-ui-sim:0.1.42-preview` renderer used by `tools/capture_preview.sh`; see [SCREENSHOTS.md](simulator/SCREENSHOTS.md).
+
+Local patches, all revalidated on every upgrade:
+
+- `moving-geometry.patch` (both images): v0.1.42 re-anchors `StartMoving` frames to a reserved screen root that rect queries treat as missing, so `GetLeft`/`GetTop` return nil after dragging.
+- `preview-color.patch` (preview only): keeps upstream's sRGB handling but makes the debug brightness lift opt-in through `--visibility-boost`.
+- `preview-text-alignment.patch` (preview only): raises painted top-aligned FontString glyphs two UI units to match small quest titles in game. Anchors, measured sizes and clipping are unchanged; this is visual calibration, not font-metrics parity.
+
+When upgrading, update the Dockerfile pins and the versioned tags in `build_simulator_image.sh`, `capture_preview.sh`, `.github/workflows/test.yml` and `tools/tests/test_simulator_tools.py` together.
+
+Known limits: `print` output from tests and scenes is not captured, so report probe values through assertion messages or on-screen text. Set `WOW_INSTALL_PATH` when the WoW installation is not above the repository; otherwise previews use fallback textures. Simulator screenshots never replace live-client checks.

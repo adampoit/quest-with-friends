@@ -1,7 +1,7 @@
-FROM rust:1.92-bookworm@sha256:e90e846de4124376164ddfbaab4b0774c7bdeef5e738866295e5a90a34a307a2 AS source
+FROM rust:1.99.1-bookworm@sha256:e6f2cff35d0f309acf8433b4f05878ed77092602c5065cc81801177da0bb3a9c AS source
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    clang mold git pkg-config cmake \
+    clang mold git pkg-config cmake libicu-dev \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /build
@@ -9,11 +9,16 @@ WORKDIR /build
 # Keep this source revision and the runtime image below on the same upstream release.
 RUN git init . \
     && git remote add origin https://github.com/Osso/wow-ui-sim.git \
-    && git fetch --depth=1 origin e7cece054a8182da139a62675a1773f48b1fde7e \
+    && git fetch --depth=1 origin 3b19d7fe71fe4da0a4b93786d3fcf4e4daca40e1 \
     && git checkout --detach FETCH_HEAD \
     && rm -rf .git
 
 RUN cargo fetch --locked
+
+# v0.1.42 re-anchors StartMoving frames to the reserved screen root, which rect
+# queries reject as an unknown widget; GetLeft/GetTop then return nil until reload.
+COPY moving-geometry.patch /build/
+RUN git apply /build/moving-geometry.patch
 
 # The upstream native CPU flags can emit AMD-only SSE4a instructions on CI.
 ENV RUSTFLAGS="-C target-cpu=x86-64 -C link-arg=-fuse-ld=mold -C link-arg=-Wl,--thread-count=4"
@@ -23,7 +28,7 @@ RUN cargo build --release --bin wow-sim --no-default-features --features client-
     && strip /build/target/release/wow-sim
 
 # Preserve the published Blizzard UI, fonts, entrypoint, and runtime libraries.
-FROM ghcr.io/osso/wow-ui-sim:0.1.32@sha256:0de69a21954b1bca591877054177ab9f0a99f7e521b40f29e1a1b569fe167c8b AS runtime-assets
+FROM ghcr.io/osso/wow-ui-sim:0.1.42@sha256:36a597806d418a663efbe0e8b88c981eeea0e5dc04b59ff125363ce8d02a4f6e AS runtime-assets
 
 FROM runtime-assets AS test
 COPY --from=test-builder /build/target/release/wow-sim /app/wow-sim
@@ -46,7 +51,7 @@ RUN git apply /build/preview-color.patch /build/preview-text-alignment.patch \
 
 FROM debian:bookworm-slim@sha256:3783cc01769c7b2b1b83a5c5ad96c815348e28ed7da68e2e3687004faa906251 AS preview
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    ca-certificates fonts-dejavu-core libvulkan1 mesa-vulkan-drivers libudev1 \
+    ca-certificates fonts-dejavu-core libicu72 libvulkan1 mesa-vulkan-drivers libudev1 \
     libxkbcommon0 libx11-6 libx11-xcb1 libxcb1 libwayland-client0 libwayland-cursor0 libwayland-egl1 \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
