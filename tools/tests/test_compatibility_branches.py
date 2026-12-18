@@ -467,6 +467,16 @@ class GitHubApiTests(unittest.TestCase):
 				request.call_args.args[2:],
 			)
 
+	def test_missing_branch_is_reported_by_name(self):
+		missing = subprocess.CalledProcessError(
+			1, "gh", stderr="gh: Not Found (HTTP 404)\n"
+		)
+		with (
+			patch.object(branches, "api", side_effect=missing),
+			self.assertRaisesRegex(ValueError, f"{BRANCH} does not exist"),
+		):
+			_ = branches.ref_sha(Path("."), BRANCH)
+
 	def test_invalid_ref_sha_is_rejected(self):
 		with (
 			patch.object(branches, "api", return_value={"object": {"sha": "unsafe"}}),

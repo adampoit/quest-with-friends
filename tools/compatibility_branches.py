@@ -39,7 +39,15 @@ def api(root: Path, endpoint: str, *arguments: str) -> dict[str, object]:
 
 
 def ref_sha(root: Path, branch: str) -> str:
-	sha = json_object(api(root, f"git/ref/heads/{branch}").get("object")).get("sha")
+	try:
+		ref = api(root, f"git/ref/heads/{branch}")
+	except subprocess.CalledProcessError as error:
+		if "(HTTP 404)" in (cast(str | None, error.stderr) or ""):
+			raise ValueError(
+				f"{branch} does not exist; the compatibility candidate check creates it for open tracking issues"
+			) from error
+		raise
+	sha = json_object(ref.get("object")).get("sha")
 	if not isinstance(sha, str) or re.fullmatch(r"[0-9a-f]{40}", sha) is None:
 		raise ValueError("GitHub returned an invalid commit SHA")
 	return sha
