@@ -413,6 +413,8 @@ def track_candidates(
 	active = {issue.client: issue for issue in issues if issue.state == "open"}
 	if len({candidate.client for candidate in candidates}) != len(candidates):
 		raise ValueError("Only one PTR candidate per client is allowed")
+	# One client's blocked candidate must not stop branch creation for the others.
+	blocked: list[str] = []
 	for candidate in candidates:
 		key = (candidate.client, candidate.version)
 		if key in tracked:
@@ -430,9 +432,10 @@ def track_candidates(
 			"origin",
 			f"refs/heads/{candidate.branch}",
 		):
-			raise ValueError(
+			blocked.append(
 				f"Delete the retired {candidate.branch} branch before tracking a new target"
 			)
+			continue
 		url = run(
 			root,
 			"gh",
@@ -468,6 +471,8 @@ def track_candidates(
 			print(f"Keeping existing branch unchanged: {issue.branch}")
 			continue
 		create_linked_branch(root, issue.branch, base, issue.number, version)
+	if blocked:
+		raise ValueError("; ".join(blocked))
 
 
 def main() -> None:
