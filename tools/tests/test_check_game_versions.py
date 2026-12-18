@@ -733,6 +733,22 @@ class TrackingTests(unittest.TestCase):
 		)
 		self.assertEqual("12.1.7", updated["retail"])
 
+	def test_retired_branch_for_one_client_does_not_block_another_clients_branch(
+		self,
+	):
+		self.track()
+		self.existing[0]["state"] = "closed"
+		self.posts.clear()
+		forever = monitor.Candidate("forever", "1.60.2", 202, "1.60.1")
+		with self.assertRaisesRegex(ValueError, "Delete the retired ptr/retail"):
+			self.track([forever, monitor.Candidate("retail", "12.1.7", 102, "12.1.0")])
+		linked = [
+			cast(dict[str, str], payload["variables"])["name"]
+			for endpoint, payload in self.posts
+			if endpoint == "graphql"
+		]
+		self.assertEqual(["ptr/forever"], linked)
+
 	def test_duplicate_client_candidates_are_rejected_before_mutation(self):
 		with self.assertRaisesRegex(ValueError, "Only one PTR candidate"):
 			self.track(
