@@ -119,7 +119,7 @@ local borders = {
 	thin = { edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = 1, inset = 1 },
 	none = { inset = 0 },
 }
-local themedStrings = setmetatable({}, { __mode = "k" })
+local themedStrings = {}
 
 -- Font objects reset justification and color, so restore each string's own presentation.
 local function setThemedFont(text, role, justifyH)

@@ -191,7 +191,8 @@ function Appearance.set(key, value)
 	Appearance.refreshEntries()
 end
 
-local entries = setmetatable({}, { __mode = "k" })
+-- WoW never collects frames, so a plain table is enough; weak tables also crash the Lua 5.1 sync benchmark.
+local entries = {}
 
 function Appearance.refreshEntries()
 	for entry in pairs(entries) do
