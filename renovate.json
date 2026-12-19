@@ -14,6 +14,11 @@
       "description": "Group all non-major updates",
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
       "groupName": "all non-major dependencies"
+    },
+    {
+      "description": "wow-ui-sim's 12.0.x tags are stale May 2026 builds, not newer releases",
+      "matchPackageNames": ["ghcr.io/osso/wow-ui-sim"],
+      "allowedVersions": "!/^12\\.0(\\.|$)/"
     }
   ]
 }
