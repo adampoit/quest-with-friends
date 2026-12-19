@@ -14,6 +14,7 @@ describe("Quest With Friends party sync", function()
 		"QuestMapQuestOptions_AbandonQuest",
 		"GetTime",
 		"GetInstanceInfo",
+		"GetRealZoneText",
 		"InCombatLockdown",
 		"UnitAffectingCombat",
 		"issecure",
@@ -3360,6 +3361,68 @@ describe("Quest With Friends party sync", function()
 		fire("ZONE_CHANGED_NEW_AREA")
 		assert.is_true(view.zoneFilter)
 		checkGroups()
+	end)
+
+	it("keeps the saved outdoor zone where WoW reports only the continent map", function()
+		local instanceType = "none"
+		_G.GetInstanceInfo = function()
+			return "Kalimdor", instanceType, nil, nil, nil, nil, nil, 1
+		end
+		_G.GetRealZoneText = function()
+			return "Blackfathom Deeps"
+		end
+		local records = captureLogs()
+		local function load(saved)
+			assert(loadfile("src/QuestWithFriends.lua"))()
+			_G.QuestWithFriendsDB = saved
+			fire("ADDON_LOADED", "QuestWithFriends")
+			fire("PLAYER_ENTERING_WORLD")
+			flush()
+			receiveSnapshot({}, 1)
+			flush()
+		end
+		local function ids()
+			local found = {}
+			for _, group in ipairs(view.groups) do
+				found[#found + 1] = group.questID
+			end
+			table.sort(found)
+			return found
+		end
+		entries = { { questID = 42, title = "Local errand" }, { questID = 43, title = "Distant errand" } }
+		questMaps[42], questMaps[43] = 101, 202
+		currentMap = 101
+		load({ debugMode = true })
+		assert.same({ 42 }, ids())
+		assert.same({ zoneID = 101, continentID = 999 }, QuestWithFriendsDB.outdoorZones["Adam-Realm"])
+
+		-- The Blackfathom Deeps entrance cave reports the continent map (1414 in game).
+		currentMap = 999
+		fire("ZONE_CHANGED_NEW_AREA")
+		assert.same({ 42 }, ids())
+		local selections = stockRecords(records, "Quest comparison selection changed")
+		assert.are.equal(101, selections[#selections].zoneID)
+		assert.is_true(selections[#selections].zoneRetained)
+		local fallback = findLog(records, "Player map is not a zone")
+		assert.are.equal("zone", fallback.category)
+		assert.are.equal(999, fallback.data.rawMapID)
+		assert.are.equal(101, fallback.data.retainedZoneID)
+		assert.are.equal("Blackfathom Deeps", fallback.data.realZoneText)
+
+		-- A reload in the cave still filters by the saved zone.
+		load(QuestWithFriendsDB)
+		assert.same({ 42 }, ids())
+
+		-- A zone saved on another continent is not reused.
+		QuestWithFriendsDB.outdoorZones["Adam-Realm"].continentID = 998
+		fire("ZONE_CHANGED_NEW_AREA")
+		assert.same({ 42, 43 }, ids())
+		QuestWithFriendsDB.outdoorZones["Adam-Realm"].continentID = 999
+
+		instanceType = "party" -- Unlisted instance without a map: show everything.
+		currentMap = nil
+		fire("ZONE_CHANGED_NEW_AREA")
+		assert.same({ 42, 43 }, ids())
 	end)
 
 	it("uses Retail dungeon IDs without requiring a UI map or reusing Forever quests", function()

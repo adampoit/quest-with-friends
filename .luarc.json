@@ -21,6 +21,8 @@
     "CreateFrame",
     "GetRealmName",
     "GetInstanceInfo",
+    "GetRealZoneText",
+    "GetSubZoneText",
     "GameTooltip",
     "MenuUtil",
     "ColorPickerFrame",
