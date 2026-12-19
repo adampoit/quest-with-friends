@@ -247,16 +247,105 @@ local function zoneMapID(mapID)
 	return nil
 end
 
-local function currentDungeon()
-	if QWF.DungeonQuests and GetInstanceInfo then
-		local _, instanceType, _, _, _, _, _, instanceID = GetInstanceInfo()
-		if issecretvalue and (issecretvalue(instanceType) or issecretvalue(instanceID)) then
-			return
-		end
-		if instanceType == "party" then
-			return QWF.DungeonQuests[instanceID], instanceID
-		end
+local function instanceInfo()
+	if not GetInstanceInfo then
+		return
 	end
+	local _, instanceType, _, _, _, _, _, instanceID = GetInstanceInfo()
+	if issecretvalue and (issecretvalue(instanceType) or issecretvalue(instanceID)) then
+		return
+	end
+	return instanceType, instanceID
+end
+
+local function currentDungeon(instanceType, instanceID)
+	if QWF.DungeonQuests and instanceType == "party" then
+		return QWF.DungeonQuests[instanceID], instanceID
+	end
+end
+
+local function continentMapID(mapID)
+	if type(mapID) ~= "number" or not C_Map or not C_Map.GetMapInfo then
+		return nil
+	end
+	local continentType = Enum and Enum.UIMapType and Enum.UIMapType.Continent or 2
+	for _ = 1, 12 do
+		local info = C_Map.GetMapInfo(mapID)
+		if not info then
+			return nil
+		end
+		if info.mapType == continentType then
+			return mapID
+		end
+		mapID = info.parentMapID
+	end
+	return nil
+end
+
+local function positionalZoneID(mapID)
+	if not C_Map.GetPlayerMapPosition or not C_Map.GetMapInfoAtPosition then
+		return nil
+	end
+	local position = C_Map.GetPlayerMapPosition(mapID, "player")
+	if not position then
+		return nil
+	end
+	local x, y = position:GetXY()
+	if issecretvalue and (issecretvalue(x) or issecretvalue(y)) then
+		return nil
+	end
+	local info = C_Map.GetMapInfoAtPosition(mapID, x, y)
+	return info and info.mapID
+end
+
+local loggedZoneFallback
+local function logZoneFallback(rawMapID, continentID, saved, retainedZoneID)
+	local key = table.concat({ tostring(rawMapID), tostring(continentID), tostring(retainedZoneID) }, ":")
+	if not QWF.db.debugMode or key == loggedZoneFallback then
+		return
+	end
+	loggedZoneFallback = key
+	log("DEBUG", "zone", "Player map is not a zone", {
+		rawMapID = rawMapID,
+		continentID = continentID,
+		savedZoneID = saved and saved.zoneID,
+		savedContinentID = saved and saved.continentID,
+		retainedZoneID = retainedZoneID,
+		-- Evidence only: at the Blackfathom Deeps entrance this reports Darkshore.
+		positionalZoneID = rawMapID and positionalZoneID(rawMapID),
+		realZoneText = GetRealZoneText and GetRealZoneText(),
+		subZoneText = GetSubZoneText and GetSubZoneText(),
+	})
+end
+
+-- Some open-world spots, such as the Blackfathom Deeps entrance cave, only
+-- report the continent map; their zone name and map position do not identify
+-- the surrounding zone either. Keep filtering by the zone the character was
+-- last in, saved so a reload or login there still filters.
+local function currentZone(instanceType)
+	if not C_Map or not C_Map.GetBestMapForUnit then
+		return nil
+	end
+	local rawMapID = C_Map.GetBestMapForUnit("player")
+	local zoneID = zoneMapID(rawMapID)
+	if instanceType ~= "none" then
+		return zoneID
+	end
+	local character = identity("player")
+	QWF.db.outdoorZones = type(QWF.db.outdoorZones) == "table" and QWF.db.outdoorZones or {}
+	local saved = character and QWF.db.outdoorZones[character]
+	if zoneID then
+		local continentID = continentMapID(zoneID)
+		if character and (not saved or saved.zoneID ~= zoneID or saved.continentID ~= continentID) then
+			QWF.db.outdoorZones[character] = { zoneID = zoneID, continentID = continentID }
+		end
+		return zoneID
+	end
+	local continentID = continentMapID(rawMapID)
+	local retainedZoneID = type(saved) == "table" and continentID and saved.continentID == continentID and saved.zoneID
+		or nil
+	logZoneFallback(rawMapID, continentID, type(saved) == "table" and saved or nil, retainedZoneID)
+	return retainedZoneID, retainedZoneID ~= nil
 end
 
 local function questCategory(id)
@@ -1079,11 +1168,13 @@ render = function(trigger)
 		native.timer = nil
 	end
 	recordObjectiveDiagnostics("peer", peerDiagnostics, trigger)
-	local zoneID, dungeonQuests, instanceID
+	local zoneID, dungeonQuests, instanceID, zoneRetained, instanceType
 	if QWF.db.zoneFilter then
-		dungeonQuests, instanceID = currentDungeon()
-		if not dungeonQuests and C_Map and C_Map.GetBestMapForUnit then
-			zoneID = zoneMapID(C_Map.GetBestMapForUnit("player"))
+		local rawInstanceID
+		instanceType, rawInstanceID = instanceInfo()
+		dungeonQuests, instanceID = currentDungeon(instanceType, rawInstanceID)
+		if not dungeonQuests then
+			zoneID, zoneRetained = currentZone(instanceType)
 		end
 	end
 	local allGroups, complete, notices, allIndices = Core.compare(localView, roster, nil, QWF.db.objectiveProgress)
@@ -1116,6 +1207,8 @@ render = function(trigger)
 					title = quest.title,
 					result = "no_difference",
 					zoneID = zoneID,
+					zoneRetained = zoneRetained or nil,
+					instanceType = instanceType,
 					instanceID = instanceID,
 					mode = "live",
 				}

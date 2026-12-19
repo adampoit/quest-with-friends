@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fix **Current zone only** showing every quest in open-world spots that have no map, such as the cave outside Blackfathom Deeps. The filter now stays on the last zone that character was in on the same continent, including after a reload or login there.
+
 ## 0.1.13
 
 - Add an **Appearance** settings page: panel scale, text size, font, text outline, background color and opacity, and border style and color. Percentages can be dragged or typed exactly, and color swatches open WoW's color picker. Text and buttons stay fully visible at any opacity; choices are shared across characters.
