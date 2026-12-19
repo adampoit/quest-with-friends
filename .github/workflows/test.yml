@@ -1,8 +1,9 @@
 name: Tests
 
 on:
+  # Other branches are covered by pull_request; ptr/** push runs feed compatibility-sync.yml.
   push:
-    branches: ['**']
+    branches: [main, 'ptr/**']
   pull_request:
   create:
   workflow_dispatch:
