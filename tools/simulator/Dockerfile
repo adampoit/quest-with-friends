@@ -28,7 +28,7 @@ RUN cargo build --release --bin wow-sim --no-default-features --features client-
     && strip /build/target/release/wow-sim
 
 # Preserve the published Blizzard UI, fonts, entrypoint, and runtime libraries.
-FROM ghcr.io/osso/wow-ui-sim:0.1.42@sha256:36a597806d418a663efbe0e8b88c981eeea0e5dc04b59ff125363ce8d02a4f6e AS runtime-assets
+FROM ghcr.io/osso/wow-ui-sim:12.0.5@sha256:6d466e2864ce1b2edf30bb50544b2b4b4d661000b3e469fa390d82abab438368 AS runtime-assets
 
 FROM runtime-assets AS test
 COPY --from=test-builder /build/target/release/wow-sim /app/wow-sim
