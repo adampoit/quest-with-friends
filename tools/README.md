@@ -219,6 +219,13 @@ messages, enabling debug logging, or requiring AddonKit. Player names are visibl
 redact them before sharing screenshots. Session and digest values are shortened for
 inspection and must not be compared across players as a party-wide state checksum.
 
+With debug mode on, **Quest comparison selection changed** logs record why each quest passed
+or failed the zone filter. `zoneMatch` is `in_zone`, `other_zone`, `no_map` (no member reported a
+zone map, so the quest shows in every zone) or `no_zone` (filter off or no current zone).
+`questMaps` lists each member's reported zone map, such as `player=1440,Thaddeus Mordin=1413`.
+`localMapID` is this client's zone map; `localRawMapID` appears only when `GetQuestUiMapID`
+returned a sub-zone or non-zone map that normalization changed or dropped.
+
 ## Tests
 
 ```sh

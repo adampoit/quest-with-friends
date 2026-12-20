@@ -3425,6 +3425,50 @@ describe("Quest With Friends party sync", function()
 		assert.same({ 42, 43 }, ids())
 	end)
 
+	it("logs why each quest passed or failed the zone filter", function()
+		local records = captureLogs()
+		assert(loadfile("src/QuestWithFriends.lua"))()
+		_G.QuestWithFriendsDB = { debugMode = true }
+		entries = {
+			{ questID = 42, title = "Local errand" },
+			{ questID = 43, title = "Sub-zone errand" },
+			{ questID = 44, title = "Errand without a map" },
+		}
+		questMaps[42], questMaps[43] = 101, 1101
+		currentMap = 101
+		fire("ADDON_LOADED", "QuestWithFriends")
+		fire("PLAYER_ENTERING_WORLD")
+		flush()
+		receiveSnapshot({
+			[45] = { title = "Distant writ", state = "active", objectives = {}, mapID = 202 },
+		}, 1)
+		flush()
+		local selections = {}
+		for _, record in ipairs(stockRecords(records, "Quest comparison selection changed")) do
+			selections[record.questID] = record
+		end
+		assert.are.equal("in_zone", selections[42].zoneMatch)
+		assert.are.equal("player=101", selections[42].questMaps)
+		assert.are.equal(101, selections[42].localMapID)
+		assert.is_nil(selections[42].localRawMapID)
+		assert.are.equal(101, selections[43].localMapID)
+		assert.are.equal(1101, selections[43].localRawMapID)
+		assert.are.equal("no_map", selections[44].zoneMatch)
+		assert.are.equal("included", selections[44].result)
+		assert.is_nil(selections[44].questMaps)
+		assert.are.equal("other_zone", selections[45].zoneMatch)
+		assert.are.equal("zone_filter", selections[45].result)
+		assert.are.equal("Julia=202", selections[45].questMaps)
+		assert.is_nil(selections[45].localMapID)
+
+		view.toggle()
+		for _, record in ipairs(stockRecords(records, "Quest comparison selection changed")) do
+			selections[record.questID] = record
+		end
+		assert.are.equal("no_zone", selections[45].zoneMatch)
+		assert.are.equal("included", selections[45].result)
+	end)
+
 	it("uses Retail dungeon IDs without requiring a UI map or reusing Forever quests", function()
 		assert(loadfile("src/QuestDungeons.lua"))()
 		local instanceID = 43
