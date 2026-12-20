@@ -234,7 +234,16 @@ function Sync.new(options)
 		timestamp = timestamp,
 		after = after,
 		inParty = inParty,
-		send = send,
+		isGrouped = function()
+			return party
+		end,
+		send = function(message)
+			local ok, result = send(message)
+			if not ok and result == "AddOnMessageLockdown" then
+				peerSync.noteTransportBlocked()
+			end
+			return ok
+		end,
 		getContent = getContent,
 		allSupportPartial = peerSync.allSupportPartial,
 		nextRepair = peerSync.nextRepair,

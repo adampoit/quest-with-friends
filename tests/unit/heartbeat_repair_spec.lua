@@ -54,6 +54,62 @@ local function dataCount(c)
 	return c:count("1.3:D:") + c:count("1.3:P:") + c:count("1.2:D:") + c:count("1.2:P:")
 end
 
+local function lastHeartbeatAt(c)
+	for i = #c.attempts, 1, -1 do
+		local attempt = c.attempts[i]
+		if attempt.result == 0 and attempt.message:match("^1%.%d+:V:") then
+			return attempt.time
+		end
+	end
+end
+
+-- Encounter restrictions block addon messages in both directions for everyone affected.
+local function lockDown(n)
+	n.deliver = function()
+		return false
+	end
+	for _, c in ipairs(n.clients) do
+		c.sendResult = function()
+			return 11
+		end
+	end
+end
+
+local function liftLockdown(n)
+	n.deliver = nil
+	for _, c in ipairs(n.clients) do
+		c.sendResult = nil
+	end
+end
+
+local function hasNotice(c, reason)
+	for _, notice in ipairs(c.view.notices or {}) do
+		if notice.reason == reason then
+			return true
+		end
+	end
+	return false
+end
+
+local function heartbeatTimeouts(c)
+	local count = 0
+	for _, entry in ipairs(c.logs) do
+		if entry.message == "Peer heartbeat timed out; retaining cached snapshot" then
+			count = count + 1
+		end
+	end
+	return count
+end
+
+-- After a reconnect, WoW can briefly report the group without its party units and
+-- without a following roster event.
+local function hidePartyUnits(n, c, seconds)
+	local units = c.units
+	c.units = {}
+	n:advance(seconds)
+	c.units = units
+end
+
 for _, game in ipairs({ "retail", "forever" }) do
 	describe("heartbeat freshness and peer repair on " .. game, function()
 		it("marks silence stale without requests and confirms unchanged returning heartbeats without data", function()
@@ -347,6 +403,82 @@ for _, game in ipairs({ "retail", "forever" }) do
 			n:advance(60)
 			assert.is_true(a:count("1.3:C:") > capabilities)
 			assert.is_true(b.view.complete)
+		end)
+
+		it("finishes a snapshot interrupted by a transient party gap after reconnecting", function()
+			local n, a, b, c = setupParty(game, { 3, 3, 3 })
+			a.quests[101].title = "Fresh after reconnect"
+			local reloadedAt = #a.attempts
+			n:reload(1)
+			n:advance(1.6)
+			assert.is_true(a:count("1.3:D:") > 0)
+			assert.is_true(#a.attempts > reloadedAt)
+			assert.is_not.equal("Fresh after reconnect", title(b, 101))
+			local beforeGap = #a.attempts
+			hidePartyUnits(n, a, 20)
+			assert.are.equal(beforeGap, #a.attempts)
+			n:advance(120)
+			for _, peer in ipairs({ b, c }) do
+				assert.are.equal("Fresh after reconnect", title(peer, 101))
+				assert.is_true(peer.view.complete)
+			end
+			assert.is_true(n.time - lastHeartbeatAt(a) < 20)
+		end)
+
+		it("keeps heartbeats running through a transient party gap without a roster event", function()
+			local n, a, b = setupParty(game, { 3, 3 })
+			hidePartyUnits(n, a, 20)
+			n:advance(120)
+			assert.is_true(n.time - lastHeartbeatAt(a) < 20)
+			assert.is_true(a.view.complete)
+			assert.is_true(b.view.complete)
+		end)
+
+		it("keeps peers current through an addon message lockdown", function()
+			local n, a, b, c = setupParty(game, { 3, 3, 3 })
+			lockDown(n)
+			for _ = 1, 9 do
+				n:advance(10)
+				for _, client in ipairs(n.clients) do
+					assert.is_true(client.view.complete)
+				end
+			end
+			liftLockdown(n)
+			n:advance(60)
+			for _, client in ipairs({ a, b, c }) do
+				assert.is_true(client.view.complete)
+				assert.are.equal(0, heartbeatTimeouts(client))
+				assert.are.equal(0, client:count("1.3:R:"))
+			end
+		end)
+
+		it("finishes a transfer interrupted by an addon message lockdown without marking it stale", function()
+			local n, a, b = setupParty(game, { 3, 3 })
+			a.quests[101].title = string.rep("Interrupted", 20)
+			a:fire("QUEST_LOG_UPDATE")
+			n:advance(0.8)
+			lockDown(n)
+			n:advance(60)
+			assert.is_false(hasNotice(b, "stale"))
+			liftLockdown(n)
+			n:advance(30)
+			assert.are.equal(a.quests[101].title, title(b, 101))
+			assert.is_true(b.view.complete)
+			assert.are.equal(0, heartbeatTimeouts(b))
+		end)
+
+		it("still marks a peer stale when its silence outlasts a lockdown", function()
+			local n, a, b = setupParty(game, { 3, 3 })
+			lockDown(n)
+			n:advance(30)
+			liftLockdown(n)
+			n.deliver = function(from)
+				return from ~= a
+			end
+			n:advance(30)
+			assert.is_true(b.view.complete)
+			n:advance(40)
+			assert.are.equal("stale", b.view.notices[1].reason)
 		end)
 
 		it("uses state heartbeats instead of redundant periodic capability announcements", function()
