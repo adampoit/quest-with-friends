@@ -18,8 +18,27 @@ function Peers.new(options)
 	local inParty, debugMode, log = options.inParty, options.debugMode, options.log
 	local notify = options.onStatusChanged
 	local peers, members, rosterInParty = {}, {}, nil
-	local fallbackAt, timer
+	local fallbackAt, timer, blockedAt
 	local recover
+
+	-- While WoW blocks our addon messages (encounter restrictions), peers' messages are blocked
+	-- too, so silence only counts once the lockdown has ended.
+	local function lastHeard(peer, includeContact)
+		return math.max(
+			peer.deltaSeen or 0,
+			peer.deltaProgressAt or 0,
+			includeContact and peer.contactAt or 0,
+			blockedAt or 0
+		)
+	end
+
+	local function recentlyBlocked(window)
+		return blockedAt ~= nil and now() - blockedAt < window
+	end
+
+	function api.noteTransportBlocked()
+		blockedAt = now()
+	end
 	local function watchPeer(key, peer)
 		if peer.watch or not peer.connected or peer.status == "incompatible" then
 			return
@@ -35,7 +54,7 @@ function Peers.new(options)
 				after(watch.delay, check)
 				return
 			end
-			if peer.progress ~= watch.progress then
+			if peer.progress ~= watch.progress or recentlyBlocked(SNAPSHOT_TIMEOUT) then
 				watch.progress = peer.progress
 				watch.delay = SNAPSHOT_TIMEOUT
 			else
@@ -135,10 +154,7 @@ function Peers.new(options)
 		if not peer.connected then
 			return
 		end
-		if
-			peer.deltaSession
-			and now() - math.max(peer.deltaSeen, peer.deltaProgressAt or 0, peer.contactAt or 0) > 45
-		then
+		if peer.deltaSession and now() - lastHeard(peer, true) > 45 then
 			silence(key, peer)
 			return
 		end
@@ -317,9 +333,9 @@ function Peers.new(options)
 					and peer.deltaSession
 					and peer.status ~= "oversized"
 					and peer.status ~= "incompatible"
-					and now() - math.max(peer.deltaSeen, peer.deltaProgressAt or 0) > 45
+					and now() - lastHeard(peer) > 45
 				then
-					if now() - math.max(peer.deltaSeen, peer.deltaProgressAt or 0, peer.contactAt or 0) > 45 then
+					if now() - lastHeard(peer, true) > 45 then
 						silence(key, peer)
 					else
 						recover(key, peer, "state verification unavailable")
