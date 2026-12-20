@@ -89,7 +89,7 @@ The [quest schema](https://github.com/Questie/QuestieDB/blob/05524aea41ad5189ea6
 
 ### Camping
 
-QuestieDB defines [Camping as `zoneOrSort = -666`](https://github.com/Questie/QuestieDB/blob/05524aea41ad5189ea65738efa94297ecd2dbf87/src/corrections/enum/quests.lua#L107-L110). The effective source has 101 Camping records; the reviewed category registry selects 94. Seven **The Adventurer** records are queued in [TODO.md](../TODO.md#quest-data-updates).
+QuestieDB defines [Camping as `zoneOrSort = -666`](https://github.com/Questie/QuestieDB/blob/05524aea41ad5189ea65738efa94297ecd2dbf87/src/corrections/enum/quests.lua#L107-L110). The effective source has 101 Camping records; the reviewed category registry selects 94.
 
 **98287, Camping 101: Engineering**, has an [authored correction](https://github.com/Questie/QuestieDB/blob/05524aea41ad5189ea65738efa94297ecd2dbf87/src/corrections/Forever/foreverQuestFixes.lua#L8825-L8831) supplying the category, interaction target and profession/spell restrictions. Its `??` marker and partial endpoints are recorded for any later equivalence review.
 
