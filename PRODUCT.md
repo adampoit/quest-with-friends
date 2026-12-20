@@ -124,6 +124,6 @@ Party changes and quest events drive updates. Paced messages, coalesced changes,
 
 ## Future opportunities
 
-[TODO.md](TODO.md) tracks catch-up explanations, quest-chain relationships and compact panel options. An optional secondary line in Blizzard's tracker could surface a friend's remaining progress beside a tracked quest.
+[GitHub issues](https://github.com/adampoit/quest-with-friends/issues) track share explanations, a quest-chain catch-up overview, transition notifications and visual polish. An optional secondary line in Blizzard's tracker could surface a friend's remaining progress beside a tracked quest.
 
 [README.md](./README.md) describes the shipped experience; this brief guides future design decisions.
