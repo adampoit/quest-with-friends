@@ -20,7 +20,7 @@ For QuestieDB, use a trusted checkout: the exporter executes upstream Lua with a
 ```sh
 python3 tools/generate_quest_equivalences.py \
   --game retail --att-source /path/to/AllTheThings \
-  --revision c269971e856a1da16883cc94cba33d2ec5a90b02
+  --revision 66063f5dc1fc5d8010c11891f593d39e05ad3037
 
 python3 tools/generate_quest_equivalences.py \
   --game forever --questiedb-source /path/to/QuestieDB \
@@ -134,7 +134,7 @@ To reproduce the shipped Retail table from the pinned contributor checkout:
 ```sh
 python3 tools/generate_quest_equivalences.py \
   --game retail --att-source /path/to/AllTheThings \
-  --revision c269971e856a1da16883cc94cba33d2ec5a90b02 \
+  --revision 66063f5dc1fc5d8010c11891f593d39e05ad3037 \
   --reviews tools/reviewed_quest_groups.json \
   --output src/QuestEquivalences.lua
 ```

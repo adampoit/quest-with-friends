@@ -18,7 +18,7 @@ A match means a quest has a dungeon objective, a turn-in inside, or a quest-star
 
 ## Retail
 
-The lookup has 108 dungeons with known quest matches, including the original Midnight dungeons and Altar of Fangs. It is not an exhaustive list of Retail quests or maps. The importer reads the explicit **Quests** headers from the published [All The Things Retail instance catalog](https://github.com/ATTWoWAddon/AllTheThings/blob/51611c22e7d64ebb0edf87e2ab06a3cf96f6d0b4/db/Standard/Categories/Instances.lua). It joins Encounter Journal IDs to party-dungeon map IDs using Retail `JournalInstance` and `Map` DB2, checks quest IDs against `QuestV2`, and skips entries marked as breadcrumbs, removed, unreleased, or otherwise unavailable in the catalog. Quest records outside a dungeon's header are not automatically linked to it.
+The lookup has 108 dungeons with known quest matches, including the original Midnight dungeons and Altar of Fangs. It is not an exhaustive list of Retail quests or maps. The importer reads the explicit **Quests** headers from the published [All The Things Retail instance catalog](https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/db/Standard/Categories/Instances.lua). It joins Encounter Journal IDs to party-dungeon map IDs using Retail `JournalInstance` and `Map` DB2, checks quest IDs against `QuestV2`, and skips entries marked as breadcrumbs, removed, unreleased, or otherwise unavailable in the catalog. Quest records outside a dungeon's header are not automatically linked to it.
 
 [`retail_review.json`](retail_review.json) pins the source files and records supplemental story or weekly quests, such as [Magisters' Terrace: Homecoming](https://www.wowhead.com/quest=86543/magisters-terrace-homecoming) and [Windrunner Spire](https://www.wowhead.com/quest=93751/windrunner-spire). These quest IDs are checked against the same client build. Even when an instance ID is shared between Forever and Retail, its quests are never merged.
 
@@ -35,7 +35,7 @@ python3 tools/generate_quest_equivalences.py --game forever \
 retail=.cache/dungeon-quests/retail-12.1.7.71319
 mkdir -p "$retail"
 curl -fsSLo "$retail/Instances.lua" \
-  https://raw.githubusercontent.com/ATTWoWAddon/AllTheThings/51611c22e7d64ebb0edf87e2ab06a3cf96f6d0b4/db/Standard/Categories/Instances.lua
+  https://raw.githubusercontent.com/ATTWoWAddon/AllTheThings/66063f5dc1fc5d8010c11891f593d39e05ad3037/db/Standard/Categories/Instances.lua
 for table in Map JournalInstance QuestV2; do
   curl -fsSLo "$retail/$table.csv" "https://wago.tools/db2/$table/csv?build=12.1.7.71319"
 done

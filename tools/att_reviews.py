@@ -33,9 +33,20 @@ def field(block: str, name: str) -> str | None:
 	root = code.find("{")
 	if root < 0:
 		raise SourceError("ATT review requires a literal quest table")
-	pattern = re.compile(r'\[\s*["\']' + re.escape(name) + r'["\']\s*\]\s*=')
+	# ATT writes both ["qg"] = 1 and, since late 2026, bare qg = 1 keys.
+	key = re.escape(name)
+	pattern = re.compile(
+		r'(?:\[\s*["\']' + key + r'["\']\s*\]|(?<![\w.:])' + key + r")\s*=(?!=)"
+	)
 	found: list[str] = []
-	for match in pattern.finditer(block):
+	# Bracketed keys are string literals, which mask_lua blanks; bare keys must be
+	# matched on masked code so names inside comments or strings are ignored.
+	matches = [
+		match
+		for match in pattern.finditer(block)
+		if match[0].startswith("[") or code[match.start() : match.end()] == match[0]
+	]
+	for match in matches:
 		prefix = code[root : match.start()]
 		if code[match.end() - 1] != "=" or prefix.count("{") - prefix.count("}") != 1:
 			continue

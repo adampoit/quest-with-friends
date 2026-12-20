@@ -6,7 +6,7 @@ This page collects shipped coverage, source-field interpretation and approved va
 
 | Measurement               | Retail / ATT | Forever / QuestieDB |
 | ------------------------- | -----------: | ------------------: |
-| Inventory IDs             |       56,637 |               6,150 |
+| Inventory IDs             |       56,420 |               6,150 |
 | Approved variant families |            6 |                   0 |
 | Approved variant IDs      |           54 |                   0 |
 | Camping classifications   |            0 |                  94 |
@@ -21,8 +21,8 @@ This page collects shipped coverage, source-field interpretation and approved va
 
 | Source inventory    | Quests with a minimum | No minimum found | Unusable minimum | Conflicting minima |
 | ------------------- | --------------------: | ---------------: | ---------------: | -----------------: |
-| Retail / ATT        |                35,438 |           19,978 |              504 |                717 |
-| Forever / QuestieDB |                 4,990 |               20 |                0 |                  0 |
+| Retail / ATT        |                35,190 |           20,004 |              505 |                721 |
+| Forever / QuestieDB |                 6,149 |                1 |                0 |                  0 |
 
 - **Retail:** Use ATT's [minimum level field `lvl`](https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/shared/functions/Shortcuts.lua#L179) on a quest's own constructor or reward catalog record. Take the lower bound of a level tuple, or the [post-Shadowlands argument of `lvlsquish`](https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/shared/functions/Shortcuts.lua#L1231-L1254) when all arguments are literal. Do not inherit values from enclosing groups or read requirements from rewards or nested quests. Omit IDs with disagreeing source minima, unresolved expressions, or values outside 1–90.
 - **Forever:** Use the corrected, materialized [`requiredLevel`](https://github.com/Questie/QuestieDB/blob/05524aea41ad5189ea65738efa94297ecd2dbf87/src/meta/questMeta.lua#L23-L27) only where the field is present, within 1–60. Never substitute `questLevel`.
@@ -31,7 +31,7 @@ These inventories include historical and conditional definitions; their counts a
 
 ## All The Things
 
-Pinned contributor revision: [`c269971e856a1da16883cc94cba33d2ec5a90b02`](https://github.com/ATTWoWAddon/AllTheThings/tree/c269971e856a1da16883cc94cba33d2ec5a90b02).
+Pinned contributor revision: [`66063f5dc1fc5d8010c11891f593d39e05ad3037`](https://github.com/ATTWoWAddon/AllTheThings/tree/66063f5dc1fc5d8010c11891f593d39e05ad3037). Field and example links below cite the earlier review revision `c269971e`. Since then ATT writes bare `key = value` fields as well as `["key"] = value`. The review reader accepts both forms.
 
 The static inventory reads `.contrib/.db/standard/` for Retail or `.contrib/.db/forever/`, plus the Retail reward catalog. Its source IDs include historical and conditional definitions. Raw constructor blocks, paths, lines, titles and duplicates preserve the context for reviewing wrappers, constants, inherited fields and timelines.
 
@@ -44,7 +44,7 @@ The static inventory reads `.contrib/.db/standard/` for Retail or `.contrib/.db/
 | `sourceQuest(s)` and `altQuests`                | Review progression, alternate branches and lockouts                                                |
 | Repeatable/daily/weekly/monthly/yearly metadata | Establish one-time status for family approval                                                      |
 
-Pinned examples:
+Examples at the original review revision:
 
 - [Northshire mage variant](https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L184-L205) and [objective shortcut](https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/shared/functions/Shortcuts.lua#L2537-L2553): starter, restrictions, target, quantity comment and slot encoding.
 - [Provider processing](https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/src/Parser/Framework/Framework.Processing.cs#L2422-L2443): NPC providers become quest givers.
