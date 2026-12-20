@@ -234,6 +234,9 @@ function Sync.new(options)
 		timestamp = timestamp,
 		after = after,
 		inParty = inParty,
+		isGrouped = function()
+			return party
+		end,
 		send = send,
 		getContent = getContent,
 		allSupportPartial = peerSync.allSupportPartial,

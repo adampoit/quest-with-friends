@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Fix **Current zone only** showing every quest in open-world spots that have no map, such as the cave outside Blackfathom Deeps. The filter now stays on the last zone that character was in on the same continent, including after a reload or login there.
+- Fix party members seeing a player as stale until that player reloaded, after the player reconnected into an existing party. WoW can briefly report the party without its members after loading in; that gap stopped heartbeats and stranded a half-sent quest update. Sync now resumes on its own.
 
 ## 0.1.13
 

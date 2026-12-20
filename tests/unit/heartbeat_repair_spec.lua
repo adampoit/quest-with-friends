@@ -54,6 +54,24 @@ local function dataCount(c)
 	return c:count("1.3:D:") + c:count("1.3:P:") + c:count("1.2:D:") + c:count("1.2:P:")
 end
 
+local function lastHeartbeatAt(c)
+	for i = #c.attempts, 1, -1 do
+		local attempt = c.attempts[i]
+		if attempt.result == 0 and attempt.message:match("^1%.%d+:V:") then
+			return attempt.time
+		end
+	end
+end
+
+-- After a reconnect, WoW can briefly report the group without its party units and
+-- without a following roster event.
+local function hidePartyUnits(n, c, seconds)
+	local units = c.units
+	c.units = {}
+	n:advance(seconds)
+	c.units = units
+end
+
 for _, game in ipairs({ "retail", "forever" }) do
 	describe("heartbeat freshness and peer repair on " .. game, function()
 		it("marks silence stale without requests and confirms unchanged returning heartbeats without data", function()
@@ -346,6 +364,35 @@ for _, game in ipairs({ "retail", "forever" }) do
 			local capabilities = a:count("1.3:C:")
 			n:advance(60)
 			assert.is_true(a:count("1.3:C:") > capabilities)
+			assert.is_true(b.view.complete)
+		end)
+
+		it("finishes a snapshot interrupted by a transient party gap after reconnecting", function()
+			local n, a, b, c = setupParty(game, { 3, 3, 3 })
+			a.quests[101].title = "Fresh after reconnect"
+			local reloadedAt = #a.attempts
+			n:reload(1)
+			n:advance(1.6)
+			assert.is_true(a:count("1.3:D:") > 0)
+			assert.is_true(#a.attempts > reloadedAt)
+			assert.is_not.equal("Fresh after reconnect", title(b, 101))
+			local beforeGap = #a.attempts
+			hidePartyUnits(n, a, 20)
+			assert.are.equal(beforeGap, #a.attempts)
+			n:advance(120)
+			for _, peer in ipairs({ b, c }) do
+				assert.are.equal("Fresh after reconnect", title(peer, 101))
+				assert.is_true(peer.view.complete)
+			end
+			assert.is_true(n.time - lastHeartbeatAt(a) < 20)
+		end)
+
+		it("keeps heartbeats running through a transient party gap without a roster event", function()
+			local n, a, b = setupParty(game, { 3, 3 })
+			hidePartyUnits(n, a, 20)
+			n:advance(120)
+			assert.is_true(n.time - lastHeartbeatAt(a) < 20)
+			assert.is_true(a.view.complete)
 			assert.is_true(b.view.complete)
 		end)
 

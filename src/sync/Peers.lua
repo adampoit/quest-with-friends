@@ -27,7 +27,12 @@ function Peers.new(options)
 		local watch = { progress = peer.progress, delay = SNAPSHOT_TIMEOUT }
 		peer.watch = watch
 		local function check()
-			if peers[key] ~= peer or peer.watch ~= watch or not inParty() then
+			if peers[key] ~= peer or peer.watch ~= watch then
+				return
+			end
+			if not inParty() then
+				-- Party units can vanish briefly after a reconnect without a roster event; keep watching.
+				after(watch.delay, check)
 				return
 			end
 			if peer.progress ~= watch.progress then
@@ -298,7 +303,12 @@ function Peers.new(options)
 		local token = {}
 		timer = token
 		local function tick()
-			if timer ~= token or not inParty() then
+			if timer ~= token then
+				return
+			end
+			-- Leaving the party clears the timer; a brief transport gap must not end the heartbeat chain.
+			if not inParty() then
+				after(15 + tonumber(session:sub(1, 2), 16) % 4, tick)
 				return
 			end
 			for key, peer in pairs(peers) do
