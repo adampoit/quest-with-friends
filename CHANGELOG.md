@@ -6,6 +6,7 @@
 - Fix party members seeing a player as stale until that player reloaded, after the player reconnected into an existing party. WoW can briefly report the party without its members after loading in; that gap stopped heartbeats and stranded a half-sent quest update. Sync now resumes on its own.
 - Stop showing every party member as stale while WoW blocks addon messages, such as during boss encounters. Staleness is now judged from when the block ends, so a member who is genuinely silent afterwards is still flagged.
 - Hide Forever's 150 **Craftsman's Writ** quests unless **Show profession quests** is on. Each writ points at its delivery customer, so it appeared in whichever zone that customer stood in, even for players who don't do writs.
+- Update Forever quest data to QuestieDB `05524aea`: 1,140 more known quests and 185 corrected level requirements, such as Craftsman's Writs now requiring level 35. Dungeon quest lists are unchanged.
 
 ## 0.1.13
 

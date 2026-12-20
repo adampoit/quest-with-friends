@@ -24,7 +24,7 @@ python3 tools/generate_quest_equivalences.py \
 
 python3 tools/generate_quest_equivalences.py \
   --game forever --questiedb-source /path/to/QuestieDB \
-  --revision e0a6eaa86f181ac99262e34126bcd2ed1a1712d6
+  --revision 05524aea41ad5189ea65738efa94297ecd2dbf87
 ```
 
 `--revision` is the operator-supplied full upstream SHA. Local file hashes and a deterministic inventory SHA256 capture the actual imported contents, including local modifications. Source directories are read-only inputs; choose output paths outside them.
@@ -148,7 +148,7 @@ The category review selects 94 Camping IDs (`zoneOrSort = -666`) and 150 Craftsm
 ```sh
 python3 tools/generate_quest_equivalences.py \
   --game forever --questiedb-source /path/to/QuestieDB \
-  --revision e0a6eaa86f181ac99262e34126bcd2ed1a1712d6 \
+  --revision 05524aea41ad5189ea65738efa94297ecd2dbf87 \
   --category-review tools/reviewed_quest_categories.forever.json \
   --categories-output src/QuestCategories.lua \
   --categories-manifest tests/fixtures/forever_profession_quests.json

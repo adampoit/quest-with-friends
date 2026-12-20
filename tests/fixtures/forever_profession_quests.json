@@ -1470,9 +1470,9 @@
       "title": "Craftsman's Writ: Soul Pouch"
     }
   ],
-  "revision": "e0a6eaa86f181ac99262e34126bcd2ed1a1712d6",
+  "revision": "05524aea41ad5189ea65738efa94297ecd2dbf87",
   "schema": 2,
   "source": "questiedb",
-  "source_sha256": "14717b77f49e0f5b99eb0c1596a8af72c5493d913da7fffb963c7567779babfa",
-  "source_url": "https://github.com/Questie/QuestieDB/tree/e0a6eaa86f181ac99262e34126bcd2ed1a1712d6"
+  "source_sha256": "c178dbb0a481933badec94ecefd9f369e6a9de811e1d2871d3d72f5b796b938f",
+  "source_url": "https://github.com/Questie/QuestieDB/tree/05524aea41ad5189ea65738efa94297ecd2dbf87"
 }

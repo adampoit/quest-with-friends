@@ -3,7 +3,7 @@
 The generated CSVs contain only numerical quest IDs and minimum levels. No quest text, code, or assets from either source are included.
 
 - `retail.csv`: [All The Things](https://github.com/ATTWoWAddon/AllTheThings/tree/c269971e856a1da16883cc94cba33d2ec5a90b02) contributor records and reward catalog. Its MIT notice follows.
-- `forever.csv`: [QuestieDB](https://github.com/Questie/QuestieDB/tree/e0a6eaa86f181ac99262e34126bcd2ed1a1712d6), Forever materialized `requiredLevel`, including corrections. See [upstream data provenance](https://github.com/Questie/QuestieDB/blob/e0a6eaa86f181ac99262e34126bcd2ed1a1712d6/PROVENANCE.md).
+- `forever.csv`: [QuestieDB](https://github.com/Questie/QuestieDB/tree/05524aea41ad5189ea65738efa94297ecd2dbf87), Forever materialized `requiredLevel`, including corrections. See [upstream data provenance](https://github.com/Questie/QuestieDB/blob/05524aea41ad5189ea65738efa94297ecd2dbf87/PROVENANCE.md).
 
 ## All The Things MIT notice
 

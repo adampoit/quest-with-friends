@@ -6,7 +6,7 @@ This page collects shipped coverage, source-field interpretation and approved va
 
 | Measurement               | Retail / ATT | Forever / QuestieDB |
 | ------------------------- | -----------: | ------------------: |
-| Inventory IDs             |       56,637 |               5,010 |
+| Inventory IDs             |       56,637 |               6,150 |
 | Approved variant families |            6 |                   0 |
 | Approved variant IDs      |           54 |                   0 |
 | Camping classifications   |            0 |                  94 |
@@ -25,7 +25,7 @@ This page collects shipped coverage, source-field interpretation and approved va
 | Forever / QuestieDB |                 4,990 |               20 |                0 |                  0 |
 
 - **Retail:** Use ATT's [minimum level field `lvl`](https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/shared/functions/Shortcuts.lua#L179) on a quest's own constructor or reward catalog record. Take the lower bound of a level tuple, or the [post-Shadowlands argument of `lvlsquish`](https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/shared/functions/Shortcuts.lua#L1231-L1254) when all arguments are literal. Do not inherit values from enclosing groups or read requirements from rewards or nested quests. Omit IDs with disagreeing source minima, unresolved expressions, or values outside 1–90.
-- **Forever:** Use the corrected, materialized [`requiredLevel`](https://github.com/Questie/QuestieDB/blob/e0a6eaa86f181ac99262e34126bcd2ed1a1712d6/src/meta/questMeta.lua#L23-L27) only where the field is present, within 1–60. Never substitute `questLevel`.
+- **Forever:** Use the corrected, materialized [`requiredLevel`](https://github.com/Questie/QuestieDB/blob/05524aea41ad5189ea65738efa94297ecd2dbf87/src/meta/questMeta.lua#L23-L27) only where the field is present, within 1–60. Never substitute `questLevel`.
 
 These inventories include historical and conditional definitions; their counts are not coverage of currently playable quests. A missing ID means **unknown**, not unrestricted. The tables have not been validated against live party shares or Retail scaling modes. The bundled Lua lookup uses the same tables to show hints and support an opt-in View filter; it never prevents a Share attempt. See [reproduction instructions](README.md#generate-minimum-level-tables) and [source attribution](data/quest_levels/NOTICE.md).
 
@@ -74,24 +74,24 @@ The source review records one contiguous counted slot per objective family, symb
 
 ## QuestieDB
 
-Pinned revision: [`e0a6eaa86f181ac99262e34126bcd2ed1a1712d6`](https://github.com/Questie/QuestieDB/tree/e0a6eaa86f181ac99262e34126bcd2ed1a1712d6).
+Pinned revision: [`05524aea41ad5189ea65738efa94297ecd2dbf87`](https://github.com/Questie/QuestieDB/tree/05524aea41ad5189ea65738efa94297ecd2dbf87).
 
-The Forever exporter executes trusted upstream Lua through its TOC/emulator. [Source materialization](https://github.com/Questie/QuestieDB/blob/e0a6eaa86f181ac99262e34126bcd2ed1a1712d6/src/read/source.lua#L90-L143) applies Static Corrections and active Derived passes, yielding 5,010 quests versus 4,244 in the raw Forever payload. It captures corrected English fields before getter normalization; consumer Dynamic Corrections and Baked releases are separate layers.
+The Forever exporter executes trusted upstream Lua through its TOC/emulator. [Source materialization](https://github.com/Questie/QuestieDB/blob/05524aea41ad5189ea65738efa94297ecd2dbf87/src/read/source.lua#L90-L143) applies Static Corrections and active Derived passes, yielding 5,010 quests versus 4,244 in the raw Forever payload. It captures corrected English fields before getter normalization; consumer Dynamic Corrections and Baked releases are separate layers.
 
-The [quest schema](https://github.com/Questie/QuestieDB/blob/e0a6eaa86f181ac99262e34126bcd2ed1a1712d6/src/meta/questMeta.lua#L20-L93) supplies starters, finishers, restrictions, objective summaries, target groups, relationships and recurrence flags:
+The [quest schema](https://github.com/Questie/QuestieDB/blob/05524aea41ad5189ea65738efa94297ecd2dbf87/src/meta/questMeta.lua#L20-L93) supplies starters, finishers, restrictions, objective summaries, target groups, relationships and recurrence flags:
 
 - Objective tuples are `{targetID, text, iconFile}`. Family reviews add required quantities and global client slot order.
 - Materialized field presence distinguishes authored values from missing data normalized by getters.
-- [Derived race restrictions](https://github.com/Questie/QuestieDB/blob/e0a6eaa86f181ac99262e34126bcd2ed1a1712d6/src/derived/requiredRaces.lua#L24-L83) can be inferred from starter faction; the importer marks that provenance.
-- Skyborne [mask bits 32/33](https://github.com/Questie/QuestieDB/blob/e0a6eaa86f181ac99262e34126bcd2ed1a1712d6/src/corrections/enum/expansions.lua#L7-L39) are retained at full width.
+- [Derived race restrictions](https://github.com/Questie/QuestieDB/blob/05524aea41ad5189ea65738efa94297ecd2dbf87/src/derived/requiredRaces.lua#L24-L83) can be inferred from starter faction; the importer marks that provenance.
+- Skyborne [mask bits 32/33](https://github.com/Questie/QuestieDB/blob/05524aea41ad5189ea65738efa94297ecd2dbf87/src/corrections/enum/expansions.lua#L7-L39) are retained at full width.
 
-**Field Duty: 8507 / 8731** carries the repeatable special flag and stays exact-ID. **The Great Cat Spirit: 98342 / 98396** has three target rows in its [source records](https://github.com/Questie/QuestieDB/blob/e0a6eaa86f181ac99262e34126bcd2ed1a1712d6/src/corrections/Forever/generated/foreverBaseQuest.lua#L7365-L7377); a family review would add quantities and slot order.
+**Field Duty: 8507 / 8731** carries the repeatable special flag and stays exact-ID. **The Great Cat Spirit: 98342 / 98396** has three target rows in its [source records](https://github.com/Questie/QuestieDB/blob/05524aea41ad5189ea65738efa94297ecd2dbf87/src/corrections/Forever/generated/foreverBaseQuest.lua#L16981-L16993); a family review would add quantities and slot order.
 
 ### Camping
 
-QuestieDB defines [Camping as `zoneOrSort = -666`](https://github.com/Questie/QuestieDB/blob/e0a6eaa86f181ac99262e34126bcd2ed1a1712d6/src/corrections/enum/quests.lua#L107-L110). The effective source has 101 Camping records; the reviewed category registry selects 94. Seven **The Adventurer** records are queued in [TODO.md](../TODO.md#quest-data-updates).
+QuestieDB defines [Camping as `zoneOrSort = -666`](https://github.com/Questie/QuestieDB/blob/05524aea41ad5189ea65738efa94297ecd2dbf87/src/corrections/enum/quests.lua#L107-L110). The effective source has 101 Camping records; the reviewed category registry selects 94. Seven **The Adventurer** records are queued in [TODO.md](../TODO.md#quest-data-updates).
 
-**98287, Camping 101: Engineering**, has an [authored correction](https://github.com/Questie/QuestieDB/blob/e0a6eaa86f181ac99262e34126bcd2ed1a1712d6/src/corrections/Forever/foreverQuestFixes.lua#L1277-L1283) supplying the category, interaction target and profession/spell restrictions. Its `??` marker and partial endpoints are recorded for any later equivalence review.
+**98287, Camping 101: Engineering**, has an [authored correction](https://github.com/Questie/QuestieDB/blob/05524aea41ad5189ea65738efa94297ecd2dbf87/src/corrections/Forever/foreverQuestFixes.lua#L8825-L8831) supplying the category, interaction target and profession/spell restrictions. Its `??` marker and partial endpoints are recorded for any later equivalence review.
 
 ### Crafting
 
