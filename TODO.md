@@ -23,5 +23,5 @@ Keep additions focused on the core question: **“Are we good to move on?”**
 - [ ] Can we know numbers for people who don't have addon from tooltip info?
 - [x] Show listed level requirements for missing share recipients and offer a filter that restores quests when their targets level up.
 - [x] Verify level gates in live shares before disabling **Share** for any case; consider an optional share prompt when a level gate clears.
-- [ ] Craftman's Writ and Special Deliveries quests seem to be showing up, even across zones. Are these not categorized correctly?
+- [x] **Craftsman's Writs use the profession filter on Forever.** Special Deliveries stays a zone quest.
 - [ ] Should ready to turn in show the "?" quest symbol instead?
