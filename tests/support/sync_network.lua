@@ -42,7 +42,7 @@ local function network(game, size, minorVersions, options)
 			LOCALIZED_CLASS_NAMES_MALE = false,
 			LOCALIZED_CLASS_NAMES_FEMALE = false,
 			SlashCmdList = {},
-			Enum = { SendAddonMessageResult = { Success = 0, AddonMessageThrottle = 5 } },
+			Enum = { SendAddonMessageResult = { Success = 0, AddonMessageThrottle = 5, AddOnMessageLockdown = 11 } },
 			print = function() end,
 		}, { __index = _G })
 		env._G = env

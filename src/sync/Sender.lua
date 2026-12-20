@@ -8,6 +8,7 @@ local Sender = {}
 QWF.SyncSender = Sender
 
 local SEND_INTERVAL = 0.5
+local TRANSPORT_RETRY = 1
 local MAX_RETRY_DELAY = 8
 
 function Sender.new(options)
@@ -17,6 +18,7 @@ function Sender.new(options)
 	local HANDSHAKE, OVERSIZED = version .. ":H", version .. ":X"
 	local now, timestamp, after = options.now, options.timestamp, options.after
 	local inParty, send, getContent = options.inParty, options.send, options.getContent
+	local isGrouped = options.isGrouped or inParty
 	local debugMode, log, logSnapshot = options.debugMode, options.log, options.logSnapshot
 	local fingerprint, sortedKeys, mergeContext = options.fingerprint, options.sortedKeys, options.mergeContext
 	local tx = { baselineNeeded = true, capabilityPending = false }
@@ -133,6 +135,7 @@ function Sender.new(options)
 
 	local function pumpOnce()
 		if not inParty() then
+			nextSendAt = math.max(nextSendAt, now() + TRANSPORT_RETRY)
 			return
 		end
 		local message
@@ -283,8 +286,9 @@ function Sender.new(options)
 			error(err, 0)
 		end
 
+		-- Keep pending work while grouped so a brief transport gap cannot strand a half-sent snapshot.
 		if
-			inParty()
+			isGrouped()
 			and (
 				requestPending
 				or oversizePending

@@ -1340,7 +1340,7 @@ local function send(message)
 		bytes = #message,
 		result = resultName,
 	})
-	return not failed
+	return not failed, resultName
 end
 
 local function timestamp()
