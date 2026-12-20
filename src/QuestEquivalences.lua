@@ -6,8 +6,8 @@ end
 QuestWithFriends = QWF
 
 -- Generated from local source and explicit reviews; do not edit groups by hand.
--- Source: att c269971e856a1da16883cc94cba33d2ec5a90b02; game: retail
--- Snapshot SHA256: eea2369fd97d7f9d546916b987bfbc74defcecf3d6ff40b24b2e39b717f66180
+-- Source: att 66063f5dc1fc5d8010c11891f593d39e05ad3037; game: retail
+-- Snapshot SHA256: ee448de34bdeba6dd47431f47608083bcf58be46c35f1bca8f3b69cb4024ff0f
 local groups = {
 	-- Beating Them Back!
 	-- ATT branch review; turn-ins unknown; not live-client verified.

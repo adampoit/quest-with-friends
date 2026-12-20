@@ -311,6 +311,40 @@ class AttReviewTests(unittest.TestCase):
 		self.assertEqual("10", a.field(block, "qg"))
 		self.assertEqual([], list(a.objectives(block) or []))
 
+	def test_literal_field_reader_accepts_bare_keys_with_the_same_guards(self):
+		block = """q(1, {	-- qg = 996
+  -- qg = 999,
+  description = "qg = 998,",
+  sourceQuest = 7,
+  qg = 10,
+  timeline = { ADDED_4_0_3 },
+  races = { HUMAN },
+  groups = {
+    objective(1, {	-- 0/6 Blackrock Worg slain
+      provider = { "n", 49871 },
+    }),
+    i(99, { qg = 997 }),
+  },
+})"""
+		self.assertEqual("10", a.field(block, "qg"))
+		self.assertEqual("{ HUMAN }", a.field(block, "races"))
+		self.assertIsNone(a.field(block, "classes"))
+		self.assertEqual(frozenset({7}), a.prerequisites(block))
+		self.assertEqual(
+			[
+				{
+					"index": 1,
+					"count": 6,
+					"target": ["npc", 49871],
+					"text": "Blackrock Worg slain",
+				}
+			],
+			list(a.objectives(block) or []),
+		)
+		self.assertIsNone(a.field("q(1, { x = qg == 1, })", "qg"))
+		with self.assertRaises(s.SourceError):
+			_ = a.field('q(1, { qg = 1, ["qg"] = 2, })', "qg")
+
 
 class ShippedReviewTests(unittest.TestCase):
 	def test_six_retail_families_have_replayable_source_pins_and_explicit_policies(

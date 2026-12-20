@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "client_build": "12.1.7.71319",
-  "att_revision": "51611c22e7d64ebb0edf87e2ab06a3cf96f6d0b4",
+  "att_revision": "66063f5dc1fc5d8010c11891f593d39e05ad3037",
   "files": {
-    "Instances.lua": "ccb6d5076a3229044f3501ecc12ee8cd773e7c7b561d0f9f307989f3b91c88bc",
+    "Instances.lua": "c05c651c8cc0de96dc8a061b7a5a85965ac2a90c5592d035d4c60e4c831c40e5",
     "Map.csv": "d70b9653b139a292913802d43d52c1f3a0a42294aef4c59473052d914401bbd5",
     "JournalInstance.csv": "86fa8069ef8454b90826f27581a2b0ce705295083a1f5374bb733abc051c7840",
     "QuestV2.csv": "cbf706875d4d46408e8357ae9e2ecd9d8bea0691fb20da294dd791b4545f8adb"

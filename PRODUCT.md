@@ -59,7 +59,7 @@ A **View** dropdown groups visibility and ordering controls. Its **Show** sectio
 - **Show class quests**, hidden by default.
 - **Hide quests with low-level share targets**, off by default. Hide only when every possible recipient is known to be below the listed minimum and the quest has no other visible differences. The scope reports how many quests were hidden; pending, offline, and unknown data do not count as evidence for hiding a quest.
 
-A muted scope label, such as **Current zone · Standard quests**, summarizes the selection. The synchronization status applies to that scope. WoW Forever's Camping quests use the profession filter.
+A muted scope label, such as **Current zone · Standard quests**, summarizes the selection. The synchronization status applies to that scope. WoW Forever's Camping quests and Craftsman's Writs use the profession filter.
 
 The same dropdown has a **Sort by** section with two radio choices:
 

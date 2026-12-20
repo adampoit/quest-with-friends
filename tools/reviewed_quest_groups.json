@@ -17,97 +17,97 @@
           {
             "id": 28759,
             "record": {
-              "line": 1119,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "c8f9abef7f24e352c38634bd1210080bad9ad72c188ecc1d1455aac540fa6aab"
+              "line": 1074,
+              "sha256": "60a0432a6a15a793fc5f92485f11cb4a7e5acd946a53a644639df71d11f144ac"
             }
           },
           {
             "id": 28769,
             "record": {
-              "line": 1189,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "87c9bf6b46eb95a80a7906535a23ed9f3b7fa6ea5961a0762baeba46b1db3665"
+              "line": 1142,
+              "sha256": "84a89b5da7b76d6b314783ed454220da5c8920da52b572dc4587a596f616d5f4"
             }
           },
           {
             "id": 28770,
             "record": {
-              "line": 1212,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "09fec4171b0f9ad79fd16b46549cfce92a933a3ae627d9e56f2ee3b062176d22"
+              "line": 1163,
+              "sha256": "40c71e4f32136cc3c04afb3349948d7ff0d72a6b9a88d1af425070f23a8824e8"
             }
           },
           {
             "id": 28771,
             "record": {
-              "line": 1027,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "105b95edb866cec5c88430de601d91d6ab9666fcc9d7b44fa319f11e5557671d"
+              "line": 990,
+              "sha256": "0627ed5a2c118a7206178ffdcbf39b812a1c563e8c77893d2a90783c754f52d4"
             }
           },
           {
             "id": 28772,
             "record": {
-              "line": 1050,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "2d7a634b3b98693d6f3286ff660eaab6d82b23069dbb60772df1ea1db16f431b"
+              "line": 1011,
+              "sha256": "c0e911f572e0941d015f31e0aa4ad221c73239428f6b4163649e9500ade50eb4"
             }
           },
           {
             "id": 28773,
             "record": {
-              "line": 1073,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "3ed3ec590ac9e3a889a5b5df2c724980f2fda0590c006eb10b87976d7ce40053"
+              "line": 1032,
+              "sha256": "3c9f0d5a774e8a4d146a99b98a34868f6ee1a059e4af0bfe1d85a46f5097bf05"
             }
           },
           {
             "id": 28774,
             "record": {
-              "line": 1096,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "4824d4efeff19f4d877df4c3c9e354a67d5362918d7f91b7f6c6ae3fa149150f"
+              "line": 1053,
+              "sha256": "a36e0b46d575125aebab8534b7f691fdbf7e661a821de385d8929e34f92596c8"
             }
           },
           {
             "id": 29079,
             "record": {
-              "line": 1142,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "c5f479f5f4f4c962429cefb80d8469c039a913d6c1a952fee3a4f88c5cad7a67"
+              "line": 1097,
+              "sha256": "607de477d6f671ec633e5711af4c4751829de976a20e2cc94ab8d94432bb1dc4"
             }
           },
           {
             "id": 31140,
             "record": {
-              "line": 1172,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "7356fa57a1c5b7f69363719e34546d19748b17e9649f7a3897f1186117a574cd"
+              "line": 1127,
+              "sha256": "f17d23ee6a5e9b71903edf59b08653858a1cbb3b8b08d5c61005e958df7281db"
             }
           }
         ]
       },
       "basis": "att-reviewed-branches",
       "evidence": [
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1027-L1049",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1050-L1072",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1073-L1095",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1096-L1118",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1119-L1141",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1142-L1171",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L115-L136",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1172-L1188",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1189-L1211",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1212-L1234",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L137-L158",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L159-L183",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L184-L205",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L206-L227",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L228-L246",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L36-L57",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L58-L89",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L90-L114"
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L990-L1010",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1011-L1031",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1032-L1052",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1053-L1073",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1074-L1096",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1097-L1126",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L112-L131",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1127-L1141",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1142-L1162",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1163-L1183",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L132-L151",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L152-L176",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L177-L196",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L197-L216",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L217-L235",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L35-L54",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L55-L86",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L87-L111"
       ],
       "history": true,
       "ids": [28757, 28762, 28763, 28764, 28765, 28766, 28767, 29078, 31139],
@@ -124,9 +124,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 184,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "f2b62525e7fd52a1025b1db534571d459dd3e77d5a3b937c2382c3a5bb100779"
+            "line": 177,
+            "sha256": "672dfcef856d3b470a555986c3ee391537d3fb94396802574fe21b2e84f35334"
           },
           "repeatable": false,
           "restrictions": "classes={ MAGE };races={ HUMAN }",
@@ -143,9 +143,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 36,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "e07567aa4c1f42027eb7fd103545670bee0fc5e1bf35bd54475a6e1e9a1b0d0e"
+            "line": 35,
+            "sha256": "6fb8c1595f73ba3888ebd9d85a8cdc8027adb39a280c4843c141195c07ca6e4c"
           },
           "repeatable": false,
           "restrictions": "classes={ PALADIN };races={ HUMAN }",
@@ -162,9 +162,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 137,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "e7d019622e1349b79b3f06ab22ba986332415ff32ee2f892c96fb17377bdd0d9"
+            "line": 132,
+            "sha256": "edf02424aabb023dc26bd2dae83c6d76d67e48e8bed9d9eb0457b0b72c3b5cd8"
           },
           "repeatable": false,
           "restrictions": "classes={ PRIEST };races={ HUMAN }",
@@ -181,9 +181,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 159,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "daa8c941f47f256bb7de00b18c4833af7c83dda39ef7f6a09d504ead1103f7b8"
+            "line": 152,
+            "sha256": "f5a8ea33a535c888c45819dc80d8e057d00923342fad5b2a96694a0168f7e4b5"
           },
           "repeatable": false,
           "restrictions": "classes={ ROGUE };races={ HUMAN }",
@@ -200,9 +200,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 206,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "3b87a2559503e1d15aef9fc0434b0abe377d80e871a4ff069f250b4d4aa529c2"
+            "line": 197,
+            "sha256": "eecc046434b6dc15492c4177a40c85f1e46ca35fd388f544a287c6f478d6cd88"
           },
           "repeatable": false,
           "restrictions": "classes={ WARLOCK };races={ HUMAN }",
@@ -219,9 +219,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 115,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "20811a77bab612b231c1719714e5c481ffc939deadc9d7a3d8db08685a0f5b73"
+            "line": 112,
+            "sha256": "c63b3961b0e8ffed71cddc667906ff7c3b7a9a3e1bfe97b10d86fa00b0151c08"
           },
           "repeatable": false,
           "restrictions": "classes={ WARRIOR };races={ HUMAN }",
@@ -238,9 +238,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 90,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "b63ff4e876dbb5bd5bb9cb08ebf34e4a242af8b7630d63d13448b9bf36154c9f"
+            "line": 87,
+            "sha256": "e6f1df902820d789493966e872364147a258ed2697126b666e3785197f07c2a3"
           },
           "repeatable": false,
           "restrictions": "classes={ HUNTER };races={ HUMAN }",
@@ -257,9 +257,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 58,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "529a2033cdb96db1de7c3d5760e983342e80827353ee778803d2eda2b5f2b352"
+            "line": 55,
+            "sha256": "b39d118f8403b7e2002c928422b7d89b85d75a0bf7e8309f8a15e1085e0b739c"
           },
           "repeatable": false,
           "restrictions": "classes=unspecified;races=exclude({ DRACTHYR_ALLIANCE, HUMAN, MECHAGNOME }, ALLIANCE_ONLY)",
@@ -276,9 +276,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 228,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "5ddf81825f499e67cd377236d813c2b09144b22c937dc2865a76aa1a244ec800"
+            "line": 217,
+            "sha256": "f061d8fb50484a08063ebf942cd302e9aacca55db9877f46391edebd512e99f5"
           },
           "repeatable": false,
           "restrictions": "classes={ DEATHKNIGHT, DRUID, MONK };races={ HUMAN, KULTIRAN }",
@@ -286,7 +286,7 @@
         }
       },
       "rationale": "All nine records require six Blackrock Worgs in source slot 1, share Marshal McBride, and feed the matching class/race Lions for Lambs branches.",
-      "source_sha256": "eea2369fd97d7f9d546916b987bfbc74defcecf3d6ff40b24b2e39b717f66180",
+      "source_sha256": "ee448de34bdeba6dd47431f47608083bcf58be46c35f1bca8f3b69cb4024ff0f",
       "title": "Beating Them Back!"
     },
     {
@@ -305,97 +305,97 @@
           {
             "id": 28780,
             "record": {
-              "line": 979,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "81cb6c15ecf0822723ade5ff2653c0aedc398ccd907b2ce32a2b3a546b9ab930"
+              "line": 942,
+              "sha256": "c6f1c44fc5c9708d3552852a612b886a434da64dfcc34c33e1481dcefb286a0e"
             }
           },
           {
             "id": 28784,
             "record": {
-              "line": 965,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "1c34dffbcfa1a92fe1069572d927b9e2a64fa552917fee072bac30c1884d14b9"
+              "line": 928,
+              "sha256": "2bdd7150ad67fcb52a643c5f0ab4b749ee43f0a2afa097996bb6a8fb6997f64c"
             }
           },
           {
             "id": 28785,
             "record": {
-              "line": 937,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "046ab86294cf09dd8166034e81fc4eb729700890827cd95d86723a66d9eef11b"
+              "line": 900,
+              "sha256": "1508b82f6d9896794c20c7bbfe00dfd04e1065b567c6efff3c661d91bb65c4c3"
             }
           },
           {
             "id": 28786,
             "record": {
-              "line": 923,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "12f9915223d322769ca85bf011d3641295e183db7918c02bb95f8fb6a79dbc21"
+              "line": 886,
+              "sha256": "1068e48a49c77f433fa321f054a9a3efccbb538c9d4fdf23a8fcf19bd3d8e484"
             }
           },
           {
             "id": 28787,
             "record": {
-              "line": 951,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "98cf81dca83afcf9875f76b38d17d0c2affe77e87a828717e358420ee22641bf"
+              "line": 914,
+              "sha256": "dd0ed8c82da938f9212f485da0cba873ba91a1c3202a034349bfe1a465244aad"
             }
           },
           {
             "id": 28788,
             "record": {
-              "line": 993,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "f808c29263e1513fade35f57ab1fd6d9fe075afab80e9a525b67867f47300e93"
+              "line": 956,
+              "sha256": "603d58e70ca41326ec569c56af7cd80374b621416f59f3ae3547c81585813d36"
             }
           },
           {
             "id": 28789,
             "record": {
-              "line": 909,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "f774f26c86319215a83c4eca87c69a06a3f4a7e8ee8efe61017b0a4abfcef314"
+              "line": 872,
+              "sha256": "56b4efaedaf2ce6ba0b33d3702381a307e0531d4756c41d6f24984df957a0c14"
             }
           },
           {
             "id": 29080,
             "record": {
-              "line": 896,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "29b6df69e6e14d6a9675ce074467122ae9b75c26892506533eb61aee6bf348ff"
+              "line": 859,
+              "sha256": "3c22961a1dd630398e8039024d87eb3456b0ceac9d1389ee1dbbbcfa4e7f05ab"
             }
           },
           {
             "id": 31143,
             "record": {
-              "line": 1007,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "1aa4cca761b191efa0045ac554acc6a879d74aa29ee96c552f130b314819b862"
+              "line": 970,
+              "sha256": "c5dcd6b33c96ccdbc23e24cbbc252b870d258349e0ca35636479c7d4e2993512"
             }
           }
         ]
       },
       "basis": "att-reviewed-branches",
       "evidence": [
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1007-L1014",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1027-L1049",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1050-L1072",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1073-L1095",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1096-L1118",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1119-L1141",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1142-L1171",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1172-L1188",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1189-L1211",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1212-L1234",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L896-L908",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L909-L922",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L923-L936",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L937-L950",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L951-L964",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L965-L978",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L979-L992",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L993-L1006"
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L970-L977",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L990-L1010",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1011-L1031",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1032-L1052",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1053-L1073",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1074-L1096",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1097-L1126",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1127-L1141",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1142-L1162",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1163-L1183",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L859-L871",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L872-L885",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L886-L899",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L900-L913",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L914-L927",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L928-L941",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L942-L955",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L956-L969"
       ],
       "history": true,
       "ids": [28759, 28769, 28770, 28771, 28772, 28773, 28774, 29079, 31140],
@@ -412,9 +412,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 1119,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "c8f9abef7f24e352c38634bd1210080bad9ad72c188ecc1d1455aac540fa6aab"
+            "line": 1074,
+            "sha256": "60a0432a6a15a793fc5f92485f11cb4a7e5acd946a53a644639df71d11f144ac"
           },
           "repeatable": false,
           "restrictions": "classes={ HUNTER };races={ HUMAN }",
@@ -431,9 +431,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 1189,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "87c9bf6b46eb95a80a7906535a23ed9f3b7fa6ea5961a0762baeba46b1db3665"
+            "line": 1142,
+            "sha256": "84a89b5da7b76d6b314783ed454220da5c8920da52b572dc4587a596f616d5f4"
           },
           "repeatable": false,
           "restrictions": "classes={ MAGE };races={ HUMAN }",
@@ -450,9 +450,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 1212,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "09fec4171b0f9ad79fd16b46549cfce92a933a3ae627d9e56f2ee3b062176d22"
+            "line": 1163,
+            "sha256": "40c71e4f32136cc3c04afb3349948d7ff0d72a6b9a88d1af425070f23a8824e8"
           },
           "repeatable": false,
           "restrictions": "classes={ PALADIN };races={ HUMAN }",
@@ -469,9 +469,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 1027,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "105b95edb866cec5c88430de601d91d6ab9666fcc9d7b44fa319f11e5557671d"
+            "line": 990,
+            "sha256": "0627ed5a2c118a7206178ffdcbf39b812a1c563e8c77893d2a90783c754f52d4"
           },
           "repeatable": false,
           "restrictions": "classes={ PRIEST };races={ HUMAN }",
@@ -488,9 +488,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 1050,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "2d7a634b3b98693d6f3286ff660eaab6d82b23069dbb60772df1ea1db16f431b"
+            "line": 1011,
+            "sha256": "c0e911f572e0941d015f31e0aa4ad221c73239428f6b4163649e9500ade50eb4"
           },
           "repeatable": false,
           "restrictions": "classes={ ROGUE };races={ HUMAN }",
@@ -507,9 +507,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 1073,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "3ed3ec590ac9e3a889a5b5df2c724980f2fda0590c006eb10b87976d7ce40053"
+            "line": 1032,
+            "sha256": "3c9f0d5a774e8a4d146a99b98a34868f6ee1a059e4af0bfe1d85a46f5097bf05"
           },
           "repeatable": false,
           "restrictions": "classes={ WARLOCK };races={ HUMAN }",
@@ -526,9 +526,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 1096,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "4824d4efeff19f4d877df4c3c9e354a67d5362918d7f91b7f6c6ae3fa149150f"
+            "line": 1053,
+            "sha256": "a36e0b46d575125aebab8534b7f691fdbf7e661a821de385d8929e34f92596c8"
           },
           "repeatable": false,
           "restrictions": "classes={ WARRIOR };races={ HUMAN }",
@@ -545,9 +545,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 1142,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "c5f479f5f4f4c962429cefb80d8469c039a913d6c1a952fee3a4f88c5cad7a67"
+            "line": 1097,
+            "sha256": "607de477d6f671ec633e5711af4c4751829de976a20e2cc94ab8d94432bb1dc4"
           },
           "repeatable": false,
           "restrictions": "classes=unspecified;races=exclude({ DRACTHYR_ALLIANCE, HUMAN, MECHAGNOME }, ALLIANCE_ONLY)",
@@ -564,9 +564,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 1172,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "7356fa57a1c5b7f69363719e34546d19748b17e9649f7a3897f1186117a574cd"
+            "line": 1127,
+            "sha256": "f17d23ee6a5e9b71903edf59b08653858a1cbb3b8b08d5c61005e958df7281db"
           },
           "repeatable": false,
           "restrictions": "classes={ DEATHKNIGHT, DRUID, MONK };races={ HUMAN, KULTIRAN }",
@@ -574,7 +574,7 @@
         }
       },
       "rationale": "All nine records require eight Blackrock Spies in source slot 1, share Marshal McBride, and feed the matching Join the Battle branches.",
-      "source_sha256": "eea2369fd97d7f9d546916b987bfbc74defcecf3d6ff40b24b2e39b717f66180",
+      "source_sha256": "ee448de34bdeba6dd47431f47608083bcf58be46c35f1bca8f3b69cb4024ff0f",
       "title": "Lions for Lambs"
     },
     {
@@ -594,97 +594,97 @@
           {
             "id": 28791,
             "record": {
-              "line": 1876,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "9fdaf2f9a8bc1eaa72fa64699d4237038c6a328f1d5384b620f5aa774c3de375"
+              "line": 1730,
+              "sha256": "210947706ae3971dcea0274c6beb76f60d3e6ee417ad21b9c1460d1d5b792bb2"
             }
           },
           {
             "id": 28792,
             "record": {
-              "line": 1756,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "5dfd6c77532c461520eda9b825348933b099368f53cfe43b5c3a3c920c170ba5"
+              "line": 1610,
+              "sha256": "da1a48c30da1b73f1cca44e0eb0e579cd29e3435341b13be7f863e40f81edbc9"
             }
           },
           {
             "id": 28793,
             "record": {
-              "line": 1813,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "3cc3895fea5f415a16e0c71eb060a8bfd8f4eaba4be77528af617e9c335fdf87"
+              "line": 1667,
+              "sha256": "e16a0fff3afb7be0bd488ff5d56a324c161e39ac55ea2d3e07c29547a6d6fcbe"
             }
           },
           {
             "id": 28794,
             "record": {
-              "line": 1792,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "af837d72a6ff2e048e059a9110ec4945618de1e3b66b325ef04698f05816fa46"
+              "line": 1646,
+              "sha256": "fa785c52356695facd9d829d21992df589db954e260c03a24d12108348a2c822"
             }
           },
           {
             "id": 28795,
             "record": {
-              "line": 1834,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "28c25538e5f3471cb143e115660c4e15acb97b56211a315f03aa1ed768e1fc98"
+              "line": 1688,
+              "sha256": "167880b060ea450495b18e79c1e206da3e2ce5f1f3bc1c610e005948c19ea418"
             }
           },
           {
             "id": 28796,
             "record": {
-              "line": 1899,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "4e98f9dec625686dc4731b130a3e76b8156329099b35f4ce51b47ab5681c00a0"
+              "line": 1753,
+              "sha256": "3a7c77ed9eeb66afb917b7a028f531503b6af5f49973d5e8ba4be94b9caa3e2e"
             }
           },
           {
             "id": 28797,
             "record": {
-              "line": 1855,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "1caa6f4de1e778dea0d67356f64e9a977f92a3c654e1b0fd67cb95f88cdf55ae"
+              "line": 1709,
+              "sha256": "2fc9ec113e596dc3a051daf3767f1d77abbd3889bc51e1873e52ef1c12b6690e"
             }
           },
           {
             "id": 29081,
             "record": {
-              "line": 1920,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "9b65797d2966c4f1fe9ceb13830d680ab8cd6ef769d98d3715c76639a80a1b36"
+              "line": 1774,
+              "sha256": "8bfb193631cbfd22a9a08a873fb705bf29caede00422c565281eaf0754c00916"
             }
           },
           {
             "id": 31144,
             "record": {
-              "line": 1777,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "7e9651fa55c3e8b16d2227895ef8e55468063daa792d1b33a46d91bfc8d697b5"
+              "line": 1631,
+              "sha256": "bc0f1070698c0084f7c597dafaf46e97c33a64daf58e396a9afae3d7d2382d91"
             }
           }
         ]
       },
       "basis": "att-reviewed-branches",
       "evidence": [
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1007-L1014",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1756-L1776",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1777-L1791",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1792-L1812",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1813-L1833",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1834-L1854",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1855-L1875",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1876-L1898",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1899-L1919",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1920-L1943",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L896-L908",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L909-L922",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L923-L936",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L937-L950",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L951-L964",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L965-L978",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L979-L992",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L993-L1006"
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L970-L977",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1610-L1630",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1631-L1645",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1646-L1666",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1667-L1687",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1688-L1708",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1709-L1729",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1730-L1752",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1753-L1773",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1774-L1797",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L859-L871",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L872-L885",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L886-L899",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L900-L913",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L914-L927",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L928-L941",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L942-L955",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L956-L969"
       ],
       "history": true,
       "ids": [28780, 28784, 28785, 28786, 28787, 28788, 28789, 29080, 31143],
@@ -695,9 +695,9 @@
           "objectives": [],
           "objectives_complete": false,
           "record": {
-            "line": 979,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "81cb6c15ecf0822723ade5ff2653c0aedc398ccd907b2ce32a2b3a546b9ab930"
+            "line": 942,
+            "sha256": "c6f1c44fc5c9708d3552852a612b886a434da64dfcc34c33e1481dcefb286a0e"
           },
           "repeatable": false,
           "restrictions": "classes={ HUNTER };races={ HUMAN }",
@@ -708,9 +708,9 @@
           "objectives": [],
           "objectives_complete": false,
           "record": {
-            "line": 965,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "1c34dffbcfa1a92fe1069572d927b9e2a64fa552917fee072bac30c1884d14b9"
+            "line": 928,
+            "sha256": "2bdd7150ad67fcb52a643c5f0ab4b749ee43f0a2afa097996bb6a8fb6997f64c"
           },
           "repeatable": false,
           "restrictions": "classes={ MAGE };races={ HUMAN }",
@@ -721,9 +721,9 @@
           "objectives": [],
           "objectives_complete": false,
           "record": {
-            "line": 937,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "046ab86294cf09dd8166034e81fc4eb729700890827cd95d86723a66d9eef11b"
+            "line": 900,
+            "sha256": "1508b82f6d9896794c20c7bbfe00dfd04e1065b567c6efff3c661d91bb65c4c3"
           },
           "repeatable": false,
           "restrictions": "classes={ PALADIN };races={ HUMAN }",
@@ -734,9 +734,9 @@
           "objectives": [],
           "objectives_complete": false,
           "record": {
-            "line": 923,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "12f9915223d322769ca85bf011d3641295e183db7918c02bb95f8fb6a79dbc21"
+            "line": 886,
+            "sha256": "1068e48a49c77f433fa321f054a9a3efccbb538c9d4fdf23a8fcf19bd3d8e484"
           },
           "repeatable": false,
           "restrictions": "classes={ PRIEST };races={ HUMAN }",
@@ -747,9 +747,9 @@
           "objectives": [],
           "objectives_complete": false,
           "record": {
-            "line": 951,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "98cf81dca83afcf9875f76b38d17d0c2affe77e87a828717e358420ee22641bf"
+            "line": 914,
+            "sha256": "dd0ed8c82da938f9212f485da0cba873ba91a1c3202a034349bfe1a465244aad"
           },
           "repeatable": false,
           "restrictions": "classes={ ROGUE };races={ HUMAN }",
@@ -760,9 +760,9 @@
           "objectives": [],
           "objectives_complete": false,
           "record": {
-            "line": 993,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "f808c29263e1513fade35f57ab1fd6d9fe075afab80e9a525b67867f47300e93"
+            "line": 956,
+            "sha256": "603d58e70ca41326ec569c56af7cd80374b621416f59f3ae3547c81585813d36"
           },
           "repeatable": false,
           "restrictions": "classes={ WARLOCK };races={ HUMAN }",
@@ -773,9 +773,9 @@
           "objectives": [],
           "objectives_complete": false,
           "record": {
-            "line": 909,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "f774f26c86319215a83c4eca87c69a06a3f4a7e8ee8efe61017b0a4abfcef314"
+            "line": 872,
+            "sha256": "56b4efaedaf2ce6ba0b33d3702381a307e0531d4756c41d6f24984df957a0c14"
           },
           "repeatable": false,
           "restrictions": "classes={ WARRIOR };races={ HUMAN }",
@@ -786,9 +786,9 @@
           "objectives": [],
           "objectives_complete": false,
           "record": {
-            "line": 896,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "29b6df69e6e14d6a9675ce074467122ae9b75c26892506533eb61aee6bf348ff"
+            "line": 859,
+            "sha256": "3c22961a1dd630398e8039024d87eb3456b0ceac9d1389ee1dbbbcfa4e7f05ab"
           },
           "repeatable": false,
           "restrictions": "classes=unspecified;races=exclude({ DRACTHYR_ALLIANCE, HUMAN, MECHAGNOME }, ALLIANCE_ONLY)",
@@ -799,9 +799,9 @@
           "objectives": [],
           "objectives_complete": false,
           "record": {
-            "line": 1007,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "1aa4cca761b191efa0045ac554acc6a879d74aa29ee96c552f130b314819b862"
+            "line": 970,
+            "sha256": "c5dcd6b33c96ccdbc23e24cbbc252b870d258349e0ca35636479c7d4e2993512"
           },
           "repeatable": false,
           "restrictions": "classes={ DRUID, MONK };races={ HUMAN, KULTIRAN }",
@@ -809,7 +809,7 @@
         }
       },
       "rationale": "The nine records are the parallel transition from Lions for Lambs to They Sent Assassins, with the same title and Marshal McBride. Source prerequisites establish the branch role; no objective-free or destination claim is made.",
-      "source_sha256": "eea2369fd97d7f9d546916b987bfbc74defcecf3d6ff40b24b2e39b717f66180",
+      "source_sha256": "ee448de34bdeba6dd47431f47608083bcf58be46c35f1bca8f3b69cb4024ff0f",
       "title": "Join the Battle!"
     },
     {
@@ -828,97 +828,97 @@
           {
             "id": 28817,
             "record": {
-              "line": 1667,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "5df462992ea96861e2b395aa16c4ea9125b457059ad8816bf23e027682a3e221"
+              "line": 1521,
+              "sha256": "128428871081363e27071225a518d4df5666c65857581e7f478bd84b06894cc2"
             }
           },
           {
             "id": 28818,
             "record": {
-              "line": 1709,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "5ce6f1a2960b232e41ab6604fd30dabee802c0fd8dc3d97ebab0db255078a0b4"
+              "line": 1563,
+              "sha256": "ec06fb0474a2ddd80c646b9a9ef70ff51e4dcdb74b638dc68f82ec12acfde31a"
             }
           },
           {
             "id": 28819,
             "record": {
-              "line": 1617,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "c43d6bcd94199531ad873b4e7db4c1dd3e1067fce6ceae0d58b31a038f9ab201"
+              "line": 1471,
+              "sha256": "bd6a81d30a1f21370c4ecf1ba6bc105943f7edb724ec06fb3776d022518f0f5d"
             }
           },
           {
             "id": 28820,
             "record": {
-              "line": 1695,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "04a5a3ffe17429a79bc12843152b29abafdd5e988f6073b08bae0de46b5f1c49"
+              "line": 1549,
+              "sha256": "26d44cbea32f5d2e350fafeb56f7110f898b8710ae2f211f5f45448519bb248e"
             }
           },
           {
             "id": 28821,
             "record": {
-              "line": 1653,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "d19ef90f6408a832a8367ad1124eea3a0644439d526c08f089adfc5b0b132703"
+              "line": 1507,
+              "sha256": "90e2e18803e0932f8f94d006de3c7901742e740ff618d35fded062635dd9a8a3"
             }
           },
           {
             "id": 28822,
             "record": {
-              "line": 1631,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "2f96bd8d8821df842b4d2719fa1796fb6d96b76802efd705abfda7ff1198b8b5"
+              "line": 1485,
+              "sha256": "7f959e862d8444bd00f67da02d3c940cad48af40039f287927d62c5600799f3b"
             }
           },
           {
             "id": 28823,
             "record": {
-              "line": 1681,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "bfe2771161c56297550b88d487ff70b07fdb81199df51fb6f91bf7292176d937"
+              "line": 1535,
+              "sha256": "742d1935989cc54d82ddcc90409ceb6bd40c1d887ca0a9f4c09e0107d282c46a"
             }
           },
           {
             "id": 29083,
             "record": {
-              "line": 1723,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "5fa538c631e3e656273085b9612304f1a9ad3aa86de7bc4e7de4df49f759eafb"
+              "line": 1577,
+              "sha256": "7dc4970ac7a6dad22cf36701fb67e4cf29c7ff9aaf2679ba11c78e9ef9f90b92"
             }
           },
           {
             "id": 31145,
             "record": {
-              "line": 1645,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "1bd345e861dbb0bcb3b8fcfc96e0f5bf6f2eda0dfbab63464a3f01daf40dbb83"
+              "line": 1499,
+              "sha256": "c3f80b31594665ff4f2e9c6c2f4a53194c125c0ef29e6c9f60109dcd2c99f838"
             }
           }
         ]
       },
       "basis": "att-reviewed-branches",
       "evidence": [
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1617-L1630",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1631-L1644",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1645-L1652",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1653-L1666",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1667-L1680",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1681-L1694",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1695-L1708",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1709-L1722",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1723-L1735",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1756-L1776",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1777-L1791",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1792-L1812",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1813-L1833",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1834-L1854",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1855-L1875",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1876-L1898",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1899-L1919",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1920-L1943"
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1471-L1484",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1485-L1498",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1499-L1506",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1507-L1520",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1521-L1534",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1535-L1548",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1549-L1562",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1563-L1576",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1577-L1589",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1610-L1630",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1631-L1645",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1646-L1666",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1667-L1687",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1688-L1708",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1709-L1729",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1730-L1752",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1753-L1773",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1774-L1797"
       ],
       "history": true,
       "ids": [28791, 28792, 28793, 28794, 28795, 28796, 28797, 29081, 31144],
@@ -935,9 +935,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 1876,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "9fdaf2f9a8bc1eaa72fa64699d4237038c6a328f1d5384b620f5aa774c3de375"
+            "line": 1730,
+            "sha256": "210947706ae3971dcea0274c6beb76f60d3e6ee417ad21b9c1460d1d5b792bb2"
           },
           "repeatable": false,
           "restrictions": "classes={ HUNTER };races={ HUMAN }",
@@ -954,9 +954,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 1756,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "5dfd6c77532c461520eda9b825348933b099368f53cfe43b5c3a3c920c170ba5"
+            "line": 1610,
+            "sha256": "da1a48c30da1b73f1cca44e0eb0e579cd29e3435341b13be7f863e40f81edbc9"
           },
           "repeatable": false,
           "restrictions": "classes={ MAGE };races={ HUMAN }",
@@ -973,9 +973,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 1813,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "3cc3895fea5f415a16e0c71eb060a8bfd8f4eaba4be77528af617e9c335fdf87"
+            "line": 1667,
+            "sha256": "e16a0fff3afb7be0bd488ff5d56a324c161e39ac55ea2d3e07c29547a6d6fcbe"
           },
           "repeatable": false,
           "restrictions": "classes={ PALADIN };races={ HUMAN }",
@@ -992,9 +992,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 1792,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "af837d72a6ff2e048e059a9110ec4945618de1e3b66b325ef04698f05816fa46"
+            "line": 1646,
+            "sha256": "fa785c52356695facd9d829d21992df589db954e260c03a24d12108348a2c822"
           },
           "repeatable": false,
           "restrictions": "classes={ PRIEST };races={ HUMAN }",
@@ -1011,9 +1011,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 1834,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "28c25538e5f3471cb143e115660c4e15acb97b56211a315f03aa1ed768e1fc98"
+            "line": 1688,
+            "sha256": "167880b060ea450495b18e79c1e206da3e2ce5f1f3bc1c610e005948c19ea418"
           },
           "repeatable": false,
           "restrictions": "classes={ ROGUE };races={ HUMAN }",
@@ -1030,9 +1030,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 1899,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "4e98f9dec625686dc4731b130a3e76b8156329099b35f4ce51b47ab5681c00a0"
+            "line": 1753,
+            "sha256": "3a7c77ed9eeb66afb917b7a028f531503b6af5f49973d5e8ba4be94b9caa3e2e"
           },
           "repeatable": false,
           "restrictions": "classes={ WARLOCK };races={ HUMAN }",
@@ -1049,9 +1049,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 1855,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "1caa6f4de1e778dea0d67356f64e9a977f92a3c654e1b0fd67cb95f88cdf55ae"
+            "line": 1709,
+            "sha256": "2fc9ec113e596dc3a051daf3767f1d77abbd3889bc51e1873e52ef1c12b6690e"
           },
           "repeatable": false,
           "restrictions": "classes={ WARRIOR };races={ HUMAN }",
@@ -1068,9 +1068,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 1920,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "9b65797d2966c4f1fe9ceb13830d680ab8cd6ef769d98d3715c76639a80a1b36"
+            "line": 1774,
+            "sha256": "8bfb193631cbfd22a9a08a873fb705bf29caede00422c565281eaf0754c00916"
           },
           "repeatable": false,
           "restrictions": "classes=unspecified;races=exclude({ DRACTHYR_ALLIANCE, HUMAN, MECHAGNOME }, ALLIANCE_ONLY)",
@@ -1087,9 +1087,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 1777,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "7e9651fa55c3e8b16d2227895ef8e55468063daa792d1b33a46d91bfc8d697b5"
+            "line": 1631,
+            "sha256": "bc0f1070698c0084f7c597dafaf46e97c33a64daf58e396a9afae3d7d2382d91"
           },
           "repeatable": false,
           "restrictions": "classes={ DRUID, MONK };races={ HUMAN, KULTIRAN }",
@@ -1097,7 +1097,7 @@
         }
       },
       "rationale": "All nine records require eight Goblin Assassins in source slot 1, share Sergeant Willem, and feed the matching The Rear is Clear branches.",
-      "source_sha256": "eea2369fd97d7f9d546916b987bfbc74defcecf3d6ff40b24b2e39b717f66180",
+      "source_sha256": "ee448de34bdeba6dd47431f47608083bcf58be46c35f1bca8f3b69cb4024ff0f",
       "title": "They Sent Assassins"
     },
     {
@@ -1116,88 +1116,88 @@
           {
             "id": 28780,
             "record": {
-              "line": 979,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "81cb6c15ecf0822723ade5ff2653c0aedc398ccd907b2ce32a2b3a546b9ab930"
+              "line": 942,
+              "sha256": "c6f1c44fc5c9708d3552852a612b886a434da64dfcc34c33e1481dcefb286a0e"
             }
           },
           {
             "id": 28784,
             "record": {
-              "line": 965,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "1c34dffbcfa1a92fe1069572d927b9e2a64fa552917fee072bac30c1884d14b9"
+              "line": 928,
+              "sha256": "2bdd7150ad67fcb52a643c5f0ab4b749ee43f0a2afa097996bb6a8fb6997f64c"
             }
           },
           {
             "id": 28785,
             "record": {
-              "line": 937,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "046ab86294cf09dd8166034e81fc4eb729700890827cd95d86723a66d9eef11b"
+              "line": 900,
+              "sha256": "1508b82f6d9896794c20c7bbfe00dfd04e1065b567c6efff3c661d91bb65c4c3"
             }
           },
           {
             "id": 28786,
             "record": {
-              "line": 923,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "12f9915223d322769ca85bf011d3641295e183db7918c02bb95f8fb6a79dbc21"
+              "line": 886,
+              "sha256": "1068e48a49c77f433fa321f054a9a3efccbb538c9d4fdf23a8fcf19bd3d8e484"
             }
           },
           {
             "id": 28787,
             "record": {
-              "line": 951,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "98cf81dca83afcf9875f76b38d17d0c2affe77e87a828717e358420ee22641bf"
+              "line": 914,
+              "sha256": "dd0ed8c82da938f9212f485da0cba873ba91a1c3202a034349bfe1a465244aad"
             }
           },
           {
             "id": 28788,
             "record": {
-              "line": 993,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "f808c29263e1513fade35f57ab1fd6d9fe075afab80e9a525b67867f47300e93"
+              "line": 956,
+              "sha256": "603d58e70ca41326ec569c56af7cd80374b621416f59f3ae3547c81585813d36"
             }
           },
           {
             "id": 28789,
             "record": {
-              "line": 909,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "f774f26c86319215a83c4eca87c69a06a3f4a7e8ee8efe61017b0a4abfcef314"
+              "line": 872,
+              "sha256": "56b4efaedaf2ce6ba0b33d3702381a307e0531d4756c41d6f24984df957a0c14"
             }
           },
           {
             "id": 29080,
             "record": {
-              "line": 896,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "29b6df69e6e14d6a9675ce074467122ae9b75c26892506533eb61aee6bf348ff"
+              "line": 859,
+              "sha256": "3c22961a1dd630398e8039024d87eb3456b0ceac9d1389ee1dbbbcfa4e7f05ab"
             }
           }
         ]
       },
       "basis": "att-reviewed-branches",
       "evidence": [
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L520-L545",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L546-L571",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L572-L597",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L598-L623",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L624-L649",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L650-L675",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L676-L701",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L702-L734",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L735-L767",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L896-L908",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L909-L922",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L923-L936",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L937-L950",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L951-L964",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L965-L978",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L979-L992",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L993-L1006"
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L497-L520",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L521-L544",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L545-L568",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L569-L592",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L593-L618",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L619-L642",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L643-L666",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L667-L699",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L700-L732",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L859-L871",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L872-L885",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L886-L899",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L900-L913",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L914-L927",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L928-L941",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L942-L955",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L956-L969"
       ],
       "history": true,
       "ids": [28806, 28808, 28809, 28810, 28811, 28812, 28813, 29082, 63447],
@@ -1214,9 +1214,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 624,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "dfdd1ca4b3007258f12f1abb3e6c344beb06c906ea8c737b022dfea950f703e4"
+            "line": 593,
+            "sha256": "216c6322eb71e37be02969d0ac7e227a59a94b8369fed2fe1f2d34ab244e4577"
           },
           "repeatable": false,
           "restrictions": "classes={ HUNTER };races={ HUMAN }",
@@ -1233,9 +1233,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 650,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "af8c8e557c881cfe938051d482782676798f65fa6d65a1abcc82e4ca2cdae7ca"
+            "line": 619,
+            "sha256": "d983a711ab82634107191e76503aafa1db3793c95146c0283988c6e19bd3dda7"
           },
           "repeatable": false,
           "restrictions": "classes={ MAGE };races={ HUMAN }",
@@ -1252,9 +1252,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 676,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "4e1eb331040316dc954ea28b46117235a3f7a2ce0f578bf62c8267989f38e63d"
+            "line": 643,
+            "sha256": "dae30662cd04cb5806e7ea4ddc89e0ddad036aa47c3f5b0ecf28a1050621952e"
           },
           "repeatable": false,
           "restrictions": "classes={ PALADIN };races={ HUMAN }",
@@ -1271,9 +1271,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 572,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "e32104a24629797591b6e74fe40484992dffaecb1bda2ac1aba0475efaa1bddf"
+            "line": 545,
+            "sha256": "e1d6ce2b48b3ab2d2ab595facbfba842964b37ff28c05cd0730fc6b95c21d7c8"
           },
           "repeatable": false,
           "restrictions": "classes={ PRIEST };races={ HUMAN }",
@@ -1290,9 +1290,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 520,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "db0dcb1668f7047c622986ed599073cc3f2d1b2721bfc8362da25ba88f4121e2"
+            "line": 497,
+            "sha256": "38a735e6627449e2e82d2f262a3f3b50dcc37fa19ebdecf41787f0e58b80845e"
           },
           "repeatable": false,
           "restrictions": "classes={ ROGUE };races={ HUMAN }",
@@ -1309,9 +1309,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 546,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "2ba80a441d16980b79e6041a8b05c56bf61656da3b51a659d93b99165b12d943"
+            "line": 521,
+            "sha256": "12ba0c2f23877b563b5c7ab8a9cafd7f8c4777ed6a7e6bba73eab26003f5108e"
           },
           "repeatable": false,
           "restrictions": "classes={ WARLOCK };races={ HUMAN }",
@@ -1328,9 +1328,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 598,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "be9b0db37246581d36c0fd715321627cc7315ae5ef6487f58bf4b4f6d29dcb52"
+            "line": 569,
+            "sha256": "e312ccfeda9115375bc392973afaecfa9ece93697bca4e71b7ba6f5fb2b1e46f"
           },
           "repeatable": false,
           "restrictions": "classes={ WARRIOR };races={ HUMAN }",
@@ -1347,9 +1347,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 702,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "d446ca48b0add7dd1f0d0a2680b221bb3b50a5c3258128231d57a6fd81c63b67"
+            "line": 667,
+            "sha256": "78f3f890aad93b22a7712509f82342bc1ce90053d4eac7da02532896a70e2843"
           },
           "repeatable": false,
           "restrictions": "classes=unspecified;races=exclude({ DRACTHYR_ALLIANCE, HUMAN, KULTIRAN, MECHAGNOME }, ALLIANCE_ONLY)",
@@ -1366,9 +1366,9 @@
           ],
           "objectives_complete": true,
           "record": {
-            "line": 735,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "2705bf297b39c11d3b648da102b84cb4022e5fbe59cfccc55864f8c35751eb3d"
+            "line": 700,
+            "sha256": "8dfb792ba7bc6fcc333bc4c256d97757ef4c180ec3708cbb007bf53a11364b09"
           },
           "repeatable": false,
           "restrictions": "classes=unspecified;races={ KULTIRAN }",
@@ -1376,7 +1376,7 @@
         }
       },
       "rationale": "All nine records require four injured infantry revivals in source slot 1, share Brother Paxton and prayer-book helper 65733, and reference the corresponding Join the Battle stage. The Kul Tiran and generic records share parent 29080; that shared parent alone does not establish completion equivalence.",
-      "source_sha256": "eea2369fd97d7f9d546916b987bfbc74defcecf3d6ff40b24b2e39b717f66180",
+      "source_sha256": "ee448de34bdeba6dd47431f47608083bcf58be46c35f1bca8f3b69cb4024ff0f",
       "title": "Fear No Evil"
     },
     {
@@ -1396,25 +1396,25 @@
           {
             "id": 26389,
             "record": {
-              "line": 247,
               "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-              "sha256": "b97a46b8baede15294505cb85ef867eded64aab23aa53972930b603f4badf87d"
+              "line": 236,
+              "sha256": "4fb98697c59434cea303e8d32d325e3257d30114a1957cf5ead4188a61452a69"
             }
           }
         ]
       },
       "basis": "att-reviewed-branches",
       "evidence": [
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1617-L1630",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1631-L1644",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1645-L1652",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1653-L1666",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1667-L1680",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1681-L1694",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1695-L1708",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1709-L1722",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1723-L1735",
-        "https://github.com/ATTWoWAddon/AllTheThings/blob/c269971e856a1da16883cc94cba33d2ec5a90b02/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L247-L300"
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1471-L1484",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1485-L1498",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1499-L1506",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1507-L1520",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1521-L1534",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1535-L1548",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1549-L1562",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1563-L1576",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L1577-L1589",
+        "https://github.com/ATTWoWAddon/AllTheThings/blob/66063f5dc1fc5d8010c11891f593d39e05ad3037/.contrib/.db/standard/02%20-%20Outdoor%20Zones/02%20Eastern%20Kingdoms/Elwynn%20Forest.lua#L236-L289"
       ],
       "history": true,
       "ids": [28817, 28818, 28819, 28820, 28821, 28822, 28823, 29083, 31145],
@@ -1425,9 +1425,9 @@
           "objectives": [],
           "objectives_complete": false,
           "record": {
-            "line": 1667,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "5df462992ea96861e2b395aa16c4ea9125b457059ad8816bf23e027682a3e221"
+            "line": 1521,
+            "sha256": "128428871081363e27071225a518d4df5666c65857581e7f478bd84b06894cc2"
           },
           "repeatable": false,
           "restrictions": "classes={ HUNTER };races={ HUMAN }",
@@ -1438,9 +1438,9 @@
           "objectives": [],
           "objectives_complete": false,
           "record": {
-            "line": 1709,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "5ce6f1a2960b232e41ab6604fd30dabee802c0fd8dc3d97ebab0db255078a0b4"
+            "line": 1563,
+            "sha256": "ec06fb0474a2ddd80c646b9a9ef70ff51e4dcdb74b638dc68f82ec12acfde31a"
           },
           "repeatable": false,
           "restrictions": "classes={ MAGE };races={ HUMAN }",
@@ -1451,9 +1451,9 @@
           "objectives": [],
           "objectives_complete": false,
           "record": {
-            "line": 1617,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "c43d6bcd94199531ad873b4e7db4c1dd3e1067fce6ceae0d58b31a038f9ab201"
+            "line": 1471,
+            "sha256": "bd6a81d30a1f21370c4ecf1ba6bc105943f7edb724ec06fb3776d022518f0f5d"
           },
           "repeatable": false,
           "restrictions": "classes={ PALADIN };races={ HUMAN }",
@@ -1464,9 +1464,9 @@
           "objectives": [],
           "objectives_complete": false,
           "record": {
-            "line": 1695,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "04a5a3ffe17429a79bc12843152b29abafdd5e988f6073b08bae0de46b5f1c49"
+            "line": 1549,
+            "sha256": "26d44cbea32f5d2e350fafeb56f7110f898b8710ae2f211f5f45448519bb248e"
           },
           "repeatable": false,
           "restrictions": "classes={ PRIEST };races={ HUMAN }",
@@ -1477,9 +1477,9 @@
           "objectives": [],
           "objectives_complete": false,
           "record": {
-            "line": 1653,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "d19ef90f6408a832a8367ad1124eea3a0644439d526c08f089adfc5b0b132703"
+            "line": 1507,
+            "sha256": "90e2e18803e0932f8f94d006de3c7901742e740ff618d35fded062635dd9a8a3"
           },
           "repeatable": false,
           "restrictions": "classes={ ROGUE };races={ HUMAN }",
@@ -1490,9 +1490,9 @@
           "objectives": [],
           "objectives_complete": false,
           "record": {
-            "line": 1631,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "2f96bd8d8821df842b4d2719fa1796fb6d96b76802efd705abfda7ff1198b8b5"
+            "line": 1485,
+            "sha256": "7f959e862d8444bd00f67da02d3c940cad48af40039f287927d62c5600799f3b"
           },
           "repeatable": false,
           "restrictions": "classes={ WARLOCK };races={ HUMAN }",
@@ -1503,9 +1503,9 @@
           "objectives": [],
           "objectives_complete": false,
           "record": {
-            "line": 1681,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "bfe2771161c56297550b88d487ff70b07fdb81199df51fb6f91bf7292176d937"
+            "line": 1535,
+            "sha256": "742d1935989cc54d82ddcc90409ceb6bd40c1d887ca0a9f4c09e0107d282c46a"
           },
           "repeatable": false,
           "restrictions": "classes={ WARRIOR };races={ HUMAN }",
@@ -1516,9 +1516,9 @@
           "objectives": [],
           "objectives_complete": false,
           "record": {
-            "line": 1723,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "5fa538c631e3e656273085b9612304f1a9ad3aa86de7bc4e7de4df49f759eafb"
+            "line": 1577,
+            "sha256": "7dc4970ac7a6dad22cf36701fb67e4cf29c7ff9aaf2679ba11c78e9ef9f90b92"
           },
           "repeatable": false,
           "restrictions": "classes=unspecified;races=exclude({ DRACTHYR_ALLIANCE, HUMAN, MECHAGNOME }, ALLIANCE_ONLY)",
@@ -1529,9 +1529,9 @@
           "objectives": [],
           "objectives_complete": false,
           "record": {
-            "line": 1645,
             "path": ".contrib/.db/standard/02 - Outdoor Zones/02 Eastern Kingdoms/Elwynn Forest.lua",
-            "sha256": "1bd345e861dbb0bcb3b8fcfc96e0f5bf6f2eda0dfbab63464a3f01daf40dbb83"
+            "line": 1499,
+            "sha256": "c3f80b31594665ff4f2e9c6c2f4a53194c125c0ef29e6c9f60109dcd2c99f838"
           },
           "repeatable": false,
           "restrictions": "classes={ DRUID, MONK };races={ HUMAN, KULTIRAN }",
@@ -1539,7 +1539,7 @@
         }
       },
       "rationale": "The nine records are the parallel transition after They Sent Assassins and explicitly converge through the sourceQuests list of Blackrock Invasion. They share Sergeant Willem. Source branch continuity, not absent objectives, justifies readiness-only grouping.",
-      "source_sha256": "eea2369fd97d7f9d546916b987bfbc74defcecf3d6ff40b24b2e39b717f66180",
+      "source_sha256": "ee448de34bdeba6dd47431f47608083bcf58be46c35f1bca8f3b69cb4024ff0f",
       "title": "The Rear is Clear"
     }
   ],

@@ -3425,6 +3425,50 @@ describe("Quest With Friends party sync", function()
 		assert.same({ 42, 43 }, ids())
 	end)
 
+	it("logs why each quest passed or failed the zone filter", function()
+		local records = captureLogs()
+		assert(loadfile("src/QuestWithFriends.lua"))()
+		_G.QuestWithFriendsDB = { debugMode = true }
+		entries = {
+			{ questID = 42, title = "Local errand" },
+			{ questID = 43, title = "Sub-zone errand" },
+			{ questID = 44, title = "Errand without a map" },
+		}
+		questMaps[42], questMaps[43] = 101, 1101
+		currentMap = 101
+		fire("ADDON_LOADED", "QuestWithFriends")
+		fire("PLAYER_ENTERING_WORLD")
+		flush()
+		receiveSnapshot({
+			[45] = { title = "Distant writ", state = "active", objectives = {}, mapID = 202 },
+		}, 1)
+		flush()
+		local selections = {}
+		for _, record in ipairs(stockRecords(records, "Quest comparison selection changed")) do
+			selections[record.questID] = record
+		end
+		assert.are.equal("in_zone", selections[42].zoneMatch)
+		assert.are.equal("player=101", selections[42].questMaps)
+		assert.are.equal(101, selections[42].localMapID)
+		assert.is_nil(selections[42].localRawMapID)
+		assert.are.equal(101, selections[43].localMapID)
+		assert.are.equal(1101, selections[43].localRawMapID)
+		assert.are.equal("no_map", selections[44].zoneMatch)
+		assert.are.equal("included", selections[44].result)
+		assert.is_nil(selections[44].questMaps)
+		assert.are.equal("other_zone", selections[45].zoneMatch)
+		assert.are.equal("zone_filter", selections[45].result)
+		assert.are.equal("Julia=202", selections[45].questMaps)
+		assert.is_nil(selections[45].localMapID)
+
+		view.toggle()
+		for _, record in ipairs(stockRecords(records, "Quest comparison selection changed")) do
+			selections[record.questID] = record
+		end
+		assert.are.equal("no_zone", selections[45].zoneMatch)
+		assert.are.equal("included", selections[45].result)
+	end)
+
 	it("uses Retail dungeon IDs without requiring a UI map or reusing Forever quests", function()
 		assert(loadfile("src/QuestDungeons.lua"))()
 		local instanceID = 43
@@ -3488,7 +3532,7 @@ describe("Quest With Friends party sync", function()
 		flush()
 		receiveSnapshot({
 			[1487] = { title = "Deviate Eradication", state = "active", objectives = {} },
-			[94259] = { title = "Unrelated quest without a map", state = "active", objectives = {} },
+			[99259] = { title = "Unrelated quest without a map", state = "active", objectives = {} },
 		}, 1, "Florace Bastille")
 		flush()
 
@@ -3502,7 +3546,7 @@ describe("Quest With Friends party sync", function()
 			assert.is_true(view.complete)
 		end
 
-		checkIDs({ 480, 1487, 94259 })
+		checkIDs({ 480, 1487, 99259 })
 		local sent = #messages
 		instanceType, instanceID, currentMap = "party", 43, nil
 		fire("ZONE_CHANGED_NEW_AREA")
@@ -3519,7 +3563,7 @@ describe("Quest With Friends party sync", function()
 		assert.are.equal("zone_filter", selections[480])
 
 		view.toggle()
-		checkIDs({ 480, 914, 1013, 1487, 94259 })
+		checkIDs({ 480, 914, 1013, 1487, 99259 })
 		assert.is_false(view.zoneFilter)
 		view.toggle()
 		checkIDs({ 914, 1487 })
@@ -3529,10 +3573,10 @@ describe("Quest With Friends party sync", function()
 		checkIDs({ 1013 })
 		instanceID = 99999 -- Unlisted dungeon: preserve the client-map behavior.
 		fire("ZONE_CHANGED_NEW_AREA")
-		checkIDs({ 480, 1487, 94259 })
+		checkIDs({ 480, 1487, 99259 })
 		instanceType, instanceID = "none", 33
 		fire("ZONE_CHANGED_NEW_AREA")
-		checkIDs({ 480, 1487, 94259 })
+		checkIDs({ 480, 1487, 99259 })
 		assert.are.equal(sent, #messages)
 	end)
 
@@ -3622,7 +3666,7 @@ describe("Quest With Friends party sync", function()
 	end
 
 	for _, game in ipairs({ "retail", "forever" }) do
-		it("applies reviewed Camping classifications only on " .. game, function()
+		it("applies reviewed Camping and Craftsman's Writ classifications only on " .. game, function()
 			QuestWithFriends.QuestEquivalencesGame = game
 			assert(loadfile("src/QuestWithFriends.lua"))()
 			local sender = "Julia-Realm"
@@ -3639,7 +3683,8 @@ describe("Quest With Friends party sync", function()
 				entries[#entries + 1] = { questID = id, title = "Localized quest " .. id }
 				count = count + 1
 			end
-			assert.are.equal(94, count)
+			assert.are.equal(244, count)
+			assert.are.equal("profession", QuestWithFriends.QuestCategories.forever[94213])
 			fire("PLAYER_ENTERING_WORLD")
 			flush()
 			local parts = {}
@@ -3655,14 +3700,14 @@ describe("Quest With Friends party sync", function()
 				assert.are.equal(game == "forever" and "profession" or nil, snapshot[id].category)
 			end
 			fire("CHAT_MSG_ADDON", "QWF", "1.1:D:1:1:1:" .. QuestWithFriends.SnapshotCodec.encode({}), "PARTY", sender)
-			assert.are.equal(game == "forever" and 1 or 95, #view.groups)
+			assert.are.equal(game == "forever" and 1 or count + 1, #view.groups)
 			if game == "forever" then
 				assert.are.equal(42, view.groups[1].questID)
 			end
 			view.filters.toggleClasses()
-			assert.are.equal(game == "forever" and 1 or 95, #view.groups)
+			assert.are.equal(game == "forever" and 1 or count + 1, #view.groups)
 			view.filters.toggleProfessions()
-			assert.are.equal(95, #view.groups)
+			assert.are.equal(count + 1, #view.groups)
 		end)
 	end
 

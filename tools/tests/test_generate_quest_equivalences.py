@@ -49,6 +49,35 @@ def forever_catalog() -> s.Catalog:
 	)
 
 
+class CategoryFixture(TypedDict):
+	name: str
+	zoneOrSort: int
+	ids: list[int]
+
+
+class CategoryReviewFixture(TypedDict):
+	schema: int
+	game: str
+	source: str
+	categories: list[CategoryFixture]
+
+
+def category_review(
+	camping: list[int], crafting: list[int] | None = None
+) -> CategoryReviewFixture:
+	categories: list[CategoryFixture] = [
+		{"name": "Camping", "zoneOrSort": -666, "ids": camping}
+	]
+	if crafting:
+		categories.append({"name": "Crafting", "zoneOrSort": 16941, "ids": crafting})
+	return {
+		"schema": 2,
+		"game": "forever",
+		"source": "questiedb",
+		"categories": categories,
+	}
+
+
 class GroupFixture(TypedDict):
 	ids: list[int]
 	source_sha256: str
@@ -302,19 +331,38 @@ class ReviewTests(unittest.TestCase):
 		)
 
 	def test_category_review_never_adds_unreviewed_camping(self):
-		registry = {
-			"schema": 1,
-			"game": "forever",
-			"source": "questiedb",
-			"category": -666,
-			"ids": [1, 2],
-		}
-		self.assertEqual([1, 2], g.reviewed_categories(self.catalog, registry))
+		registry = category_review([1, 2])
+		self.assertEqual(
+			[g.CategoryReview(-666, "Camping", [1, 2])],
+			g.reviewed_categories(self.catalog, registry),
+		)
 		_ = s.mapping(self.catalog.quests[2]["fields"]["presentFields"]).pop(
 			"zoneOrSort"
 		)
 		with self.assertRaises(s.SourceError):
 			_ = g.reviewed_categories(self.catalog, registry)
+
+	def test_category_review_accepts_only_known_profession_sort_keys(self):
+		self.catalog.quests[3]["fields"]["zoneOrSort"] = 16941
+		registry = category_review([1, 2], crafting=[3])
+		self.assertEqual(
+			[
+				g.CategoryReview(-666, "Camping", [1, 2]),
+				g.CategoryReview(16941, "Crafting", [3]),
+			],
+			g.reviewed_categories(self.catalog, registry),
+		)
+		for mutate in (
+			lambda entry: entry.update(zoneOrSort=139),
+			lambda entry: entry.update(name="Writs"),
+			lambda entry: entry.update(ids=[2]),
+		):
+			broken = copy.deepcopy(registry)
+			mutate(broken["categories"][1])
+			with self.assertRaises(s.SourceError):
+				_ = g.reviewed_categories(self.catalog, broken)
+		with self.assertRaises(s.SourceError):
+			_ = g.reviewed_categories(self.catalog, category_review([3]))
 
 
 class CommandTests(unittest.TestCase):
@@ -326,17 +374,7 @@ class CommandTests(unittest.TestCase):
 			reviews_path = root / "reviews.json"
 			category_path = root / "categories.json"
 			_ = reviews_path.write_text(json.dumps(registry))
-			_ = category_path.write_text(
-				json.dumps(
-					{
-						"schema": 1,
-						"game": "forever",
-						"source": "questiedb",
-						"category": -666,
-						"ids": [1, 2],
-					}
-				)
-			)
+			_ = category_path.write_text(json.dumps(category_review([1, 2])))
 			artifacts = [
 				root / "report.json",
 				root / "equivalences.lua",
@@ -371,7 +409,10 @@ class CommandTests(unittest.TestCase):
 				self.assertEqual(0, g.main(args))
 				first = [path.read_text() for path in artifacts]
 				self.assertEqual(
-					{"reviewed": [1, 2], "unreviewed": [3]},
+					{
+						"Camping": {"reviewed": [1, 2], "unreviewed": [3]},
+						"Crafting": {"reviewed": [], "unreviewed": []},
+					},
 					s.mapping(cast(object, json.loads(first[0])))["categories"],
 				)
 				self.assertIn('progress = "objectives", history = false', first[1])

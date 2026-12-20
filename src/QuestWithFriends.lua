@@ -25,6 +25,8 @@ local localSnapshotKnown = false
 local activity = {}
 local activitySequence = 0
 local questCategories = {}
+-- Debug-only evidence of the client's quest map before zone normalization.
+local rawQuestMaps = {}
 local lastScanSummary
 local prefixRegistered
 local previewMode = false
@@ -413,6 +415,7 @@ local function collectQuests(trigger)
 	end
 	local headers = categoryHeaders()
 	local headerCategory
+	rawQuestMaps = {}
 	local filtered = 0
 	local count = C_QuestLog.GetNumQuestLogEntries()
 	for index = 1, count do
@@ -450,11 +453,15 @@ local function collectQuests(trigger)
 					diagnose(progress, { result = "not_item_objective" })
 				end
 			end
+			local rawMapID = GetQuestUiMapID and GetQuestUiMapID(id, true)
+			if QWF.db.debugMode then
+				rawQuestMaps[id] = rawMapID
+			end
 			quests[id] = {
 				title = info.title or ("Quest " .. id),
 				state = state,
 				objectives = objectives,
-				mapID = GetQuestUiMapID and zoneMapID(GetQuestUiMapID(id, true)) or nil,
+				mapID = zoneMapID(rawMapID),
 				category = questCategories[id],
 			}
 		end
@@ -1199,19 +1206,53 @@ render = function(trigger)
 	end
 	local selectionDiagnostics = {}
 	if QWF.db.debugMode then
+		-- Mirrors Core.compare's zone test so logs show why a quest passed it:
+		-- quests no one has a zone map for are shown in every zone.
+		local function mapEvidence(canonicalID)
+			local reported, hasMap, inZone = {}, false, false
+			local function add(owner, quest)
+				if quest and quest.mapID then
+					hasMap = true
+					inZone = inZone or quest.mapID == zoneID
+					reported[#reported + 1] = owner .. "=" .. quest.mapID
+				end
+			end
+			local localMapID, localRawMapID
+			for _, variantID in ipairs(Core.questIDs(canonicalID)) do
+				local own = localView[variantID]
+				add("player", own)
+				localMapID = localMapID or (own and own.mapID)
+				localRawMapID = localRawMapID or rawQuestMaps[variantID]
+				for _, member in ipairs(roster) do
+					add(member.name or member.key, member.quests and member.quests[variantID])
+				end
+			end
+			table.sort(reported)
+			local zoneMatch = not zoneID and "no_zone"
+				or (not hasMap and "no_map")
+				or (inZone and "in_zone" or "other_zone")
+			return {
+				localMapID = localMapID,
+				localRawMapID = localRawMapID ~= localMapID and localRawMapID or nil,
+				questMaps = #reported > 0 and table.concat(reported, ",") or nil,
+				zoneMatch = not dungeonQuests and zoneMatch or nil,
+			}
+		end
 		local function track(quests)
 			for id, quest in pairs(quests) do
 				local canonicalID = Core.questIDs(id)[1]
-				selectionDiagnostics[canonicalID] = {
-					questID = canonicalID,
-					title = quest.title,
-					result = "no_difference",
-					zoneID = zoneID,
-					zoneRetained = zoneRetained or nil,
-					instanceType = instanceType,
-					instanceID = instanceID,
-					mode = "live",
-				}
+				if not selectionDiagnostics[canonicalID] then
+					local entry = mapEvidence(canonicalID)
+					entry.questID = canonicalID
+					entry.title = quest.title
+					entry.result = "no_difference"
+					entry.zoneID = zoneID
+					entry.zoneRetained = zoneRetained or nil
+					entry.instanceType = instanceType
+					entry.instanceID = instanceID
+					entry.mode = "live"
+					selectionDiagnostics[canonicalID] = entry
+				end
 			end
 		end
 		track(localView)

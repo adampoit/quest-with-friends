@@ -9,7 +9,7 @@ For tag-driven PTR alphas, live-client betas and stable releases, see [Publishin
 | Source    | Import method                                                                 | Current use                      |
 | --------- | ----------------------------------------------------------------------------- | -------------------------------- |
 | ATT       | Static scan of contributor quest constructors and the Retail reward catalog   | Reviewed Retail variant families |
-| QuestieDB | Forever TOC/emulator export with Static Corrections and active Derived passes | Forever Camping classification   |
+| QuestieDB | Forever TOC/emulator export with Static Corrections and active Derived passes | Forever profession categories    |
 
 ## Inventory and discovery
 
@@ -20,11 +20,11 @@ For QuestieDB, use a trusted checkout: the exporter executes upstream Lua with a
 ```sh
 python3 tools/generate_quest_equivalences.py \
   --game retail --att-source /path/to/AllTheThings \
-  --revision c269971e856a1da16883cc94cba33d2ec5a90b02
+  --revision 66063f5dc1fc5d8010c11891f593d39e05ad3037
 
 python3 tools/generate_quest_equivalences.py \
   --game forever --questiedb-source /path/to/QuestieDB \
-  --revision e0a6eaa86f181ac99262e34126bcd2ed1a1712d6
+  --revision 05524aea41ad5189ea65738efa94297ecd2dbf87
 ```
 
 `--revision` is the operator-supplied full upstream SHA. Local file hashes and a deterministic inventory SHA256 capture the actual imported contents, including local modifications. Source directories are read-only inputs; choose output paths outside them.
@@ -134,27 +134,27 @@ To reproduce the shipped Retail table from the pinned contributor checkout:
 ```sh
 python3 tools/generate_quest_equivalences.py \
   --game retail --att-source /path/to/AllTheThings \
-  --revision c269971e856a1da16883cc94cba33d2ec5a90b02 \
+  --revision 66063f5dc1fc5d8010c11891f593d39e05ad3037 \
   --reviews tools/reviewed_quest_groups.json \
   --output src/QuestEquivalences.lua
 ```
 
 Retain the local checkouts and reports for reproduction. Local changes or extra Lua files alter source hashes.
 
-## Forever Camping classifications
+## Forever profession categories
 
-The category review selects 94 IDs with `zoneOrSort = -666` from effective QuestieDB source. Reproduce the shipped table and evidence manifest together:
+The category review selects 94 Camping IDs (`zoneOrSort = -666`) and 150 Craftsman's Writs (`zoneOrSort = 16941`) from effective QuestieDB source. The generator accepts only sort keys listed in `PROFESSION_CATEGORIES`. Reproduce the shipped table and evidence manifest together:
 
 ```sh
 python3 tools/generate_quest_equivalences.py \
   --game forever --questiedb-source /path/to/QuestieDB \
-  --revision e0a6eaa86f181ac99262e34126bcd2ed1a1712d6 \
+  --revision 05524aea41ad5189ea65738efa94297ecd2dbf87 \
   --category-review tools/reviewed_quest_categories.forever.json \
   --categories-output src/QuestCategories.lua \
-  --categories-manifest tests/fixtures/forever_camping_quests.json
+  --categories-manifest tests/fixtures/forever_profession_quests.json
 ```
 
-The generator validates category membership for every selected ID and reports additional Camping leads for review. The manifest records revision/snapshot pins and per-record hashes. For a preview, choose output paths under `.cache/quest-sources/forever/`.
+The generator validates category membership for every selected ID and reports unreviewed IDs in each category for review. The manifest records revision/snapshot pins and per-record hashes. For a preview, choose output paths under `.cache/quest-sources/forever/`.
 
 ## Synchronization benchmark
 
@@ -218,6 +218,13 @@ including during appearance previews, without scanning quests, sending additiona
 messages, enabling debug logging, or requiring AddonKit. Player names are visible;
 redact them before sharing screenshots. Session and digest values are shortened for
 inspection and must not be compared across players as a party-wide state checksum.
+
+With debug mode on, **Quest comparison selection changed** logs record why each quest passed
+or failed the zone filter. `zoneMatch` is `in_zone`, `other_zone`, `no_map` (no member reported a
+zone map, so the quest shows in every zone) or `no_zone` (filter off or no current zone).
+`questMaps` lists each member's reported zone map, such as `player=1440,Thaddeus Mordin=1413`.
+`localMapID` is this client's zone map; `localRawMapID` appears only when `GetQuestUiMapID`
+returned a sub-zone or non-zone map that normalization changed or dropped.
 
 ## Tests
 
