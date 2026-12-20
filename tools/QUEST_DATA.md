@@ -11,8 +11,9 @@ This page collects shipped coverage, source-field interpretation and approved va
 | Approved variant IDs      |           54 |                   0 |
 | Camping classifications   |            0 |                  94 |
 | Additional Camping leads  |            0 |                   7 |
+| Crafting classifications  |            0 |                 150 |
 
-`src/QuestEquivalences.lua` defines the Retail families below. Other quests and Forever compare by exact ID. `src/QuestCategories.lua` classifies the 94 reviewed Forever Camping IDs; `tests/fixtures/forever_camping_quests.json` records revision/snapshot pins and hashes each ID/title/category tuple.
+`src/QuestEquivalences.lua` defines the Retail families below. Other quests and Forever compare by exact ID. `src/QuestCategories.lua` classifies the 94 reviewed Forever Camping IDs and 150 Craftsman's Writs as profession quests; `tests/fixtures/forever_profession_quests.json` records revision/snapshot pins and hashes each ID/title/category tuple.
 
 ## Minimum-level tables
 
@@ -91,3 +92,9 @@ The [quest schema](https://github.com/Questie/QuestieDB/blob/e0a6eaa86f181ac9926
 QuestieDB defines [Camping as `zoneOrSort = -666`](https://github.com/Questie/QuestieDB/blob/e0a6eaa86f181ac99262e34126bcd2ed1a1712d6/src/corrections/enum/quests.lua#L107-L110). The effective source has 101 Camping records; the reviewed category registry selects 94. Seven **The Adventurer** records are queued in [TODO.md](../TODO.md#quest-data-updates).
 
 **98287, Camping 101: Engineering**, has an [authored correction](https://github.com/Questie/QuestieDB/blob/e0a6eaa86f181ac99262e34126bcd2ed1a1712d6/src/corrections/Forever/foreverQuestFixes.lua#L1277-L1283) supplying the category, interaction target and profession/spell restrictions. Its `??` marker and partial endpoints are recorded for any later equivalence review.
+
+### Crafting
+
+The 150 **Craftsman's Writ** quests (94004–94360) carry `zoneOrSort = 16941`, the client's `CraftingQuestNameOnly` area. Each writ's quest map points at its delivery customer anywhere in the world, so the zone filter alone shows a writ wherever its customer stands. Classifying them as profession quests hides them unless **Show profession quests** is on.
+
+**You're Hired!** (100361) and **Special Deliveries** (100362/100363) are trade-hub quests filed under The Barrens and Redridge Mountains; they stay ordinary zone quests.

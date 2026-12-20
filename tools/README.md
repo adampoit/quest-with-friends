@@ -9,7 +9,7 @@ For tag-driven PTR alphas, live-client betas and stable releases, see [Publishin
 | Source    | Import method                                                                 | Current use                      |
 | --------- | ----------------------------------------------------------------------------- | -------------------------------- |
 | ATT       | Static scan of contributor quest constructors and the Retail reward catalog   | Reviewed Retail variant families |
-| QuestieDB | Forever TOC/emulator export with Static Corrections and active Derived passes | Forever Camping classification   |
+| QuestieDB | Forever TOC/emulator export with Static Corrections and active Derived passes | Forever profession categories    |
 
 ## Inventory and discovery
 
@@ -141,9 +141,9 @@ python3 tools/generate_quest_equivalences.py \
 
 Retain the local checkouts and reports for reproduction. Local changes or extra Lua files alter source hashes.
 
-## Forever Camping classifications
+## Forever profession categories
 
-The category review selects 94 IDs with `zoneOrSort = -666` from effective QuestieDB source. Reproduce the shipped table and evidence manifest together:
+The category review selects 94 Camping IDs (`zoneOrSort = -666`) and 150 Craftsman's Writs (`zoneOrSort = 16941`) from effective QuestieDB source. The generator accepts only sort keys listed in `PROFESSION_CATEGORIES`. Reproduce the shipped table and evidence manifest together:
 
 ```sh
 python3 tools/generate_quest_equivalences.py \
@@ -151,10 +151,10 @@ python3 tools/generate_quest_equivalences.py \
   --revision e0a6eaa86f181ac99262e34126bcd2ed1a1712d6 \
   --category-review tools/reviewed_quest_categories.forever.json \
   --categories-output src/QuestCategories.lua \
-  --categories-manifest tests/fixtures/forever_camping_quests.json
+  --categories-manifest tests/fixtures/forever_profession_quests.json
 ```
 
-The generator validates category membership for every selected ID and reports additional Camping leads for review. The manifest records revision/snapshot pins and per-record hashes. For a preview, choose output paths under `.cache/quest-sources/forever/`.
+The generator validates category membership for every selected ID and reports unreviewed IDs in each category for review. The manifest records revision/snapshot pins and per-record hashes. For a preview, choose output paths under `.cache/quest-sources/forever/`.
 
 ## Synchronization benchmark
 

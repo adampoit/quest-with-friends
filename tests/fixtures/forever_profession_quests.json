@@ -1,0 +1,1478 @@
+{
+  "categories": {
+    "-666": "Camping",
+    "16941": "Crafting"
+  },
+  "game": "forever",
+  "quests": [
+    {
+      "category": -666,
+      "id": 95998,
+      "sha256": "a854ed9809001e00bc05022929b1aed0ffa7813b01ff94d7ab7d63c67b28465d",
+      "title": "The Great Outdoors"
+    },
+    {
+      "category": -666,
+      "id": 96031,
+      "sha256": "a45fd9bc58b77815462828c458b990afd93e385674dcd426c4fb564a2bafdec9",
+      "title": "Camping 101: Leatherworking"
+    },
+    {
+      "category": -666,
+      "id": 96044,
+      "sha256": "c3175cf9ae587adea912342fc779fc32ef520bd623adaad3a60289a8fb9c0dc1",
+      "title": "Camping 101: Blacksmithing"
+    },
+    {
+      "category": -666,
+      "id": 96045,
+      "sha256": "d3b013897e56b6a45a9bf0f873dc79b69ee982dd1bbec7c26fabaddd56febd3b",
+      "title": "Camping 101: Alchemy"
+    },
+    {
+      "category": -666,
+      "id": 96046,
+      "sha256": "c7dfdd427500eb201db27a62cb2198771b897d0c5cd54b3ba6880ec447f2ac3c",
+      "title": "Camping 101: Mining"
+    },
+    {
+      "category": -666,
+      "id": 96047,
+      "sha256": "d510d2c970b30838c15e7b4ce7b036fe768c6a5c930a8afe84e991d6c255bd27",
+      "title": "Camping 101: First Aid"
+    },
+    {
+      "category": -666,
+      "id": 96050,
+      "sha256": "d973f6071a4ba07bdd9b016ec0bb411bd1228b02d29767f4e622e0eca4259eed",
+      "title": "Camping 101: Fishing"
+    },
+    {
+      "category": -666,
+      "id": 96055,
+      "sha256": "7045a3ca3131f1b5580a09a1024b3c04d70bee6fcfe10b81a58e4c0a40c6cb9f",
+      "title": "Camping 101: Herbalism"
+    },
+    {
+      "category": -666,
+      "id": 96056,
+      "sha256": "775584aeb3990bb7fba19c7b87243b849393a922c64561d57fc123a8df43752f",
+      "title": "Camping 101: Skinning"
+    },
+    {
+      "category": -666,
+      "id": 96057,
+      "sha256": "fec4f540edaf732f65352c3fa1638560d30d9e46fb687cf606af5cee01e87de8",
+      "title": "Camping 101: Tailoring"
+    },
+    {
+      "category": -666,
+      "id": 96058,
+      "sha256": "8aed62d2cfeeba48da1d932462363ed5e5a27a96d095ce6d3835d0889f6e0cf3",
+      "title": "Camping 101: Engineering"
+    },
+    {
+      "category": -666,
+      "id": 96059,
+      "sha256": "1d831c2ec708356db2b4ce79de9409d52caa41a2b8d80baed8dbe0f62ec8b7d1",
+      "title": "Camping 101: Enchanting"
+    },
+    {
+      "category": -666,
+      "id": 96101,
+      "sha256": "6b37ae53f6619b60842a923598b3db78f8b51f4702405bebf1c6cf5b6128f1f0",
+      "title": "The Great Outdoors"
+    },
+    {
+      "category": -666,
+      "id": 96102,
+      "sha256": "453c2544c7ad513bc1a0b4d6550d52b1c8c6c6bb408be129ccb9512e78f3918a",
+      "title": "Camping 101: Tailoring"
+    },
+    {
+      "category": -666,
+      "id": 96604,
+      "sha256": "106db6f2f10eec1560683e8dfb99212fe3eea2189f69b0f5cfb07c43f777a216",
+      "title": "The Great Outdoors"
+    },
+    {
+      "category": -666,
+      "id": 96605,
+      "sha256": "f0f8177085a1ef07949279722750018343ce5a04272a168ada4c09a20498ad57",
+      "title": "The Great Outdoors"
+    },
+    {
+      "category": -666,
+      "id": 96606,
+      "sha256": "2414c3dac152d97c51fa487defadb47eb915e4fc63027e25d5a07b0327802089",
+      "title": "The Great Outdoors"
+    },
+    {
+      "category": -666,
+      "id": 96607,
+      "sha256": "cf1f61682226603e51e4bda6a702239919e1069c02bfe54c91f7aa6a37897815",
+      "title": "The Great Outdoors"
+    },
+    {
+      "category": -666,
+      "id": 96608,
+      "sha256": "77bf0f26c472cab9f44dd15f4624e2f3eacfa98a585915dcfb2f8891a1b1f793",
+      "title": "The Great Outdoors"
+    },
+    {
+      "category": -666,
+      "id": 96626,
+      "sha256": "57efd0879c6985ce5fc94942199549f6d922aa02978d34052058a8cb8015dcb1",
+      "title": "Camping 101: Cooking"
+    },
+    {
+      "category": -666,
+      "id": 96629,
+      "sha256": "0ab17fbca7f1710761d7de80d8cbbf0e1a4e82d4e3db32754e0bacf54206584f",
+      "title": "Camping 101: Cooking"
+    },
+    {
+      "category": -666,
+      "id": 96634,
+      "sha256": "f7d4bdd0e9ed83c09814c3dd4be77ba3df4eabedbdc88b64bf98ea7a034cd54a",
+      "title": "Camping 101: Cooking"
+    },
+    {
+      "category": -666,
+      "id": 96646,
+      "sha256": "ea16c7fff766a7fa13b0292cb2cb0d41d641f6de9f00af14092582093664158b",
+      "title": "Camping 101: Cooking"
+    },
+    {
+      "category": -666,
+      "id": 96655,
+      "sha256": "d8afc08950bd891808fe44239bfe6b0aa9f00540954ed94ad74b97ab5a710fc8",
+      "title": "Camping 101: Cooking"
+    },
+    {
+      "category": -666,
+      "id": 96658,
+      "sha256": "378f5af7f38a7d3d1af316940ab49bad86aa9dcb019ceebf6e26e19908d59d54",
+      "title": "Camping 101: Cooking"
+    },
+    {
+      "category": -666,
+      "id": 96661,
+      "sha256": "f9321b5cb649bb591ab7a84eee8db9848b555f7d2678664940d47c69f5d59e8d",
+      "title": "Camping 101: Cooking"
+    },
+    {
+      "category": -666,
+      "id": 97899,
+      "sha256": "fb6a513f9424bc8ae8603d2c25511a6444b40b4174aedbca1645fe1af4bfbf98",
+      "title": "Camping 101: Alchemy"
+    },
+    {
+      "category": -666,
+      "id": 97900,
+      "sha256": "cc6d9e6e1e60e5d26d69f393183fabbc3a9aa8bdebda7bb7d4a01f64eb886a79",
+      "title": "Camping 101: Blacksmithing"
+    },
+    {
+      "category": -666,
+      "id": 97901,
+      "sha256": "6e15c783882eded3a2ec7408d5946844febfec40176b468972419b5ac5b38ab4",
+      "title": "Camping 101: Enchanting"
+    },
+    {
+      "category": -666,
+      "id": 97902,
+      "sha256": "ba2bd605d42afd16a711e1c1622818efbb494f9e5e76fe175a7024e8cf49d4ed",
+      "title": "Camping 101: Engineering"
+    },
+    {
+      "category": -666,
+      "id": 97903,
+      "sha256": "8098bfcb000404445889bd0c3f715d5dca019ad6ef5af8a32149e4f92ebf44b0",
+      "title": "Camping 101: First Aid"
+    },
+    {
+      "category": -666,
+      "id": 97904,
+      "sha256": "98e2d6a77ff3fa7bdda53fc905f69027aef6fae3df1f4b38906eaf3779157bda",
+      "title": "Camping 101: Fishing"
+    },
+    {
+      "category": -666,
+      "id": 97905,
+      "sha256": "403f49fe6070293056255c41a26844db8c59b9b582a41dc8bbef7b2d45410587",
+      "title": "Camping 101: Herbalism"
+    },
+    {
+      "category": -666,
+      "id": 97906,
+      "sha256": "edf9905110394b2aa49b0d56eb69314a9033d25e3cc9b6ff9a03751133fd17bd",
+      "title": "Camping 101: Leatherworking"
+    },
+    {
+      "category": -666,
+      "id": 97907,
+      "sha256": "d3cd62535a36695c36eb9796cca97508d1072e9025f1ad03593cf446bb4ff41e",
+      "title": "Camping 101: Mining"
+    },
+    {
+      "category": -666,
+      "id": 97908,
+      "sha256": "8d95872a337ed8796328d530908c73784cae3a602aa1258a20a8aafac9158a91",
+      "title": "Camping 101: Skinning"
+    },
+    {
+      "category": -666,
+      "id": 97915,
+      "sha256": "4506715b489149ba44119fa43b132124f9f71d7fc3b0bfd3e92c448ec8d88609",
+      "title": "Camping 101: Alchemy"
+    },
+    {
+      "category": -666,
+      "id": 97916,
+      "sha256": "721bcb2fe1a3d96014f3197fc85a4f88aade7868180cb31909955cf27ce64b22",
+      "title": "Camping 101: Blacksmithing"
+    },
+    {
+      "category": -666,
+      "id": 97917,
+      "sha256": "e00d46c8b87ee631a8d9eb75355f6338dfd3de46f58d98af6766b16d52edf749",
+      "title": "Camping 101: Enchanting"
+    },
+    {
+      "category": -666,
+      "id": 97918,
+      "sha256": "75d67b0720af561cafd884314fa88d68b0a12fa908b4a40b8f7025cf42620057",
+      "title": "Camping 101: Engineering"
+    },
+    {
+      "category": -666,
+      "id": 97919,
+      "sha256": "fa92889372b865866f6ac5c3e2c0bf1141cf4579bee9e2b30806dd5a8c1c2589",
+      "title": "Camping 101: First Aid"
+    },
+    {
+      "category": -666,
+      "id": 97920,
+      "sha256": "ef44ada375f71c7e6e4d18f40eaffe855200973615b794b4a49b448c2efac52b",
+      "title": "Camping 101: Fishing"
+    },
+    {
+      "category": -666,
+      "id": 97921,
+      "sha256": "58b0f2b8bf09881757cbfd0d7a181bb4fac17186fe0ccae28ce77f63fbe8b2ba",
+      "title": "Camping 101: Herbalism"
+    },
+    {
+      "category": -666,
+      "id": 97922,
+      "sha256": "af3da069778b7a541cb12e2ca8b2666ba508deac1e93e17f07f9bcd5770e9702",
+      "title": "Camping 101: Leatherworking"
+    },
+    {
+      "category": -666,
+      "id": 97923,
+      "sha256": "092971019395e5af0ec199cd2e43fa42c9f12e714f22012f5b1d34ca1919d258",
+      "title": "Camping 101: Mining"
+    },
+    {
+      "category": -666,
+      "id": 97924,
+      "sha256": "821551658d814f0b53198415c9b31237e11088739f3d2bdf674ecc29987cbb25",
+      "title": "Camping 101: Skinning"
+    },
+    {
+      "category": -666,
+      "id": 97925,
+      "sha256": "53180820912554e99e76b60749dee2099c368cba5c32d729c0b227243476588e",
+      "title": "Camping 101: Tailoring"
+    },
+    {
+      "category": -666,
+      "id": 97927,
+      "sha256": "4b8bc2370f0180eb3e0a22024921ec3ab099ba988071d8b4e9b403249e88798d",
+      "title": "Camping 101: Alchemy"
+    },
+    {
+      "category": -666,
+      "id": 97928,
+      "sha256": "31d1d139cb2eca94bab5176a96c1dcb61814660ba4131b7e4ac3eabdd4d11fd8",
+      "title": "Camping 101: Blacksmithing"
+    },
+    {
+      "category": -666,
+      "id": 97929,
+      "sha256": "743e65ff5a7f61ae006b63a4f194de65d83e4334e65fc42e0670a9ae318f403f",
+      "title": "Camping 101: Enchanting"
+    },
+    {
+      "category": -666,
+      "id": 97930,
+      "sha256": "f02bfd4b721fe0503c7bfe4ff4629cd08dfd7f4ed57789cdfa052a5058125c0c",
+      "title": "Camping 101: Engineering"
+    },
+    {
+      "category": -666,
+      "id": 97931,
+      "sha256": "07860ed0c95670e0ff97cd0b9fb0058f94097be8b2cd3ce7f21754cae46c5146",
+      "title": "Camping 101: First Aid"
+    },
+    {
+      "category": -666,
+      "id": 97932,
+      "sha256": "ce737c0f8ae453f255f407d6ce6d87386bb498e36716169eea7effbcf73bbddf",
+      "title": "Camping 101: Fishing"
+    },
+    {
+      "category": -666,
+      "id": 97933,
+      "sha256": "5525d940809cd9c8ca4a11b126e7a464eef5d95bc142f36c51b3726cdd41d05c",
+      "title": "Camping 101: Herbalism"
+    },
+    {
+      "category": -666,
+      "id": 97934,
+      "sha256": "de9bac66266aadec8148addb6f4d84868adae6c447fd58415d2e221cee3b712a",
+      "title": "Camping 101: Leatherworking"
+    },
+    {
+      "category": -666,
+      "id": 97935,
+      "sha256": "a5ab360f2df455c33088be2a9a07c5d6ef1c47129788e9ffcc09d02ba00a10a1",
+      "title": "Camping 101: Mining"
+    },
+    {
+      "category": -666,
+      "id": 97936,
+      "sha256": "5686dcc25851de83172cf894ad329d3fb63f7063db05c0fe31774bc510d535c1",
+      "title": "Camping 101: Skinning"
+    },
+    {
+      "category": -666,
+      "id": 97937,
+      "sha256": "ce69038752529ec5d83ad102b8985d1044ff4ba50f232d54972e3e4a7a0f8ef3",
+      "title": "Camping 101: Tailoring"
+    },
+    {
+      "category": -666,
+      "id": 97938,
+      "sha256": "5c2a725685cdc4700c87fb923d6020b757952e55793ad22ab3128b507812f7b3",
+      "title": "Camping 101: Alchemy"
+    },
+    {
+      "category": -666,
+      "id": 97939,
+      "sha256": "cc53badb99180e3ead046a2a3e7b49aa62d420932a6f0d62e45dc55e7bf948f9",
+      "title": "Camping 101: Blacksmithing"
+    },
+    {
+      "category": -666,
+      "id": 97940,
+      "sha256": "626b6e03d88b33b6416e84a2258eac8dcc8c5d5ce26b032e2f61db6813753c25",
+      "title": "Camping 101: Enchanting"
+    },
+    {
+      "category": -666,
+      "id": 97941,
+      "sha256": "837ee61b45475cc86772e35597dbd8986ca94596f882a01d8aa16b0d3d2e52f9",
+      "title": "Camping 101: Engineering"
+    },
+    {
+      "category": -666,
+      "id": 97942,
+      "sha256": "2304e65912e598f37daf256de08a5d68284fdf4c2126851e02a66a1508a50270",
+      "title": "Camping 101: First Aid"
+    },
+    {
+      "category": -666,
+      "id": 97943,
+      "sha256": "09480d5d0855477ba82ff228cf908760040356ea4401f142b8857c979b8c7ac8",
+      "title": "Camping 101: Fishing"
+    },
+    {
+      "category": -666,
+      "id": 97944,
+      "sha256": "acd3d451ae30f5ed2787890953ec3960f9b45eb1d0bcb30f36c9656afd012fbd",
+      "title": "Camping 101: Herbalism"
+    },
+    {
+      "category": -666,
+      "id": 97946,
+      "sha256": "676940c3c4e028cd39801c9f879a4b4a7daac6b1064df83e99d006ce01512a7e",
+      "title": "Camping 101: Leatherworking"
+    },
+    {
+      "category": -666,
+      "id": 97948,
+      "sha256": "6b13b90767cb4161125670d746187816f2b9827da4e4d9fde1c8ce798f3456af",
+      "title": "Camping 101: Mining"
+    },
+    {
+      "category": -666,
+      "id": 97949,
+      "sha256": "4d31e853a57520ac11dd1b2179463cb18538c49abb52106fd0494161948165d4",
+      "title": "Camping 101: Skinning"
+    },
+    {
+      "category": -666,
+      "id": 97950,
+      "sha256": "ccadb5a59dbbcba0a4cccb55abfa3c8b4b40ce655201b98e1757f8829e467d34",
+      "title": "Camping 101: Tailoring"
+    },
+    {
+      "category": -666,
+      "id": 97951,
+      "sha256": "cd7fa10edb4fd122e2ef5f8c94eed4f380f737340546dadb7f0cb38d1aff63fe",
+      "title": "Camping 101: Alchemy"
+    },
+    {
+      "category": -666,
+      "id": 97952,
+      "sha256": "61ee583b1be9125c37ef319bd2d366efe09674b48320514d7f3a1bdedced4cce",
+      "title": "Camping 101: Blacksmithing"
+    },
+    {
+      "category": -666,
+      "id": 97953,
+      "sha256": "31878b46ee8062f66a1fe2a1a2f9d2202202b9e80022e657a2bdb9cf0c990b96",
+      "title": "Camping 101: Enchanting"
+    },
+    {
+      "category": -666,
+      "id": 97954,
+      "sha256": "de11b379341525a10d61371d376c69c9e03a307c5e55c340fe704ecb420131b6",
+      "title": "Camping 101: Engineering"
+    },
+    {
+      "category": -666,
+      "id": 97955,
+      "sha256": "5144e2a600b1bd29e15de8b0492cd1c3019aafa1114f2c305007120b31bfd989",
+      "title": "Camping 101: First Aid"
+    },
+    {
+      "category": -666,
+      "id": 97956,
+      "sha256": "16759009c283cdd688662c8ea825855b192c2c251dfa6e37939ed6f3c487dcbd",
+      "title": "Camping 101: Fishing"
+    },
+    {
+      "category": -666,
+      "id": 97957,
+      "sha256": "57a646b5b3854fe4352e8cf52f6f9554e77b56e351532ad688e6dce38065f9d5",
+      "title": "Camping 101: Herbalism"
+    },
+    {
+      "category": -666,
+      "id": 97958,
+      "sha256": "eaf2f57c6799e7be21b833f2e289d6252cedb040a16b0e2395bbbe0c3c6e7b17",
+      "title": "Camping 101: Leatherworking"
+    },
+    {
+      "category": -666,
+      "id": 97959,
+      "sha256": "206a454c076b91cbc432e4b8062143e0e9ee34049aa4ea1b4bb9bfce6332dfa0",
+      "title": "Camping 101: Mining"
+    },
+    {
+      "category": -666,
+      "id": 97960,
+      "sha256": "0223b223aea1f5f4e2cbb6f351736b52081d5ab43c76c0f63925d1ef8e9905df",
+      "title": "Camping 101: Skinning"
+    },
+    {
+      "category": -666,
+      "id": 97961,
+      "sha256": "d094ec4be02786931fdaa2d7865843530c3c664bf329ae3f4040e4b3754a8fd3",
+      "title": "Camping 101: Tailoring"
+    },
+    {
+      "category": -666,
+      "id": 97963,
+      "sha256": "995cd6f8f3e54f6906de1798994a69f56c9ab53fad7873265123087bce0d7bd2",
+      "title": "Camping 101: Alchemy"
+    },
+    {
+      "category": -666,
+      "id": 97964,
+      "sha256": "05140bbf290f6d0a2625312d068ec68849060031a669055012c5d65d315e7598",
+      "title": "Camping 101: Blacksmithing"
+    },
+    {
+      "category": -666,
+      "id": 97965,
+      "sha256": "a54589ea8b47ec4353923936e9e9ecfac22b130f57cc5041cf5a6de13fafef18",
+      "title": "Camping 101: First Aid"
+    },
+    {
+      "category": -666,
+      "id": 97967,
+      "sha256": "26aefff255f7dbc317480f5961311cc0637bf2d05059ee6c7ce52934a758100a",
+      "title": "Camping 101: Fishing"
+    },
+    {
+      "category": -666,
+      "id": 97968,
+      "sha256": "a38f1000e8d36e62d85261abe01dc846a777ecb75d971228271eb3515ccd97e3",
+      "title": "Camping 101: Herbalism"
+    },
+    {
+      "category": -666,
+      "id": 97969,
+      "sha256": "4dd888c8484648c3508214caa3811593e7aa922ecbc9fd651096d7b6f0f2b09b",
+      "title": "Camping 101: Leatherworking"
+    },
+    {
+      "category": -666,
+      "id": 97970,
+      "sha256": "c0e86f278748bf1fc202f41a0714f39d8477623db3bd428d1e9861b43e2c1138",
+      "title": "Camping 101: Mining"
+    },
+    {
+      "category": -666,
+      "id": 97971,
+      "sha256": "2d99f09934dc9e01e064c9a674380f42e664239153d235213ec254deb8435381",
+      "title": "Camping 101: Skinning"
+    },
+    {
+      "category": -666,
+      "id": 97972,
+      "sha256": "0e7d3d5aaf2761ebf4127f52ef1c337b7dde37986fc2a753767ab48ae0627a7b",
+      "title": "Camping 101: Tailoring"
+    },
+    {
+      "category": -666,
+      "id": 97973,
+      "sha256": "380ce6dc80994aaebd427d0ac8092bd3e93048bf87ea13710309d562fe31613e",
+      "title": "Camping 101: Tailoring"
+    },
+    {
+      "category": -666,
+      "id": 98284,
+      "sha256": "7d2cb930e598ad978272435a91df5a5cdfad60ad4950647fe9c6fc739862c547",
+      "title": "Camping 101: Enchanting"
+    },
+    {
+      "category": -666,
+      "id": 98285,
+      "sha256": "b32cdafda4ed5186980ab21cdc171cd56279bc01f3c6cd0e2b33a1264196e7d3",
+      "title": "Camping 101: Engineering"
+    },
+    {
+      "category": -666,
+      "id": 98286,
+      "sha256": "dcc7204177772822ab2af4bd3e56607be61cc6891ff7d121aee9eb6d17f8b20f",
+      "title": "Camping 101: Enchanting"
+    },
+    {
+      "category": -666,
+      "id": 98287,
+      "sha256": "0d942acc23b85891a522f06a1c3038277ad6b46084853491f7c637696d243a43",
+      "title": "Camping 101: Engineering"
+    },
+    {
+      "category": 16941,
+      "id": 94004,
+      "sha256": "545c707d664a1facb3c747fb8065d928be231d88c34d2417de451fdb8234abad",
+      "title": "Craftsman's Writ: Elixir of Ogre's Strength"
+    },
+    {
+      "category": 16941,
+      "id": 94212,
+      "sha256": "134ea9ef7fdb413a97948c70a2af2ccec312d7ff55271a28fbaf9faedea989cb",
+      "title": "Craftsman's Writ: Elixir of Wisdom"
+    },
+    {
+      "category": 16941,
+      "id": 94213,
+      "sha256": "16b51cfb1d494b1c0b8a3547e1ecbe63e5f0dc9fe8e190bc500dfac0bdb66664",
+      "title": "Craftsman's Writ: Lesser Mana Potion"
+    },
+    {
+      "category": 16941,
+      "id": 94214,
+      "sha256": "4da3a1081966f598df64854cd4f348cdaf560fbae331b830fa3a94b74aca78c3",
+      "title": "Craftsman's Writ: Shadow Protection Potion"
+    },
+    {
+      "category": 16941,
+      "id": 94215,
+      "sha256": "922f11987139011c48e524165402195c151985c66f39ef4518bcae09689c686e",
+      "title": "Craftsman's Writ: Free Action Potion"
+    },
+    {
+      "category": 16941,
+      "id": 94216,
+      "sha256": "64a4fe3dde033e8e8c7afc5bfa91b22a04108d1658497f94142e8a41b3584c69",
+      "title": "Craftsman's Writ: Elixir of Lesser Agility"
+    },
+    {
+      "category": 16941,
+      "id": 94217,
+      "sha256": "af7a766559ff381a6bf4a55ea8c70cee45f1fd70ffce03ab4622acf4c6031d90",
+      "title": "Craftsman's Writ: Lesser Troll's Blood Elixir"
+    },
+    {
+      "category": 16941,
+      "id": 94218,
+      "sha256": "39037b512489f6ceda5a66cb2f6fdc718781fefa33effc796c416dd230c345f5",
+      "title": "Craftsman's Writ: Elixir of Defense"
+    },
+    {
+      "category": 16941,
+      "id": 94219,
+      "sha256": "500a42b0771da8867019c69ae999519e6ee40c309eba8cdcd636159d8de1d42e",
+      "title": "Craftsman's Writ: Draught of Water Breathing"
+    },
+    {
+      "category": 16941,
+      "id": 94220,
+      "sha256": "8d0b9bf5651992c7e2e7fe5639428787e2c0d864cc6bb20e8fcbdcdb01e201e7",
+      "title": "Craftsman's Writ: Pearl-Handled Dagger"
+    },
+    {
+      "category": 16941,
+      "id": 94221,
+      "sha256": "f1c606e94c0541d6c9e9660611a24570d9912d95b92ad244f2102399840948c6",
+      "title": "Craftsman's Writ: Golden Rod"
+    },
+    {
+      "category": 16941,
+      "id": 94222,
+      "sha256": "4ed060bfe5cee1b991040be63b9cabed04b0ba1356ba4f146cbc4d8f049f0055",
+      "title": "Craftsman's Writ: Iridescent Hammer"
+    },
+    {
+      "category": 16941,
+      "id": 94223,
+      "sha256": "9c34c85f74e39b0e16ecc0f261496d33b94a63bd0da75bfcc429e54a60993393",
+      "title": "Craftsman's Writ: Silver Skeleton Key"
+    },
+    {
+      "category": 16941,
+      "id": 94224,
+      "sha256": "121a5f0d3733c6fa956b1bc7d77d559878c3d8e79b99b9d2cac705c324ba221e",
+      "title": "Craftsman's Writ: Heavy Bronze Mace"
+    },
+    {
+      "category": 16941,
+      "id": 94225,
+      "sha256": "afdb8093081e104f2832a39cadd88dcdfade61c61d73601804f356617dc23c00",
+      "title": "Craftsman's Writ: Rough Bronze Leggings"
+    },
+    {
+      "category": 16941,
+      "id": 94226,
+      "sha256": "e09129b82f0cb382c9894ad08c31139afda0ef6e6bacf130591cb2a860e6bed6",
+      "title": "Craftsman's Writ: Green Iron Gauntlets"
+    },
+    {
+      "category": 16941,
+      "id": 94227,
+      "sha256": "1a090cdd364052162f9159704dbe92bb5d7e1bcb64659a0f795354be655a5b37",
+      "title": "Craftsman's Writ: Big Bronze Knife"
+    },
+    {
+      "category": 16941,
+      "id": 94228,
+      "sha256": "f5760541a5ed770fa65027251cecd622fdfe5d432087122f35433ffe1d51b9a7",
+      "title": "Craftsman's Writ: Green Iron Boots"
+    },
+    {
+      "category": 16941,
+      "id": 94229,
+      "sha256": "66e3a7f55462f771051495f96cb028224641e68b9658cf5995c6c0539f8d94cd",
+      "title": "Craftsman's Writ: Ornate Spyglass"
+    },
+    {
+      "category": 16941,
+      "id": 94230,
+      "sha256": "a1d083a12ea3b07fd952d8276cd14fc44a0113e009c6ed8332f4efd3590c18ab",
+      "title": "Craftsman's Writ: Explosive Sheep"
+    },
+    {
+      "category": 16941,
+      "id": 94231,
+      "sha256": "d7c12a6e6f1c77a134c4609898e2788949b4dc357b512385bd095fd1c8441093",
+      "title": "Craftsman's Writ: Moonsight Rifle"
+    },
+    {
+      "category": 16941,
+      "id": 94232,
+      "sha256": "647d070d62ac48e44a5c1bb6937529e584bba3bc9018034195a819316d816fce",
+      "title": "Craftsman's Writ: Minor Recombobulator"
+    },
+    {
+      "category": 16941,
+      "id": 94233,
+      "sha256": "3b0b9743b6bcf43d2bc7449a4c9572e45609d9bd795e755ade965567ef9326c6",
+      "title": "Craftsman's Writ: Practice Lock"
+    },
+    {
+      "category": 16941,
+      "id": 94234,
+      "sha256": "8c8a81f794e55c82ea13a5fa57d8f2085f634adfdca2f6d57c3649a35fd7963f",
+      "title": "Craftsman's Writ: Shadow Goggles"
+    },
+    {
+      "category": 16941,
+      "id": 94235,
+      "sha256": "64a78e842a80da6af5e280fbd022e2bcf8b0c0bee102ede30d0610ac8caf768c",
+      "title": "Craftsman's Writ: Gnomish Universal Remote"
+    },
+    {
+      "category": 16941,
+      "id": 94236,
+      "sha256": "754a7c9e39659f8eaa39e29973b60b5a4d1b351bfcb0ef3c71375fbc31ff55dd",
+      "title": "Craftsman's Writ: Big Bronze Bomb"
+    },
+    {
+      "category": 16941,
+      "id": 94237,
+      "sha256": "aef879051a312f871890898db8737ceff6b8819d57a0bb148c1ba644b22e51cf",
+      "title": "Craftsman's Writ: Crafted Solid Shot"
+    },
+    {
+      "category": 16941,
+      "id": 94238,
+      "sha256": "793dc6d076cc8a5aadf80ce70bc9fd6c978dd1637e5278ed384dd7b0ee6d8653",
+      "title": "Craftsman's Writ: Heavy Leather Ball"
+    },
+    {
+      "category": 16941,
+      "id": 94239,
+      "sha256": "b544f9eebb2dfc2fcbb8a7d25cac0467a608529d386b370ff7cb5ffe3bf3dad5",
+      "title": "Craftsman's Writ: Fine Leather Pants"
+    },
+    {
+      "category": 16941,
+      "id": 94240,
+      "sha256": "ebb4bb75f541813b32c1e08ec4a91b1f5ee93269d879cd5b8e7b3d93d1d8b93f",
+      "title": "Craftsman's Writ: Herbalist's Gloves"
+    },
+    {
+      "category": 16941,
+      "id": 94241,
+      "sha256": "afd784134ecd3f6d2fcd95b25412025f431162f73d5aef84e86dd24d70087f4a",
+      "title": "Craftsman's Writ: Dark Leather Tunic"
+    },
+    {
+      "category": 16941,
+      "id": 94242,
+      "sha256": "eae3e8b70e8c46c7d76db40bd577fa8f7cff2eabbe4658efe3a5ca7dfa775c2f",
+      "title": "Craftsman's Writ: Pilferer's Gloves"
+    },
+    {
+      "category": 16941,
+      "id": 94243,
+      "sha256": "7f692ff011de1140bb3aaa39c0e4d1ee59164525bcb23706daa71d51c8958dcf",
+      "title": "Craftsman's Writ: Heavy Quiver"
+    },
+    {
+      "category": 16941,
+      "id": 94244,
+      "sha256": "d52183cb5faeb79f464299651acfdc15430e52aee199bafe7095b8be738e3628",
+      "title": "Craftsman's Writ: Dark Leather Shoulders"
+    },
+    {
+      "category": 16941,
+      "id": 94245,
+      "sha256": "66b7a5f781edc323b3f3bcb7c40c6900ec6ff4b57f3edc2a43bce010403d9f5a",
+      "title": "Craftsman's Writ: Barbaric Gloves"
+    },
+    {
+      "category": 16941,
+      "id": 94246,
+      "sha256": "a41c8e68bbe4f03f2ccdb873895cbceca07219a4a0417dc5fe480c5743da4a50",
+      "title": "Craftsman's Writ: Red Whelp Gloves"
+    },
+    {
+      "category": 16941,
+      "id": 94247,
+      "sha256": "9a615c0d33778ac62e5e47f82ed7003a3de78cb151a5e63994cb59ec9814217c",
+      "title": "Craftsman's Writ: Lesser Wizard's Robe"
+    },
+    {
+      "category": 16941,
+      "id": 94248,
+      "sha256": "30f32be0032de40e0bff56ab00f6f86a6ab2a262960761f5f091ed2bdb48fe4f",
+      "title": "Craftsman's Writ: Blue Overalls"
+    },
+    {
+      "category": 16941,
+      "id": 94249,
+      "sha256": "80bf1792a09e167a75005107667e822cf6cb5eb9a1d6022a744ff141504b2f98",
+      "title": "Craftsman's Writ: Azure Silk Hood"
+    },
+    {
+      "category": 16941,
+      "id": 94250,
+      "sha256": "0077714d4369ea973af53ca285089dde81736b8746c19030edd78061565d98d8",
+      "title": "Craftsman's Writ: Small Silk Pack"
+    },
+    {
+      "category": 16941,
+      "id": 94251,
+      "sha256": "ca804a7188c8fc4b8905475539c5b292fc363ce202e2156b16bc15023a796578",
+      "title": "Craftsman's Writ: Phoenix Pants"
+    },
+    {
+      "category": 16941,
+      "id": 94252,
+      "sha256": "27cf289a80571ae0af910a00a63df7b1a95fd1f16caaa2376f6e473ee2ba79e3",
+      "title": "Craftsman's Writ: Red Woolen Boots"
+    },
+    {
+      "category": 16941,
+      "id": 94253,
+      "sha256": "3a3dcdc363e114c17260428cc1d48bb86c995d2a96cf446a6b00c6d109bc9f3c",
+      "title": "Craftsman's Writ: Colorful Kilt"
+    },
+    {
+      "category": 16941,
+      "id": 94254,
+      "sha256": "bdbec795d03111ffc9c14fd22bb3a6836b7044e83895d29245c1aeaec31549dc",
+      "title": "Craftsman's Writ: Greater Adept's Robe"
+    },
+    {
+      "category": 16941,
+      "id": 94255,
+      "sha256": "02f3e07e62cba843b089fd60e49470a53f2202c990bcce3cca0a6110ea82579c",
+      "title": "Craftsman's Writ: Spider Silk Slippers"
+    },
+    {
+      "category": 16941,
+      "id": 94256,
+      "sha256": "fea6b3d41e50d7a232dd45a32d0528dec3e659c9b7c9d6cb7a3e338461f8d38c",
+      "title": "Craftsman's Writ: Frost Protection Potion"
+    },
+    {
+      "category": 16941,
+      "id": 94257,
+      "sha256": "1087cbf14e1c28706a793e4ebee4887f653dd12ff34bcc3e9f3b7ab92daed258",
+      "title": "Craftsman's Writ: Lesser Invisibility Potion"
+    },
+    {
+      "category": 16941,
+      "id": 94258,
+      "sha256": "d34ab9918295a3d25e1fae80642161700148bb90c7a24168fa2ca1f68275aa30",
+      "title": "Craftsman's Writ: Lesser Stoneshield Potion"
+    },
+    {
+      "category": 16941,
+      "id": 94259,
+      "sha256": "8069058fc43d6a7b8329805f75e5a9c1cd2fad37fab33b25fccb5560ed25ce61",
+      "title": "Craftsman's Writ: Nature Protection Potion"
+    },
+    {
+      "category": 16941,
+      "id": 94260,
+      "sha256": "1adb25af6dd530c2503c796e82307ef91f2235ef923150a262d345e43f39feb9",
+      "title": "Craftsman's Writ: Catseye Draught"
+    },
+    {
+      "category": 16941,
+      "id": 94261,
+      "sha256": "fd95e2c5f7e2a4c6062a2b010bf91432729455e5527bd9e537a461081897bac1",
+      "title": "Craftsman's Writ: Great Rage Potion"
+    },
+    {
+      "category": 16941,
+      "id": 94262,
+      "sha256": "700db00206b46a2f05853dae6648125eac605c95fb379411ee0c0ff1bac839a2",
+      "title": "Craftsman's Writ: Mana Potion"
+    },
+    {
+      "category": 16941,
+      "id": 94263,
+      "sha256": "51ac2c5f5fec6ae0f7c5b24c3e51d59c42e96399098adce72a625ceaba912704",
+      "title": "Craftsman's Writ: Fire Protection Potion"
+    },
+    {
+      "category": 16941,
+      "id": 94264,
+      "sha256": "29bb8f972290d959877da90e91e281d9f06921e5b1ee557d5d2d8413ddd11df3",
+      "title": "Craftsman's Writ: Shadow Oil"
+    },
+    {
+      "category": 16941,
+      "id": 94265,
+      "sha256": "11df905966feab7ea872448be449521d34dea468eb986bd310c9bc5618c3c01e",
+      "title": "Craftsman's Writ: Goblin Rocket Fuel"
+    },
+    {
+      "category": 16941,
+      "id": 94266,
+      "sha256": "a62411e4abfe3879f107ffdab025d3490717ecc1924ae6d0296a2d851f0fa4dd",
+      "title": "Craftsman's Writ: Elixir of Agility"
+    },
+    {
+      "category": 16941,
+      "id": 94267,
+      "sha256": "898b7fd38901b0d3bdcfe776e6357521153871cd4399827a2e167ab2ac57e9eb",
+      "title": "Craftsman's Writ: Wildvine Potion"
+    },
+    {
+      "category": 16941,
+      "id": 94268,
+      "sha256": "89544615f4da0e6654163fe10821f8b4b2bc786cbf8903a9e7849577e3629f74",
+      "title": "Craftsman's Writ: Steel Plate Helm"
+    },
+    {
+      "category": 16941,
+      "id": 94269,
+      "sha256": "e3848e12cc4547e21fbb29cf88d8a384c3063aba3441d2138fc8f99f0c3f7c01",
+      "title": "Craftsman's Writ: Inlaid Mithril Cylinder"
+    },
+    {
+      "category": 16941,
+      "id": 94270,
+      "sha256": "d5fdf0b45c9e03a41ce3d2812c88f6a8f54fca2e21375105fbb7c6937f4dc11f",
+      "title": "Craftsman's Writ: Steel Weapon Chain"
+    },
+    {
+      "category": 16941,
+      "id": 94271,
+      "sha256": "f4c696701dc668ff5d6ee025e909d92ca9f63d09167a8c42ecd99fff8ea91e75",
+      "title": "Craftsman's Writ: Ornate Mithril Shoulders"
+    },
+    {
+      "category": 16941,
+      "id": 94272,
+      "sha256": "b8ec003a523556f23b538ea4412dee5e0271a667221d219a701933356e7265da",
+      "title": "Craftsman's Writ: Blue Glittering Axe"
+    },
+    {
+      "category": 16941,
+      "id": 94273,
+      "sha256": "5da48bfdbb6532e5c062fc42e16c8fa1828ccaa3f57aefb68894d6c5194d7f09",
+      "title": "Craftsman's Writ: Moonsteel Broadsword"
+    },
+    {
+      "category": 16941,
+      "id": 94274,
+      "sha256": "5186c9140e4bf23f3f073c92336008fa797185c0472541dd8ee94bd2ad5f52a1",
+      "title": "Craftsman's Writ: Golden Scale Coif"
+    },
+    {
+      "category": 16941,
+      "id": 94275,
+      "sha256": "27e5bddcfb1cb07eb621fa4a2185f4276581f83dc7bd31312f7fb5596d1e9bec",
+      "title": "Craftsman's Writ: Solid Sharpening Stone"
+    },
+    {
+      "category": 16941,
+      "id": 94276,
+      "sha256": "40babbece51ffa94a69090e486e89307696fe12ee2e42ddaff2de5487037cf02",
+      "title": "Craftsman's Writ: Wicked Mithril Blade"
+    },
+    {
+      "category": 16941,
+      "id": 94277,
+      "sha256": "85a77db4f355b9f73588c1cec0015aa69c46e5b64f5cfba80db83843f687e16d",
+      "title": "Craftsman's Writ: Truesilver Rod"
+    },
+    {
+      "category": 16941,
+      "id": 94278,
+      "sha256": "65ed3d34005bb5c982e63b4a7137fc8089ac89c8e465051e02cd195ec43c56fe",
+      "title": "Craftsman's Writ: Golden Scale Gauntlets"
+    },
+    {
+      "category": 16941,
+      "id": 94279,
+      "sha256": "abcb52fe20d77835c9c01472487ab942d60e8466dcb62f22bde3d35a5ef9986f",
+      "title": "Craftsman's Writ: Heavy Mithril Axe"
+    },
+    {
+      "category": 16941,
+      "id": 94280,
+      "sha256": "ffc3d904761f79f25d302923b63cc2069fa90cbd4ca6ecf812c57a43a9a5230d",
+      "title": "Craftsman's Writ: Mechanical Dragonling"
+    },
+    {
+      "category": 16941,
+      "id": 94281,
+      "sha256": "c926602f23c79ff5f870cae2f8a8bd6f182d1006d73e7fd8733ea99db4e6af89",
+      "title": "Craftsman's Writ: Advanced Target Dummy"
+    },
+    {
+      "category": 16941,
+      "id": 94282,
+      "sha256": "7ee65b23cff96782cc7a7436bd79df9a091f00a01a73fc9b23ffed01dca6cba4",
+      "title": "Craftsman's Writ: Craftsman's Monocle"
+    },
+    {
+      "category": 16941,
+      "id": 94283,
+      "sha256": "b99b8e76d4e3ece2842f711db92ddf41976016afd83be769c0b55c716c4a7435",
+      "title": "Craftsman's Writ: Goblin Land Mine"
+    },
+    {
+      "category": 16941,
+      "id": 94284,
+      "sha256": "fc1729d8ee87dfb9598d4bd10b8af46017a59d49a44480c2cb3cbab4e9766907",
+      "title": "Craftsman's Writ: Catseye Ultra Goggles"
+    },
+    {
+      "category": 16941,
+      "id": 94285,
+      "sha256": "7c1d8efdba3abed11a171f5d68b4cebe3ff08127feb76e02e04c4291e6c77dfb",
+      "title": "Craftsman's Writ: Unstable Trigger"
+    },
+    {
+      "category": 16941,
+      "id": 94286,
+      "sha256": "86eb19d43398cdf7b1634367a44314849702032452bc9f289d065e20c6f94864",
+      "title": "Craftsman's Writ: Flash Bomb"
+    },
+    {
+      "category": 16941,
+      "id": 94287,
+      "sha256": "98031c657d8df5cc91f0bfdfb87b45b9817d8b5cebbbe3f716e23fe34fdd45fb",
+      "title": "Craftsman's Writ: Fire Goggles"
+    },
+    {
+      "category": 16941,
+      "id": 94288,
+      "sha256": "a9b7a5da30a8a0037944cca81a34933080063c16b45e9a979ea8934e82f50da7",
+      "title": "Craftsman's Writ: Mithril Frag Bomb"
+    },
+    {
+      "category": 16941,
+      "id": 94289,
+      "sha256": "7ccdbaa8869b1198583832d943202120510c0684950891ae581c9a7a116865b7",
+      "title": "Craftsman's Writ: Gyromatic Micro-Adjuster"
+    },
+    {
+      "category": 16941,
+      "id": 94290,
+      "sha256": "c6d8a4ca667401ce97ff294819e3ea88238630074a71ee60a3f8aaf03a6e3e80",
+      "title": "Craftsman's Writ: Mechanical Repair Kit"
+    },
+    {
+      "category": 16941,
+      "id": 94291,
+      "sha256": "333fa24e253da315de602827bd6409cff3b90c935c8773cf117ef30a8e02ec40",
+      "title": "Craftsman's Writ: Dark Iron Bomb"
+    },
+    {
+      "category": 16941,
+      "id": 94292,
+      "sha256": "cb1bb5d148d5a7d6af1838f019d0172361cf75d000a4a877cbf59ef7fb0647b3",
+      "title": "Craftsman's Writ: Comfortable Leather Hat"
+    },
+    {
+      "category": 16941,
+      "id": 94293,
+      "sha256": "962edd000e49975c8e38ae96ba9f2e50bb8be05bde1d9cffd0bbdccaf0d543c6",
+      "title": "Craftsman's Writ: Guardian Cloak"
+    },
+    {
+      "category": 16941,
+      "id": 94294,
+      "sha256": "bc075a3a4453e8391511d4b27114aac707e2d416f618209eb781d0a42d451c66",
+      "title": "Craftsman's Writ: Dusky Bracers"
+    },
+    {
+      "category": 16941,
+      "id": 94295,
+      "sha256": "2bcf88024703a3320ee8813ee8173548dfd542a8942732c59c2ec181d76a9a0d",
+      "title": "Craftsman's Writ: Wild Leather Helmet"
+    },
+    {
+      "category": 16941,
+      "id": 94296,
+      "sha256": "d538bfd08be8ee33327f96ed80bacf5e97a7e9d7dbf2f45cd7bb1859f62bb591",
+      "title": "Craftsman's Writ: Wild Leather Shoulders"
+    },
+    {
+      "category": 16941,
+      "id": 94297,
+      "sha256": "96b2d8024a88dbcbff95ef212583c20e105324f0254463e9a74c1151285c8a58",
+      "title": "Craftsman's Writ: Quickdraw Quiver"
+    },
+    {
+      "category": 16941,
+      "id": 94298,
+      "sha256": "ccd11a38f13e900d2081003543419ae3528781af5c4ee10814c5fc3473ef468a",
+      "title": "Craftsman's Writ: Swift Boots"
+    },
+    {
+      "category": 16941,
+      "id": 94299,
+      "sha256": "fd0f26b0a19fedada1bcf550cfef960f752846f08e85d58d44ccbbd38a020abd",
+      "title": "Craftsman's Writ: Nightscape Shoulders"
+    },
+    {
+      "category": 16941,
+      "id": 94300,
+      "sha256": "cd6241948707eb3aa48a7ba426603234ce9d20ed7c195ef7e50c82f44df4a612",
+      "title": "Craftsman's Writ: Big Voodoo Mask"
+    },
+    {
+      "category": 16941,
+      "id": 94301,
+      "sha256": "0b0e048e1d894d072a1cca38e40d0423ed9bb06a5b9c113f23eaacb088aa3b13",
+      "title": "Craftsman's Writ: Big Voodoo Robe"
+    },
+    {
+      "category": 16941,
+      "id": 94302,
+      "sha256": "a05a2c545d81e5e9fd1597fb9f97016d69fb38ec35d38b0c6feca1dfba35433a",
+      "title": "Craftsman's Writ: Turtle Scale Breastplate"
+    },
+    {
+      "category": 16941,
+      "id": 94303,
+      "sha256": "c74eb31cd2ff56340b9ee124ee8ad080015fbecf3d5181db5440400757306a83",
+      "title": "Craftsman's Writ: Thick Leather Ammo Pouch"
+    },
+    {
+      "category": 16941,
+      "id": 94304,
+      "sha256": "5008b6adeaba65a0ed1cb146265f694fba84a28ed4ba92ca4dbefe5d860ba1d9",
+      "title": "Craftsman's Writ: Mageweave Bag"
+    },
+    {
+      "category": 16941,
+      "id": 94305,
+      "sha256": "aba65f23bad501e68442a0f65d1bd28b72c03eddac812769e77d3363d4841b79",
+      "title": "Craftsman's Writ: Shadoweave Gloves"
+    },
+    {
+      "category": 16941,
+      "id": 94306,
+      "sha256": "5f956817ec8499662e008898965229d09924d57c1da298cf2fb62e642e003103",
+      "title": "Craftsman's Writ: Crimson Silk Robe"
+    },
+    {
+      "category": 16941,
+      "id": 94307,
+      "sha256": "ab8dae1a0457ffc9ecce51caa539ee9ebf87486c09749742a8ecb0b2e2647c4e",
+      "title": "Craftsman's Writ: Shadoweave Robe"
+    },
+    {
+      "category": 16941,
+      "id": 94308,
+      "sha256": "7bead7b8efb540cd3a8bcffff158a45ebf5a17cf4a85d0e52288894b6e5ab3b0",
+      "title": "Craftsman's Writ: Enchanted Mageweave Pouch"
+    },
+    {
+      "category": 16941,
+      "id": 94309,
+      "sha256": "10a8a713b36eb3b070407dbe9ee86294713b6d8ee970c1cd6101a91a5356c39a",
+      "title": "Craftsman's Writ: Star Belt"
+    },
+    {
+      "category": 16941,
+      "id": 94310,
+      "sha256": "752e5ff91b503c1162ae12d15b0e670296b060e1d9216dc2e961bd9ebf851aa5",
+      "title": "Craftsman's Writ: Black Mageweave Vest"
+    },
+    {
+      "category": 16941,
+      "id": 94311,
+      "sha256": "00361211964ab913fa83748e7150ae77384472a494494f85329f3d961de5ade8",
+      "title": "Craftsman's Writ: Red Mageweave Pants"
+    },
+    {
+      "category": 16941,
+      "id": 94312,
+      "sha256": "0f19ea8da2b2e3d5a3aafa0c74973b6516748c738773201632abb4b475d6bae8",
+      "title": "Craftsman's Writ: Orange Martial Shirt"
+    },
+    {
+      "category": 16941,
+      "id": 94313,
+      "sha256": "8e175edd387b230bf3372becce4f2f13eacace1afdb3e8d2fcb64283817bc96f",
+      "title": "Craftsman's Writ: White Bandit Mask"
+    },
+    {
+      "category": 16941,
+      "id": 94314,
+      "sha256": "baa25e00982c5a82dc76e5c69b5977c58dbfd2020fc6385fe3e96830ce01ad20",
+      "title": "Craftsman's Writ: Cindercloth Robe"
+    },
+    {
+      "category": 16941,
+      "id": 94315,
+      "sha256": "2100dba7efc4d1b6ae98994f2dfc17d2304191ae02d62dccbfc543101b138743",
+      "title": "Craftsman's Writ: Earthen Silk Belt"
+    },
+    {
+      "category": 16941,
+      "id": 94316,
+      "sha256": "4e956804fa2c17ab353e9430f150b6c66f96e6f064bfa42b755bd26f8c70ae0f",
+      "title": "Craftsman's Writ: Potion of Demonslaying"
+    },
+    {
+      "category": 16941,
+      "id": 94317,
+      "sha256": "9064e3b24388f427439c3ad30c134a9a057a10c6b484b73027a087489074904e",
+      "title": "Craftsman's Writ: Dreamless Sleep Potion"
+    },
+    {
+      "category": 16941,
+      "id": 94318,
+      "sha256": "4f5def656dad84a8ec2ee29756fd73095c97ac0551f7a6df46a0ecba6f119c5d",
+      "title": "Craftsman's Writ: Greater Fire Protection Potion"
+    },
+    {
+      "category": 16941,
+      "id": 94319,
+      "sha256": "f1bdce5eadbdf2b6cf467e186e22f7f7567e3baa359774e7c97a98bdacee176f",
+      "title": "Craftsman's Writ: Draught of Detect Demon"
+    },
+    {
+      "category": 16941,
+      "id": 94320,
+      "sha256": "10dc5de393af714a4371861cadbeb76d615190db31e2b1e48d1ce52042e5d9cc",
+      "title": "Craftsman's Writ: Gift of Arthas"
+    },
+    {
+      "category": 16941,
+      "id": 94321,
+      "sha256": "e37a46a6d84c17e735adda74cd772dfcc0e448254128907c59b9cbc836228244",
+      "title": "Craftsman's Writ: Flask of Chromatic Resistance"
+    },
+    {
+      "category": 16941,
+      "id": 94322,
+      "sha256": "9aeff3373fedc640ac198afa7d7826c667668b8d6b9dbe76728aa895912bcb39",
+      "title": "Craftsman's Writ: Limited Invulnerability Potion"
+    },
+    {
+      "category": 16941,
+      "id": 94323,
+      "sha256": "bf8ddde1e975c7a734f5ded88103c72afe973dced876203119c2cf5569f19167",
+      "title": "Craftsman's Writ: Major Rejuvenation Potion"
+    },
+    {
+      "category": 16941,
+      "id": 94324,
+      "sha256": "34aba88549384621dedc7524f1a708753769a13cca71850386df17083d886607",
+      "title": "Craftsman's Writ: Distilled Firewater"
+    },
+    {
+      "category": 16941,
+      "id": 94325,
+      "sha256": "0f3e4c9bfdea0df40981eee637ca5ea4961386486dbe30159b2f86786bf44fab",
+      "title": "Craftsman's Writ: Radiant Circlet"
+    },
+    {
+      "category": 16941,
+      "id": 94326,
+      "sha256": "794daceaf9daab499a91900bad15e8a8f28d8c98fefb5d9d47c21e3fb6f86a76",
+      "title": "Craftsman's Writ: Radiant Belt"
+    },
+    {
+      "category": 16941,
+      "id": 94327,
+      "sha256": "f7fbb99956f9f101d687828463c6c9a7d4925f066500b353e8699c4b091fe318",
+      "title": "Craftsman's Writ: Orcish War Leggings"
+    },
+    {
+      "category": 16941,
+      "id": 94328,
+      "sha256": "05454039f4efc35006e0f73e75002d4d1cd7a0a08890c5f3a4fc851c522f2c23",
+      "title": "Craftsman's Writ: Mithril Spurs"
+    },
+    {
+      "category": 16941,
+      "id": 94329,
+      "sha256": "78fcd29cbc70de63094cf04f8aa5a9d4a1fcb3c3fb8de85e411de5cccdd0287e",
+      "title": "Craftsman's Writ: Imperial Plate Chest"
+    },
+    {
+      "category": 16941,
+      "id": 94330,
+      "sha256": "b4f903020b5fa71335dd4d3087fc44e3e7b6423822593481c55ead7216258688",
+      "title": "Craftsman's Writ: Darkrune Gauntlets"
+    },
+    {
+      "category": 16941,
+      "id": 94331,
+      "sha256": "d340ff775aaea05df3b6ccfeebb2b4f30fad95d4b00e5de498000516661b0a59",
+      "title": "Craftsman's Writ: Huge Thorium Battleaxe"
+    },
+    {
+      "category": 16941,
+      "id": 94332,
+      "sha256": "22beef19a6c1e69548a9b25d06276d9832afa0476a115327d32a485312cd9acc",
+      "title": "Craftsman's Writ: Arcanite Skeleton Key"
+    },
+    {
+      "category": 16941,
+      "id": 94333,
+      "sha256": "c7cdb9243cddb3178363d20ef301c3a1147410d765673dfa2b6e82287102a12a",
+      "title": "Craftsman's Writ: Ebon Shiv"
+    },
+    {
+      "category": 16941,
+      "id": 94334,
+      "sha256": "fa54ac08b0ad87070473e99047c4b31c801614562b0daa034a89b50ab584703f",
+      "title": "Craftsman's Writ: Masterwork Target Dummy"
+    },
+    {
+      "category": 16941,
+      "id": 94335,
+      "sha256": "8aba2e537fdffbe1fac90174e3bb7efebc3b4e4fe3776c373bc6d11d4ef83cfb",
+      "title": "Craftsman's Writ: Green Lens"
+    },
+    {
+      "category": 16941,
+      "id": 94336,
+      "sha256": "8a1ff179bfb3a7fef229c78ceb0d261b3fc577c03397192a56ba5458e5a69a5d",
+      "title": "Craftsman's Writ: Lifelike Mechanical Toad"
+    },
+    {
+      "category": 16941,
+      "id": 94337,
+      "sha256": "aec6db4624cab356f0549d144d30c453af9cc6c8b22c5dda22647a50f4afde68",
+      "title": "Craftsman's Writ: Gnomish Alarm-O-Bot"
+    },
+    {
+      "category": 16941,
+      "id": 94338,
+      "sha256": "aa22b85dca4ccf3bc0941bbbfb4f058636f2491538785e2b00975b60407b4526",
+      "title": "Craftsman's Writ: Goblin Jumper Cables XL"
+    },
+    {
+      "category": 16941,
+      "id": 94339,
+      "sha256": "a20a63db013d2c229a8dd27f646f58ead059f2585bee5f24d8a870bf61428dd3",
+      "title": "Craftsman's Writ: Field Repair Bot 74A"
+    },
+    {
+      "category": 16941,
+      "id": 94340,
+      "sha256": "ec8ea461863601f0a853e8b8181e4311d1551376e86f2ee5a9ffc17a34382d37",
+      "title": "Craftsman's Writ: Truesilver Transformer"
+    },
+    {
+      "category": 16941,
+      "id": 94341,
+      "sha256": "3b8722ea2c3bbdacc173ebc092fb47634da60151ae5af3d45fc07c37d736b971",
+      "title": "Craftsman's Writ: Sniper Scope"
+    },
+    {
+      "category": 16941,
+      "id": 94342,
+      "sha256": "aeb47c432d2c0042afbe33c74cc1ae287be87b2cbea722480728f35894f2a89d",
+      "title": "Craftsman's Writ: Tranquil Mechanical Yeti"
+    },
+    {
+      "category": 16941,
+      "id": 94343,
+      "sha256": "7b4be416f0a3edd321bf563256d2d3ef4243d616c2d501a11171809a98c3b57e",
+      "title": "Craftsman's Writ: Wicked Leather Pants"
+    },
+    {
+      "category": 16941,
+      "id": 94344,
+      "sha256": "06b497def756e91a5f2fbabc67474a7e11b077cae24a0c9e3700f8902378e901",
+      "title": "Craftsman's Writ: Gordok Ogre Suit"
+    },
+    {
+      "category": 16941,
+      "id": 94345,
+      "sha256": "7fb4eee3c17655d4c9fdef6512509bf320892eb714de51db823288c95f68362c",
+      "title": "Craftsman's Writ: Volcanic Breastplate"
+    },
+    {
+      "category": 16941,
+      "id": 94346,
+      "sha256": "e645ed52ece2cff90d83ecd6e71258e0b4f76620c037020adcd8f27042bd3f8a",
+      "title": "Craftsman's Writ: Runic Leather Headband"
+    },
+    {
+      "category": 16941,
+      "id": 94347,
+      "sha256": "36ad0ab07ead08496c73a121d6a312f3b5fd3b8661d182985d5e951981be5350",
+      "title": "Craftsman's Writ: Wicked Leather Bracers"
+    },
+    {
+      "category": 16941,
+      "id": 94348,
+      "sha256": "939317402939e15f039dfe946513307cb4966177aa7b5266ad1ba7e01794fbe6",
+      "title": "Craftsman's Writ: Chimeric Vest"
+    },
+    {
+      "category": 16941,
+      "id": 94349,
+      "sha256": "833b6731d292d23b43c8ed715ef6389f2c7d6b0de68759ace4e79116b9a8dba4",
+      "title": "Craftsman's Writ: Heavy Scorpid Helm"
+    },
+    {
+      "category": 16941,
+      "id": 94350,
+      "sha256": "6030909c66778178dd4d0c008cfe975c9eb71597bc29a09c2938d25c653da5c1",
+      "title": "Craftsman's Writ: Runic Leather Bracers"
+    },
+    {
+      "category": 16941,
+      "id": 94351,
+      "sha256": "1c5572ed9269d8fbbe2c3b0051ca5909eaca0db16720f74d9316f77dd6302fba",
+      "title": "Craftsman's Writ: Frostsaber Boots"
+    },
+    {
+      "category": 16941,
+      "id": 94352,
+      "sha256": "f57a067adbededac39051e50e86023192c528db25fcbf786bef645359cf82876",
+      "title": "Craftsman's Writ: Wizardweave Turban"
+    },
+    {
+      "category": 16941,
+      "id": 94353,
+      "sha256": "3627507c60b12026510855770c9c19640f883a8ac7b599722664d02b9e47b94c",
+      "title": "Craftsman's Writ: Runecloth Bag"
+    },
+    {
+      "category": 16941,
+      "id": 94354,
+      "sha256": "a1d8212f9f62691a17d60417a4478916ddce8c85e77bd5b94a014782f96c26a6",
+      "title": "Craftsman's Writ: Runecloth Boots"
+    },
+    {
+      "category": 16941,
+      "id": 94355,
+      "sha256": "4b599ea52a08cd1d803b64cb16389b27923d87840fede897a0e25de7716496b6",
+      "title": "Craftsman's Writ: Tuxedo Jacket"
+    },
+    {
+      "category": 16941,
+      "id": 94356,
+      "sha256": "a5d294e1743d1b568245f3d1356ce9173d2a0de058fa3cf8fb7baac8a35220e1",
+      "title": "Craftsman's Writ: Felcloth Boots"
+    },
+    {
+      "category": 16941,
+      "id": 94357,
+      "sha256": "5a8d6e8d2ef91066f84b3d248c7fd6ba503eebe6fa7caef0061215373ceba185",
+      "title": "Craftsman's Writ: Cenarion Herb Bag"
+    },
+    {
+      "category": 16941,
+      "id": 94358,
+      "sha256": "c586dda778879707e428c9c432090e1ac5dae000ebbd2440992d76cf8abea3a2",
+      "title": "Craftsman's Writ: Shadoweave Mask"
+    },
+    {
+      "category": 16941,
+      "id": 94359,
+      "sha256": "35e213ad24c5b1fc4326483e4a224c7ef0933de840e29b0da05181d297516d01",
+      "title": "Craftsman's Writ: Ghostweave Vest"
+    },
+    {
+      "category": 16941,
+      "id": 94360,
+      "sha256": "97594f8ea62d7ea5b40a52138d917eaac681bd46d9b0e5bf7f90c46e66dac350",
+      "title": "Craftsman's Writ: Soul Pouch"
+    }
+  ],
+  "revision": "e0a6eaa86f181ac99262e34126bcd2ed1a1712d6",
+  "schema": 2,
+  "source": "questiedb",
+  "source_sha256": "14717b77f49e0f5b99eb0c1596a8af72c5493d913da7fffb963c7567779babfa",
+  "source_url": "https://github.com/Questie/QuestieDB/tree/e0a6eaa86f181ac99262e34126bcd2ed1a1712d6"
+}
