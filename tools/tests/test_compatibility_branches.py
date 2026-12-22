@@ -5,22 +5,12 @@ import json
 import subprocess
 import unittest
 from pathlib import Path
-from typing import TYPE_CHECKING, TypeVar, cast, final
+from typing import cast, final, override
 from unittest.mock import Mock, patch
 
 from tools import check_game_versions as monitor
 from tools import compatibility_branches as branches
 from tools.compatibility_branches import comment_once
-
-if TYPE_CHECKING:
-	from typing import override
-else:
-	# Python 3.10 has no typing.override; tests need no runtime typing dependency.
-	_Method = TypeVar("_Method")
-
-	def override(method: _Method) -> _Method:
-		return method
-
 
 MAIN_SHA = "a" * 40
 BRANCH_SHA = "b" * 40
