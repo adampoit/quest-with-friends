@@ -59,7 +59,7 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ inputs.ref || github.sha }}
-      - uses: docker/setup-buildx-action@v3
+      - uses: docker/setup-buildx-action@v4
       - name: Build portable wow-ui-sim image
         uses: docker/build-push-action@v7
         with:
