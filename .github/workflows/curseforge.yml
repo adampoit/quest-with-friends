@@ -27,7 +27,7 @@ jobs:
       CF_PROJECT_ID: ${{ vars.CURSEFORGE_PROJECT_ID }}
       RELEASE_CHANNEL: ${{ needs.verify.outputs.channel }}
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: published-package
       - name: Validate configuration
