@@ -22,25 +22,20 @@ jobs:
   unit:
     if: github.event_name != 'create' || (github.event.ref_type == 'branch' && startsWith(github.event.ref, 'ptr/'))
     runs-on: ubuntu-latest
-    container: python:${{ matrix.python }}-bookworm
     timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        python: ['3.10', '3.13']
+    defaults:
+      run:
+        shell: nix develop --command bash -eo pipefail {0}
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
           ref: ${{ inputs.ref || github.sha }}
-      - name: Install Lua test dependencies
-        run: |
-          apt-get update
-          apt-cache show lua5.1 lua-busted
-          apt-get install -y --no-install-recommends lua5.1 lua-busted
-          ln -s /usr/bin/lua5.1 /usr/local/bin/lua
+      - uses: cachix/install-nix-action@v31
+      - name: Load the development shell
+        run: lua -v && busted --version && python3 --version
       - name: Run Lua unit tests
-        run: busted --lua=lua5.1 tests -v
+        run: busted tests -v
       - name: Run Python tooling tests
         run: python3 -m unittest discover -s tools/tests -v
       - name: Check release packaging

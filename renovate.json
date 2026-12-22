@@ -8,7 +8,7 @@
   },
   "labels": ["automation"],
   "schedule": ["* 0-6 * * 2"],
-  "enabledManagers": ["github-actions", "dockerfile"],
+  "enabledManagers": ["github-actions", "dockerfile", "nix"],
   "packageRules": [
     {
       "description": "Group all non-major updates",
