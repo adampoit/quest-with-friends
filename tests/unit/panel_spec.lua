@@ -3,6 +3,12 @@ describe("Quest With Friends panel", function()
 	local contextMenu, originalMenuUtil
 	local now, originalGetTime
 
+	local NAME_COLOR, YOU_COLOR = "|cffccc4b8", "|cffffffff"
+
+	local function plain(text)
+		return (text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""))
+	end
+
 	local function widget()
 		local w = {}
 		function w:SetSize(width, height)
@@ -173,7 +179,7 @@ describe("Quest With Friends panel", function()
 		function w:SetAllPoints(...) end
 		function w:SetColorTexture(...) end
 		function w:GetStringWidth()
-			return #(self.text or "") * 6
+			return #plain(self.text or "") * 6
 		end
 		function w:Show()
 			self.shown = true
@@ -891,7 +897,7 @@ describe("Quest With Friends panel", function()
 			)
 		end
 		show()
-		assert.are.equal("Julia: Missing · Level 19 (min. 20)", fontStrings[5].text)
+		assert.are.equal("Julia: Missing · Level 19 (min. 20)", plain(fontStrings[5].text))
 		local row = fontStrings[4]
 		assert.is_true(row.shareButton.enabled)
 		row.shareButton.OnClick()
@@ -994,7 +1000,7 @@ describe("Quest With Friends panel", function()
 		assert.are.equal("Party in sync", panel.status.text)
 		local found = false
 		for _, text in ipairs(fontStrings) do
-			found = found or (text.shown and text.text == "You: Gnolls 3/8")
+			found = found or (text.shown and plain(text.text) == "You: Gnolls 3/8")
 		end
 		assert.is_true(found)
 		QuestWithFriendsDB.collapsedQuests[42] = true
@@ -1071,8 +1077,8 @@ describe("Quest With Friends panel", function()
 		assert.are.equal(242, heading.width)
 		assert.are.equal("Errand", heading.text)
 		assert.is_nil(heading.icon)
-		assert.are.equal("Julia: Missing", fontStrings[5].text)
-		assert.are.equal("Bob: Missing", fontStrings[6].text)
+		assert.are.equal("Julia: Missing", plain(fontStrings[5].text))
+		assert.are.equal("Bob: Missing", plain(fontStrings[6].text))
 		assert.is_nil(shared)
 		shareButton.OnClick()
 		assert.are.equal(42, shared)
@@ -1113,7 +1119,7 @@ describe("Quest With Friends panel", function()
 				true
 			)
 			local row = fontStrings[5]
-			assert.are.equal("You: " .. case[3], row.text)
+			assert.are.equal("You: " .. case[3], plain(row.text))
 			assert.same(case[5], row.color)
 			assert.same(case[5], row.icon.color)
 			assert.are.equal(case[4], row.icon.texture)
@@ -1128,6 +1134,69 @@ describe("Quest With Friends panel", function()
 		assert.is_false(textures[1].shown)
 	end)
 
+	it("shows neutral names with a status-colored remainder and a brighter You", function()
+		loadPanel()
+		local objective = { text = "Gnolls slain", have = 5, need = 8 }
+		for _, case in ipairs({
+			{ "missing", "missing", "Missing", { 0.98, 0.73, 0.40 } },
+			{ "needs", "objective", "Gnolls slain 5/8", { 0.57, 0.78, 1.00 } },
+			{ "progress", "objective", "Gnolls slain 5/8", { 0.72, 0.78, 0.85 } },
+			{ "ahead", "ready", "Ready to turn in", { 0.52, 0.87, 0.62 } },
+		}) do
+			local differences = {}
+			for index, player in ipairs({ "You", "Alex" }) do
+				differences[index] = {
+					player = player,
+					kind = case[1],
+					reason = case[2],
+					objective = case[2] == "objective" and objective or nil,
+					informational = case[1] == "progress" or nil,
+				}
+			end
+			for _, ignored in ipairs({ false, true }) do
+				local quest = group(nil, differences)
+				quest.ignored = ignored
+				QuestWithFriends.Panel.show({ quest }, true, true, nil, nil, nil, nil, { ignoredView = ignored })
+				assert.are.equal(YOU_COLOR .. "You:|r " .. case[3], fontStrings[5].text)
+				assert.are.equal(NAME_COLOR .. "Alex:|r " .. case[3], fontStrings[6].text)
+				assert.same(case[4], fontStrings[5].color)
+				assert.same(case[4], fontStrings[6].color)
+			end
+		end
+		QuestWithFriends.Panel.show({}, false, true, nil, nil, {
+			{ player = "You", reason = "oversized" },
+			{ player = "Alex", reason = "stale" },
+		})
+		assert.are.equal(YOU_COLOR .. "You:|r Quest log too large to share · status unknown", fontStrings[4].text)
+		assert.are.equal(NAME_COLOR .. "Alex:|r Quest data stale · /qwf to refresh", fontStrings[5].text)
+		assert.same({ 0.72, 0.78, 0.85 }, fontStrings[4].color)
+		assert.same({ 0.72, 0.78, 0.85 }, fontStrings[5].color)
+	end)
+
+	it("wraps a long row in one string aligned under its name", function()
+		loadPanel()
+		QuestWithFriends.Panel.show({
+			group(nil, {
+				{
+					player = "Alex",
+					kind = "needs",
+					reason = "objective",
+					objective = { text = ("Supplies "):rep(8) .. "recovered", have = 1, need = 8 },
+				},
+				{ player = "You", kind = "needs", reason = "active" },
+			}),
+		}, true, true)
+		local long, following = fontStrings[5], fontStrings[6]
+		assert.is_true(long.wordWrap)
+		assert.are.equal("LEFT", long.justifyH)
+		assert.are.equal(292, long.width)
+		assert.are.equal(41, long.points.TOPLEFT[1])
+		assert.are.equal(41, following.points.TOPLEFT[1])
+		assert.are.equal(30, long:GetStringHeight())
+		assert.are.equal(long.points.TOPLEFT[2] - 33, following.points.TOPLEFT[2])
+		assert.is_nil(fontStrings[7])
+	end)
+
 	it("displays objective counts and separates connection warnings from quests", function()
 		loadPanel()
 		QuestWithFriends.Panel.show({
@@ -1140,10 +1209,10 @@ describe("Quest With Friends panel", function()
 				},
 			}),
 		}, false, true, nil, nil, { { player = "Bob", reason = "unknown" }, { player = "You", reason = "oversized" } })
-		assert.are.equal("Bob: Quest With Friends not detected", fontStrings[4].text)
-		assert.are.equal("You: Quest log too large to share · status unknown", fontStrings[5].text)
+		assert.are.equal("Bob: Quest With Friends not detected", plain(fontStrings[4].text))
+		assert.are.equal("You: Quest log too large to share · status unknown", plain(fontStrings[5].text))
 		assert.are.equal("Errand", fontStrings[6].text)
-		assert.are.equal("Julia: Gnolls slain 5/8", fontStrings[7].text)
+		assert.are.equal("Julia: Gnolls slain 5/8", plain(fontStrings[7].text))
 		assert.are.equal("Party status incomplete", panel.status.text)
 	end)
 
@@ -1165,7 +1234,7 @@ describe("Quest With Friends panel", function()
 					},
 				}),
 			}, true, true)
-			assert.are.equal("You: Linen Cloth " .. case.expected, fontStrings[5].text)
+			assert.are.equal("You: Linen Cloth " .. case.expected, plain(fontStrings[5].text))
 			assert.same({ 0.52, 0.87, 0.62 }, fontStrings[5].color)
 		end
 	end)
@@ -1191,7 +1260,7 @@ describe("Quest With Friends panel", function()
 			})
 		end
 		show()
-		assert.are.equal(fontStrings[5].text, diagnostics[1].text)
+		assert.are.equal(plain(fontStrings[5].text), diagnostics[1].text)
 		assert.are.equal("You: Linen Cloth 10/10 · 2 spare", diagnostics[1].text)
 		assert.are.equal("rendered", diagnostics[1].result)
 		assert.are.equal(42, diagnostics[1].questID)
@@ -1249,7 +1318,7 @@ describe("Quest With Friends panel", function()
 			{ updating = true }
 		)
 		assert.are.equal("Party status incomplete", panel.status.text)
-		assert.are.equal("Bob: Offline · sync resumes when online", fontStrings[4].text)
+		assert.are.equal("Bob: Offline · sync resumes when online", plain(fontStrings[4].text))
 		assert.is_true(panel.updating.shown)
 		for _, screenshot in ipairs({ false, true }) do
 			QuestWithFriends.Panel.show(
@@ -1285,7 +1354,7 @@ describe("Quest With Friends panel", function()
 				{ { player = "Julia", reason = case[1] } }
 			)
 			assert.are.equal("Party status incomplete", panel.status.text)
-			assert.are.equal("Julia: " .. case[2], fontStrings[4].text)
+			assert.are.equal("Julia: " .. case[2], plain(fontStrings[4].text))
 			assert.are.equal("Errand", fontStrings[5].text)
 		end
 	end)
@@ -1342,7 +1411,7 @@ describe("Quest With Friends panel", function()
 		assert.are.equal(51, #buttons)
 		assert.are.equal(25, #textures)
 		assert.are.equal("Errand 25", fontStrings[52].text)
-		assert.are.equal("Julia: Missing", fontStrings[53].text)
+		assert.are.equal("Julia: Missing", plain(fontStrings[53].text))
 		assert.are.equal(360, panel.height)
 		assert.is_true(panel.scroll.ScrollBar.shown)
 		panel.scroll.OnMouseWheel(panel.scroll, -1000)
@@ -1378,7 +1447,7 @@ describe("Quest With Friends panel", function()
 			{ { player = "Bob", reason = "unknown" } }
 		)
 		assert.are.equal("Errand", fontStrings[5].text)
-		assert.are.equal("Julia: Task 25 0/1", fontStrings[30].text)
+		assert.are.equal("Julia: Task 25 0/1", plain(fontStrings[30].text))
 		assert.are.equal("Errand", fontStrings[31].text)
 		assert.are.equal(5, #buttons)
 		assert.are.equal(panel, fontStrings[4]:GetParent())
@@ -1420,13 +1489,13 @@ describe("Quest With Friends panel", function()
 		assert.are.equal(42, shared)
 		assert.is_true(first.collapsed)
 		assert.are.equal("Errand", fontStrings[5].text)
-		assert.are.equal("Julia: Missing", second.text)
+		assert.are.equal("Julia: Missing", plain(second.text))
 		assert.are.equal("Party out of sync", panel.status.text)
 		first.toggleButton.OnClick()
 		assert.is_nil(QuestWithFriendsDB.collapsedQuests[42])
 		assert.are.equal(-math.pi / 2, first.toggleButton.indicator.rotation)
 		assert.is_false(first.toggleButton.summary.shown)
-		assert.are.equal("Julia: Missing", fontStrings[5].text)
+		assert.are.equal("Julia: Missing", plain(fontStrings[5].text))
 	end)
 
 	it("remembers group IDs across reloads, filters, temporary disappearance and progress updates", function()
@@ -1449,7 +1518,7 @@ describe("Quest With Friends panel", function()
 		assert.is_true(row.collapsed)
 		assert.are.equal("1 needs progress", row.toggleButton.summary.text)
 		assert.is_false(fontStrings[5].collapsed)
-		assert.are.equal("Julia: Missing", fontStrings[6].text)
+		assert.are.equal("Julia: Missing", plain(fontStrings[6].text))
 	end)
 
 	it("counts distinct affected players rather than objective rows", function()
@@ -1510,7 +1579,7 @@ describe("Quest With Friends panel", function()
 		assert.are.equal("Errand 25", fontStrings[28].text)
 		local range = panel.scrollRange
 		fontStrings[4].toggleButton.OnClick()
-		assert.are.equal("Julia: Missing", fontStrings[5].text)
+		assert.are.equal("Julia: Missing", plain(fontStrings[5].text))
 		assert.are.equal("Errand 25", fontStrings[29].text)
 		assert.are.equal(range + 18, panel.scrollRange)
 	end)
@@ -1519,7 +1588,7 @@ describe("Quest With Friends panel", function()
 		loadPanel()
 		QuestWithFriendsDB.collapsedQuests[42] = true
 		QuestWithFriends.Panel.show({ group(42) }, false, true, nil, nil, { { player = "Bob", reason = "stale" } })
-		assert.are.equal("Bob: Quest data stale · /qwf to refresh", fontStrings[4].text)
+		assert.are.equal("Bob: Quest data stale · /qwf to refresh", plain(fontStrings[4].text))
 		assert.are.equal("Party status incomplete", panel.status.text)
 		local row = fontStrings[5]
 		row.toggleButton.OnEnter(row.toggleButton)
@@ -1537,7 +1606,7 @@ describe("Quest With Friends panel", function()
 		assert.is_true(QuestWithFriendsDB.collapsedQuests[42])
 		QuestWithFriends.Panel.show({ group(43) }, true, true)
 		assert.is_false(fontStrings[4].collapsed)
-		assert.are.equal("Julia: Missing", row.text)
+		assert.are.equal("Julia: Missing", plain(row.text))
 		assert.is_false(row.toggleButton.shown)
 	end)
 

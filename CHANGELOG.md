@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Show player names in a neutral color, with only the status or objective text in the status color, so you can scan the names to see who needs help. **You** is brighter than other names.
+
 ## 0.1.14
 
 - Fix **Current zone only** showing every quest in open-world spots that have no map, such as the cave outside Blackfathom Deeps. The filter now stays on the last zone that character was in on the same continent, including after a reload or login there.
