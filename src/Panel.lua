@@ -209,12 +209,17 @@ function QWF.Panel.setLocked(locked)
 		end
 	end
 end
+-- Row styles follow WoW's quest iconography: the gold ! (available) and ?
+-- (ready to turn in) keep their original colors; only the stock checkmark
+-- and bullet textures are tinted. Connection notices use a non-quest alert
+-- icon so no quest-giver symbol stands for a non-quest state (#20).
 local styles = {
-	missing = { color = { 0.98, 0.73, 0.40 }, icon = "Interface\\GossipFrame\\AvailableQuestIcon" },
+	missing = { color = { 0.98, 0.73, 0.40 }, icon = "Interface\\GossipFrame\\AvailableQuestIcon", originalColor = true },
 	needs = { color = { 0.57, 0.78, 1.00 }, icon = "Interface\\QuestFrame\\UI-Quest-BulletPoint" },
 	progress = { color = { 0.72, 0.78, 0.85 }, icon = "Interface\\QuestFrame\\UI-Quest-BulletPoint" },
 	ahead = { color = { 0.52, 0.87, 0.62 }, icon = "Interface\\RaidFrame\\ReadyCheck-Ready" },
-	unknown = { color = { 0.72, 0.78, 0.85 }, icon = "Interface\\GossipFrame\\ActiveQuestIcon" },
+	ready = { color = { 0.52, 0.87, 0.62 }, icon = "Interface\\GossipFrame\\ActiveQuestIcon", originalColor = true },
+	notice = { color = { 0.72, 0.78, 0.85 }, icon = "Interface\\Buttons\\UI-Dialog-Icon-Alert", originalColor = true },
 }
 
 local function scopeText()
@@ -534,6 +539,12 @@ end
 local function collapsedSummary(group)
 	local players, count, reason = {}, 0, nil
 	local tracked = {}
+	-- Per-player most-actionable status, used when reasons are mixed so a
+	-- collapsed heading still surfaces ready players ("N ready", #20).
+	-- Completed/objective holders rank below ready; informational rows never
+	-- count. Full mixed-summary wording stays with #18.
+	local rank = { missing = 1, active = 2, objective = 3, ready = 4, completed = 5 }
+	local best = {}
 	for _, difference in ipairs(group.differences) do
 		tracked[difference.player] = true
 		if not difference.informational then
@@ -546,6 +557,13 @@ local function collapsedSummary(group)
 			end
 			if difference.reason ~= reason or difference.kind == "ahead" then
 				reason = false
+			end
+			local playerRank = rank[difference.reason] or 3
+			if difference.kind == "ahead" and difference.reason == "objective" then
+				playerRank = 5
+			end
+			if not best[difference.player] or playerRank < best[difference.player] then
+				best[difference.player] = playerRank
 			end
 		end
 	end
@@ -562,8 +580,50 @@ local function collapsedSummary(group)
 		return count .. " missing", styles.missing.color
 	elseif reason == "active" or reason == "objective" then
 		return count .. " need" .. (count == 1 and "s" or "") .. " progress", styles.needs.color
+	elseif reason == "ready" then
+		return count .. " ready", styles.ready.color
 	end
-	return count .. " affected", { 0.72, 0.78, 0.85 }
+	-- Mixed (or reasonless) differences: lead with the most actionable status
+	-- present, then the next. Ready leads only when nothing more actionable
+	-- is present, so "N ready" survives collapsing (#20).
+	local byRank, kinds = {}, 0
+	for _, playerRank in pairs(best) do
+		if not byRank[playerRank] then
+			kinds = kinds + 1
+		end
+		byRank[playerRank] = (byRank[playerRank] or 0) + 1
+	end
+	local function label(playerRank, n)
+		if playerRank == 1 then
+			return n .. " missing"
+		elseif playerRank == 2 or playerRank == 3 then
+			return n .. " need" .. (n == 1 and "s" or "") .. " progress"
+		elseif playerRank == 4 then
+			return n .. " ready"
+		end
+		return n .. " done"
+	end
+	local orderedRanks = {}
+	for playerRank in pairs(byRank) do
+		orderedRanks[#orderedRanks + 1] = playerRank
+	end
+	table.sort(orderedRanks)
+	local parts = {}
+	for index = 1, math.min(2, #orderedRanks) do
+		local playerRank = orderedRanks[index]
+		parts[#parts + 1] = label(playerRank, byRank[playerRank])
+	end
+	local summary = table.concat(parts, " · ")
+	if kinds > 2 then
+		summary = summary .. " +"
+	end
+	local leadColor = styles.ahead.color
+	if orderedRanks[1] == 1 then
+		leadColor = styles.missing.color
+	elseif orderedRanks[1] == 2 or orderedRanks[1] == 3 then
+		leadColor = styles.needs.color
+	end
+	return summary, leadColor
 end
 
 local function setQuestHeading(row, group, collapsed, y, width)
@@ -745,7 +805,6 @@ local function addRow(text, y, kind, questID, group, collapsed, parent, availabl
 	if style and not row.icon then
 		row.icon = parent:CreateTexture(nil, "OVERLAY")
 		row.icon:SetSize(14, 14)
-		row.icon:SetDesaturated(true)
 	end
 	if style then
 		if row.icon:GetParent() ~= parent then
@@ -754,7 +813,15 @@ local function addRow(text, y, kind, questID, group, collapsed, parent, availabl
 		row.icon:ClearAllPoints()
 		row.icon:SetPoint("TOPLEFT", parent, "TOPLEFT", DETAIL_X - 18, -y + 2)
 		row.icon:SetTexture(style.icon)
-		row.icon:SetVertexColor(unpack(style.color))
+		-- Rows are recycled between icon kinds, so set saturation/tint on
+		-- every row: gold !/? keep WoW's colors, stock textures are tinted.
+		if style.originalColor then
+			row.icon:SetDesaturated(false)
+			row.icon:SetVertexColor(1, 1, 1)
+		else
+			row.icon:SetDesaturated(true)
+			row.icon:SetVertexColor(unpack(style.color))
+		end
 		row.icon:Show()
 	end
 	local x = group and 31 or (style and DETAIL_X or 15)
@@ -1056,7 +1123,8 @@ function QWF.Panel.show(groups, complete, zoneFilter, onToggle, onShare, notices
 			local pinned = headerHeight
 			for _, notice in ipairs(notices or {}) do
 				local text = connectionLabels[notice.reason] or "Quest status unknown · /qwf to refresh"
-				pinned = addRow(notice.player .. ": " .. text, pinned, "unknown", nil, nil, nil, panel, width)
+				-- Non-quest notices use the alert icon, never the turn-in ? (#20).
+				pinned = addRow(notice.player .. ": " .. text, pinned, "notice", nil, nil, nil, panel, width)
 			end
 			if #(notices or {}) > 0 then
 				pinned = pinned + 3
@@ -1073,10 +1141,14 @@ function QWF.Panel.show(groups, complete, zoneFilter, onToggle, onShare, notices
 				y = addRow(group.title, y, "quest", questID, group, collapsed, panel.content, bodyWidth)
 				if not collapsed then
 					for _, difference in ipairs(group.differences) do
+						-- Ready rows keep the "ahead" text color but get WoW's
+						-- gold turn-in ? instead of completed's checkmark (#20).
+						local rowKind = difference.kind == "ahead" and difference.reason == "ready" and "ready"
+							or difference.kind
 						y = addRow(
 							differenceText(difference),
 							y,
-							difference.kind,
+							rowKind,
 							nil,
 							nil,
 							nil,

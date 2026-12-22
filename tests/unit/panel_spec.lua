@@ -1094,30 +1094,65 @@ describe("Quest With Friends panel", function()
 
 	it("uses structured reasons and distinct icons, not text parsing", function()
 		loadPanel()
+		-- iconColor/desaturated: gold ! and ? keep WoW's original colors; the
+		-- checkmark and bullet are tinted stock textures.
 		local cases = {
-			{ "missing", "missing", "Missing", "Interface\\GossipFrame\\AvailableQuestIcon", { 0.98, 0.73, 0.40 } },
+			{
+				"missing",
+				"missing",
+				"Missing",
+				"Interface\\GossipFrame\\AvailableQuestIcon",
+				{ 0.98, 0.73, 0.40 },
+				{ 1, 1, 1 },
+				false,
+			},
 			{
 				"needs",
 				"active",
 				"Still in progress",
 				"Interface\\QuestFrame\\UI-Quest-BulletPoint",
 				{ 0.57, 0.78, 1.00 },
+				{ 0.57, 0.78, 1.00 },
+				true,
 			},
-			{ "ahead", "ready", "Ready to turn in", "Interface\\RaidFrame\\ReadyCheck-Ready", { 0.52, 0.87, 0.62 } },
-			{ "ahead", "completed", "Completed", "Interface\\RaidFrame\\ReadyCheck-Ready", { 0.52, 0.87, 0.62 } },
+			{
+				"ahead",
+				"ready",
+				"Ready to turn in",
+				"Interface\\GossipFrame\\ActiveQuestIcon",
+				{ 0.52, 0.87, 0.62 },
+				{ 1, 1, 1 },
+				false,
+			},
+			{
+				"ahead",
+				"completed",
+				"Completed",
+				"Interface\\RaidFrame\\ReadyCheck-Ready",
+				{ 0.52, 0.87, 0.62 },
+				{ 0.52, 0.87, 0.62 },
+				true,
+			},
+			{
+				"ahead",
+				"objective",
+				"Linen Cloth 10/10 · 2 spare",
+				"Interface\\RaidFrame\\ReadyCheck-Ready",
+				{ 0.52, 0.87, 0.62 },
+				{ 0.52, 0.87, 0.62 },
+				true,
+				objective = { text = "Linen Cloth", have = 10, need = 10, spare = 2 },
+			},
 		}
 		for _, case in ipairs(cases) do
-			QuestWithFriends.Panel.show(
-				{ group(nil, { { player = "You", kind = case[1], reason = case[2] } }) },
-				true,
-				true
-			)
+			local difference = { player = "You", kind = case[1], reason = case[2], objective = case.objective }
+			QuestWithFriends.Panel.show({ group(nil, { difference }) }, true, true)
 			local row = fontStrings[5]
 			assert.are.equal("You: " .. case[3], row.text)
 			assert.same(case[5], row.color)
-			assert.same(case[5], row.icon.color)
+			assert.same(case[6], row.icon.color)
 			assert.are.equal(case[4], row.icon.texture)
-			assert.is_true(row.icon.desaturated)
+			assert.are.equal(case[7], row.icon.desaturated)
 			assert.is_true(row.icon.shown)
 			assert.are.equal(row.points.TOPLEFT[2] + 2, row.icon.points.TOPLEFT[4])
 			assert.are.equal(292, row.width)
@@ -1126,6 +1161,63 @@ describe("Quest With Friends panel", function()
 		assert.same({ 0.94, 0.95, 0.97 }, fontStrings[4].color)
 		QuestWithFriends.Panel.show({}, true, true)
 		assert.is_false(textures[1].shown)
+	end)
+
+	it("shows connection notices with a non-quest icon, not the turn-in ?", function()
+		loadPanel()
+		QuestWithFriends.Panel.show({}, false, true, nil, nil, {
+			{ player = "Bob", reason = "unknown" },
+			{ player = "You", reason = "oversized" },
+		})
+		for _, index in ipairs({ 4, 5 }) do
+			local row = fontStrings[index]
+			assert.are.equal("Interface\\Buttons\\UI-Dialog-Icon-Alert", row.icon.texture)
+			assert.is_false(row.icon.desaturated)
+			assert.same({ 1, 1, 1 }, row.icon.color)
+			assert.is_true(row.icon.shown)
+		end
+	end)
+
+	it("summarizes collapsed ready players as N ready, including mixed groups", function()
+		loadPanel()
+		QuestWithFriendsDB.collapsedQuests[42] = true
+		local function summaryFor(differences, shareLevelLimited)
+			local data = group(42, differences)
+			data.shareLevelLimited = shareLevelLimited
+			QuestWithFriends.Panel.show({ data }, true, true)
+			return fontStrings[4].toggleButton.summary.text
+		end
+		-- All ready: the readiness signal survives collapsing (#20).
+		assert.are.equal(
+			"2 ready",
+			summaryFor({
+				{ player = "You", kind = "ahead", reason = "ready" },
+				{ player = "Julia", kind = "ahead", reason = "ready" },
+			})
+		)
+		assert.are.equal("1 ready", summaryFor({ { player = "You", kind = "ahead", reason = "ready" } }))
+		-- Mixed: most actionable kind first, then the remainder (#18 pairing,
+		-- without the full #18 rework).
+		assert.are.equal(
+			"1 needs progress · 1 ready",
+			summaryFor({
+				{ player = "You", kind = "needs", reason = "active" },
+				{ player = "Julia", kind = "ahead", reason = "ready" },
+			})
+		)
+		-- A player counted once, under their most actionable status.
+		assert.are.equal(
+			"1 ready",
+			summaryFor({
+				{ player = "You", kind = "ahead", reason = "objective", objective = { text = "X", have = 10, need = 10 } },
+				{ player = "You", kind = "ahead", reason = "ready" },
+			})
+		)
+		-- Below-listed-level and tracking special cases stay ahead of readiness.
+		assert.are.equal(
+			"1 below listed level",
+			summaryFor({ { player = "You", kind = "missing", reason = "missing" } }, true)
+		)
 	end)
 
 	it("displays objective counts and separates connection warnings from quests", function()
@@ -1473,7 +1565,9 @@ describe("Quest With Friends panel", function()
 				{ player = "Julia", kind = "ahead", reason = "ready" },
 			}),
 		}, true, true)
-		assert.are.equal("2 affected", row.toggleButton.summary.text)
+		-- Mixed reasons summarize most-actionable first instead of "N affected"
+		-- (#20 readiness signal; full #18 summary rework remains open there).
+		assert.are.equal("1 needs progress · 1 ready", row.toggleButton.summary.text)
 	end)
 
 	it("does not count finished item holders as needing progress in collapsed summaries", function()
@@ -1495,7 +1589,9 @@ describe("Quest With Friends panel", function()
 				},
 			}),
 		}, true, true)
-		assert.are.equal("2 affected", fontStrings[4].toggleButton.summary.text)
+		-- The finished holder is not "needs progress"; the mixed summary leads
+		-- with the player who still needs progress (#20/#18).
+		assert.are.equal("1 needs progress · 1 done", fontStrings[4].toggleButton.summary.text)
 	end)
 
 	it("uses one row per collapsed quest and expands the scroll range with its details", function()

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Use WoW's quest iconography for panel rows: missing quests show the gold **!** and players ready to turn in show the gold **?**, both in their original colors, while completed players keep the checkmark. Connection notices use a non-quest alert icon instead of the turn-in **?**. Collapsed headings whose players are all ready now say **N ready**, and mixed summaries lead with the most actionable status instead of **N affected**.
+
 ## 0.1.14
 
 - Fix **Current zone only** showing every quest in open-world spots that have no map, such as the cave outside Blackfathom Deeps. The filter now stays on the last zone that character was in on the same continent, including after a reload or login there.

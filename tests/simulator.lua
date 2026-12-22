@@ -565,7 +565,9 @@ if QuestWithFriends.isDevelopment then
 				end
 			end
 			assertContains(summaries, "2 missing")
-			assertContains(summaries, "3 affected")
+			-- Mixed statuses lead with the most actionable kind (#20/#18);
+			-- the ready player no longer hides behind "N affected".
+			assertContains(summaries, "2 need progress · 1 ready")
 			chooseScreenshotScenario("Party in sync")
 			assertEquals("Party in sync", panel.status:GetText())
 			chooseFilter("Current zone only")
