@@ -2,7 +2,9 @@
 
 Generate reproducible quest metadata from **local ATT and QuestieDB checkouts** using `generate_quest_equivalences.py`. The pipeline inventories source records, finds review candidates, validates approved groups and emits Lua tables.
 
-Requires Python 3.10+. QuestieDB export also uses Lua 5.1 or LuaJIT.
+Developed and tested with Python 3.13. QuestieDB export also uses Lua 5.1 or LuaJIT.
+
+`nix develop`, or direnv with nix-direnv, provides Python, Lua 5.1, busted, and the formatters and linters. The simulator still needs Docker, and the sync benchmarks need LuaJIT.
 
 For tag-driven PTR alphas, live-client betas and stable releases, see [Publishing releases](RELEASING.md).
 

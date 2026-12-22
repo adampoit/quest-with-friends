@@ -20,3 +20,7 @@ Thumbs.db
 *.userprefs
 _ReSharper*
 # END DO NOT EDIT
+
+.direnv
+result
+result-*
