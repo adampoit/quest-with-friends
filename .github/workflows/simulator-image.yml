@@ -47,7 +47,9 @@ jobs:
         env:
           TARGET: ${{ matrix.target }}
         run: |
-          options=(--tag "$IMAGE")
+          # GHCR links the package to this repository. The test image would otherwise
+          # inherit upstream's label, and GHCR denies the push.
+          options=(--tag "$IMAGE" --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY")
           if [[ "$TARGET" == preview ]]; then
             options=(--preview "${options[@]}")
           fi
