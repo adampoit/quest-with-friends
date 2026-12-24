@@ -20,5 +20,8 @@
       "matchPackageNames": ["ghcr.io/osso/wow-ui-sim"],
       "allowedVersions": "!/^12\\.0(\\.|$)/"
     }
-  ]
+  ],
+  "nix": {
+    "enabled": true
+  }
 }
