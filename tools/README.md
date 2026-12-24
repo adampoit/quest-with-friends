@@ -250,6 +250,8 @@ done
 
 The first build compiles Rust for 10–15 minutes and needs several GiB of disk and memory. `--preview` builds the heavier `wow-ui-sim:0.1.42-preview` renderer used by `tools/capture_preview.sh`; see [SCREENSHOTS.md](simulator/SCREENSHOTS.md).
 
+To skip the build, add `--published` to pull the image CI built from the same `tools/simulator` files. `.github/workflows/simulator-image.yml` publishes both images to GHCR when those files change on `main`. Unmerged or uncommitted simulator changes still need a local build.
+
 Local patches, all revalidated on every upgrade:
 
 - `moving-geometry.patch` (both images): v0.1.42 re-anchors `StartMoving` frames to a reserved screen root that rect queries treat as missing, so `GetLeft`/`GetTop` return nil after dragging.
