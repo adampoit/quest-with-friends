@@ -1101,7 +1101,14 @@ describe("Quest With Friends panel", function()
 	it("uses structured reasons and distinct icons, not text parsing", function()
 		loadPanel()
 		local cases = {
-			{ "missing", "missing", "Missing", "Interface\\GossipFrame\\AvailableQuestIcon", { 0.98, 0.73, 0.40 } },
+			{
+				"missing",
+				"missing",
+				"Missing",
+				"Interface\\GossipFrame\\AvailableQuestIcon",
+				{ 0.98, 0.73, 0.40 },
+				true,
+			},
 			{
 				"needs",
 				"active",
@@ -1109,7 +1116,14 @@ describe("Quest With Friends panel", function()
 				"Interface\\QuestFrame\\UI-Quest-BulletPoint",
 				{ 0.57, 0.78, 1.00 },
 			},
-			{ "ahead", "ready", "Ready to turn in", "Interface\\RaidFrame\\ReadyCheck-Ready", { 0.52, 0.87, 0.62 } },
+			{
+				"ahead",
+				"ready",
+				"Ready to turn in",
+				"Interface\\GossipFrame\\ActiveQuestIcon",
+				{ 0.52, 0.87, 0.62 },
+				true,
+			},
 			{ "ahead", "completed", "Completed", "Interface\\RaidFrame\\ReadyCheck-Ready", { 0.52, 0.87, 0.62 } },
 		}
 		for _, case in ipairs(cases) do
@@ -1121,9 +1135,9 @@ describe("Quest With Friends panel", function()
 			local row = fontStrings[5]
 			assert.are.equal("You: " .. case[3], plain(row.text))
 			assert.same(case[5], row.color)
-			assert.same(case[5], row.icon.color)
+			assert.same(case[6] and { 1, 1, 1 } or case[5], row.icon.color)
 			assert.are.equal(case[4], row.icon.texture)
-			assert.is_true(row.icon.desaturated)
+			assert.are.equal(not case[6], row.icon.desaturated)
 			assert.is_true(row.icon.shown)
 			assert.are.equal(row.points.TOPLEFT[2] + 2, row.icon.points.TOPLEFT[4])
 			assert.are.equal(292, row.width)
@@ -1211,6 +1225,9 @@ describe("Quest With Friends panel", function()
 		}, false, true, nil, nil, { { player = "Bob", reason = "unknown" }, { player = "You", reason = "oversized" } })
 		assert.are.equal("Bob: Quest With Friends not detected", plain(fontStrings[4].text))
 		assert.are.equal("You: Quest log too large to share · status unknown", plain(fontStrings[5].text))
+		for index = 4, 5 do
+			assert.are.equal("Interface\\FriendsFrame\\InformationIcon", fontStrings[index].icon.texture)
+		end
 		assert.are.equal("Errand", fontStrings[6].text)
 		assert.are.equal("Julia: Gnolls slain 5/8", plain(fontStrings[7].text))
 		assert.are.equal("Party status incomplete", panel.status.text)
@@ -1543,6 +1560,35 @@ describe("Quest With Friends panel", function()
 			}),
 		}, true, true)
 		assert.are.equal("2 affected", row.toggleButton.summary.text)
+	end)
+
+	it("keeps readiness visible in collapsed headings only when every affected player is ready", function()
+		loadPanel()
+		QuestWithFriendsDB.collapsedQuests[42] = true
+		local function ready(player)
+			return { player = player, kind = "ahead", reason = "ready" }
+		end
+		local function objective(player, kind, informational)
+			return {
+				player = player,
+				kind = kind,
+				reason = "objective",
+				informational = informational,
+				objective = { text = "Linen Cloth", have = 10, need = 10, spare = 2 },
+			}
+		end
+		for _, case in ipairs({
+			{ "1 ready", { ready("You") } },
+			{ "2 ready", { ready("You"), ready("Julia") } },
+			{ "1 ready", { objective("You", "ahead"), ready("You") } },
+			{ "1 ready", { ready("You"), objective("Julia", "progress", true) } },
+			{ "2 affected", { ready("You"), objective("Julia", "ahead") } },
+			{ "2 affected", { ready("You"), { player = "Julia", kind = "ahead", reason = "completed" } } },
+			{ "2 affected", { ready("You"), { player = "Julia", kind = "missing", reason = "missing" } } },
+		}) do
+			QuestWithFriends.Panel.show({ group(42, case[2]) }, true, true)
+			assert.are.equal(case[1], fontStrings[4].toggleButton.summary.text)
+		end
 	end)
 
 	it("does not count finished item holders as needing progress in collapsed summaries", function()

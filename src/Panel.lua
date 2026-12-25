@@ -209,12 +209,22 @@ function QWF.Panel.setLocked(locked)
 		end
 	end
 end
+-- Quest-giver symbols are reserved for the quest states they mean in WoW, in their native gold.
 local styles = {
-	missing = { color = { 0.98, 0.73, 0.40 }, icon = "Interface\\GossipFrame\\AvailableQuestIcon" },
+	missing = {
+		color = { 0.98, 0.73, 0.40 },
+		icon = "Interface\\GossipFrame\\AvailableQuestIcon",
+		nativeIconColor = true,
+	},
+	ready = {
+		color = { 0.52, 0.87, 0.62 },
+		icon = "Interface\\GossipFrame\\ActiveQuestIcon",
+		nativeIconColor = true,
+	},
 	needs = { color = { 0.57, 0.78, 1.00 }, icon = "Interface\\QuestFrame\\UI-Quest-BulletPoint" },
 	progress = { color = { 0.72, 0.78, 0.85 }, icon = "Interface\\QuestFrame\\UI-Quest-BulletPoint" },
 	ahead = { color = { 0.52, 0.87, 0.62 }, icon = "Interface\\RaidFrame\\ReadyCheck-Ready" },
-	unknown = { color = { 0.72, 0.78, 0.85 }, icon = "Interface\\GossipFrame\\ActiveQuestIcon" },
+	notice = { color = { 0.72, 0.78, 0.85 }, icon = "Interface\\FriendsFrame\\InformationIcon" },
 }
 
 -- Warm gray stays distinct from the cool gray of muted rows and leaves pure white for You.
@@ -540,6 +550,22 @@ local function hideTooltip(self)
 	end
 end
 
+local function allPlayersReady(differences)
+	local ready = {}
+	for _, difference in ipairs(differences) do
+		if not difference.informational and difference.reason == "ready" then
+			ready[difference.player] = true
+		end
+	end
+	for _, difference in ipairs(differences) do
+		-- Ready players can also have spare-item rows, so check players rather than rows.
+		if not difference.informational and not ready[difference.player] then
+			return false
+		end
+	end
+	return next(ready) ~= nil
+end
+
 local function collapsedSummary(group)
 	local players, count, reason = {}, 0, nil
 	local tracked = {}
@@ -571,6 +597,8 @@ local function collapsedSummary(group)
 		return count .. " missing", styles.missing.color
 	elseif reason == "active" or reason == "objective" then
 		return count .. " need" .. (count == 1 and "s" or "") .. " progress", styles.needs.color
+	elseif allPlayersReady(group.differences) then
+		return count .. " ready", styles.ready.color
 	end
 	return count .. " affected", { 0.72, 0.78, 0.85 }
 end
@@ -754,7 +782,6 @@ local function addRow(text, y, kind, questID, group, collapsed, parent, availabl
 	if style and not row.icon then
 		row.icon = parent:CreateTexture(nil, "OVERLAY")
 		row.icon:SetSize(14, 14)
-		row.icon:SetDesaturated(true)
 	end
 	if style then
 		if row.icon:GetParent() ~= parent then
@@ -763,7 +790,12 @@ local function addRow(text, y, kind, questID, group, collapsed, parent, availabl
 		row.icon:ClearAllPoints()
 		row.icon:SetPoint("TOPLEFT", parent, "TOPLEFT", DETAIL_X - 18, -y + 2)
 		row.icon:SetTexture(style.icon)
-		row.icon:SetVertexColor(unpack(style.color))
+		row.icon:SetDesaturated(not style.nativeIconColor)
+		if style.nativeIconColor then
+			row.icon:SetVertexColor(1, 1, 1)
+		else
+			row.icon:SetVertexColor(unpack(style.color))
+		end
 		row.icon:Show()
 	end
 	local x = group and 31 or (style and DETAIL_X or 15)
@@ -1065,7 +1097,7 @@ function QWF.Panel.show(groups, complete, zoneFilter, onToggle, onShare, notices
 			local pinned = headerHeight
 			for _, notice in ipairs(notices or {}) do
 				local text = connectionLabels[notice.reason] or "Quest status unknown · /qwf to refresh"
-				pinned = addRow(playerRowText(notice.player, text), pinned, "unknown", nil, nil, nil, panel, width)
+				pinned = addRow(playerRowText(notice.player, text), pinned, "notice", nil, nil, nil, panel, width)
 			end
 			if #(notices or {}) > 0 then
 				pinned = pinned + 3
@@ -1085,7 +1117,7 @@ function QWF.Panel.show(groups, complete, zoneFilter, onToggle, onShare, notices
 						y = addRow(
 							playerRowText(difference.player, differenceStatus(difference)),
 							y,
-							difference.kind,
+							difference.reason == "ready" and "ready" or difference.kind,
 							nil,
 							nil,
 							nil,

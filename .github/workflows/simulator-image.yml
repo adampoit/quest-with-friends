@@ -1,0 +1,76 @@
+name: Simulator images
+
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - tools/simulator/**
+      - tools/build_simulator_image.sh
+      - .github/workflows/simulator-image.yml
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: simulator-image-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  image:
+    name: ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [test, preview]
+    env:
+      PUBLISH: ${{ github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # build_simulator_image.sh --published derives the same name.
+      - name: Name the image after its source files
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          tree="$(git rev-parse HEAD:tools/simulator)"
+          echo "IMAGE=ghcr.io/adampoit/quest-with-friends/wow-ui-sim:$TARGET-$tree" >> "$GITHUB_ENV"
+      - name: Build
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          # GHCR links the package to this repository. The test image would otherwise
+          # inherit upstream's label, and GHCR denies the push.
+          options=(--tag "$IMAGE" --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY")
+          if [[ "$TARGET" == preview ]]; then
+            options=(--preview "${options[@]}")
+          fi
+          bash tools/build_simulator_image.sh "${options[@]}"
+      - name: Run the integration tests
+        if: matrix.target == 'test'
+        run: |
+          for addon in QuestWithFriends QuestWithFriendsDev; do
+            docker run --rm -e WOW_SIM_LOAD_OUT_OF_DATE_ADDONS=1 \
+              -v "$GITHUB_WORKSPACE:/app/Interface/AddOns/$addon:ro" \
+              "$IMAGE" run-tests "$addon"
+          done
+      - name: Capture a preview
+        if: matrix.target == 'preview'
+        run: bash tools/capture_preview.sh
+      - name: Publish
+        if: env.PUBLISH == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io' EXIT
+          docker push "$IMAGE"
+          echo "Published $IMAGE" >> "$GITHUB_STEP_SUMMARY"
