@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Match WoW's quest symbols in the panel: a gold **!** marks missing quests and a gold **?** marks quests ready to turn in, so they stand apart from completed ones. Connection notices now use an information icon, and collapsed headings say **N ready** when every affected player is ready.
+
 ## 0.1.14
 
 - Fix **Current zone only** showing every quest in open-world spots that have no map, such as the cave outside Blackfathom Deeps. The filter now stays on the last zone that character was in on the same continent, including after a reload or login there.
