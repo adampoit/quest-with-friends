@@ -227,6 +227,15 @@ local styles = {
 	notice = { color = { 0.72, 0.78, 0.85 }, icon = "Interface\\FriendsFrame\\InformationIcon" },
 }
 
+-- Warm gray stays distinct from the cool gray of muted rows and leaves pure white for You.
+local NAME_COLOR = "ffccc4b8"
+local YOU_COLOR = "ffffffff"
+
+-- |r falls back to the row's own text color, which carries the status.
+local function playerRowText(player, status)
+	return "|c" .. (player == "You" and YOU_COLOR or NAME_COLOR) .. player .. ":|r " .. status
+end
+
 local function scopeText()
 	local categories = "Standard quests"
 	if questFilters.professions and questFilters.classes then
@@ -850,7 +859,7 @@ local labels = {
 	completed = "Completed",
 }
 
-local function differenceText(difference)
+local function differenceStatus(difference)
 	local objective = difference.objective
 	local text = labels[difference.reason] or "Status unknown"
 	if difference.shareMinimumLevel then
@@ -862,7 +871,7 @@ local function differenceText(difference)
 			text = text .. " · " .. objective.spare .. " spare"
 		end
 	end
-	return difference.player .. ": " .. text
+	return text
 end
 
 function QWF.Panel.show(groups, complete, zoneFilter, onToggle, onShare, notices, filters, presentation)
@@ -1088,7 +1097,7 @@ function QWF.Panel.show(groups, complete, zoneFilter, onToggle, onShare, notices
 			local pinned = headerHeight
 			for _, notice in ipairs(notices or {}) do
 				local text = connectionLabels[notice.reason] or "Quest status unknown · /qwf to refresh"
-				pinned = addRow(notice.player .. ": " .. text, pinned, "notice", nil, nil, nil, panel, width)
+				pinned = addRow(playerRowText(notice.player, text), pinned, "notice", nil, nil, nil, panel, width)
 			end
 			if #(notices or {}) > 0 then
 				pinned = pinned + 3
@@ -1106,7 +1115,7 @@ function QWF.Panel.show(groups, complete, zoneFilter, onToggle, onShare, notices
 				if not collapsed then
 					for _, difference in ipairs(group.differences) do
 						y = addRow(
-							differenceText(difference),
+							playerRowText(difference.player, differenceStatus(difference)),
 							y,
 							difference.reason == "ready" and "ready" or difference.kind,
 							nil,
@@ -1190,7 +1199,7 @@ function QWF.Panel.show(groups, complete, zoneFilter, onToggle, onShare, notices
 							player = difference.player,
 							kind = difference.kind,
 							reason = difference.reason,
-							text = differenceText(difference),
+							text = difference.player .. ": " .. differenceStatus(difference),
 							have = objective.have,
 							need = objective.need,
 							spare = objective.spare,

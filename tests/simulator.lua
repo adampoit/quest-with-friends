@@ -102,7 +102,8 @@ local function panelTexts()
 		return a:GetTop() > b:GetTop()
 	end)
 	for _, region in ipairs(regions) do
-		texts[#texts + 1] = region:GetText()
+		local text = region:GetText()
+		texts[#texts + 1] = text and text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "") or nil
 	end
 	return texts
 end
