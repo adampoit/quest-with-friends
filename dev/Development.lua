@@ -283,6 +283,11 @@ function QWF.Development.new(setPreviewMode, isScreenshot, getDiagnostics)
 					"Compact affected-player summaries with all sample headings collapsed.",
 				},
 				{ "synced", "Party in sync", "A caught-up party with no quest differences." },
+				{
+					"notices",
+					"Connection notices",
+					"One informational, one attention and one action-needed notice above the quest differences.",
+				},
 			}) do
 				local scenario, name, tooltip = unpack(option)
 				local initializer = CreateSettingsButtonInitializer(name, "Show scenario", function()

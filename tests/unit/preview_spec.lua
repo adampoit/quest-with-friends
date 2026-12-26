@@ -91,6 +91,24 @@ describe("Quest With Friends sample data", function()
 		assert.is_false(QuestWithFriends.Core.hasDifferences(groups))
 	end)
 
+	it("adds one notice per severity to the notices scenario without changing its differences", function()
+		local expected = {
+			{ player = "You", reason = "oversized" },
+			{ player = "Alex", reason = "refreshing" },
+			{ player = "Sam", reason = "stale" },
+		}
+		local differences = Preview.compare(true, false, false, "differences")
+		for _ = 1, 2 do
+			local groups, complete, notices = Preview.compare(true, false, false, "notices")
+			assert.same(differences, groups)
+			assert.is_false(complete)
+			assert.same(expected, notices)
+		end
+		local _, complete, notices = Preview.compare(true, false, false, "differences")
+		assert.is_true(complete)
+		assert.same({}, notices)
+	end)
+
 	it("compares a truly synchronized sample party under every filter combination", function()
 		for _, zone in ipairs({ false, true }) do
 			for _, professions in ipairs({ false, true }) do

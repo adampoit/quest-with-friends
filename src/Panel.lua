@@ -224,7 +224,10 @@ local styles = {
 	needs = { color = { 0.57, 0.78, 1.00 }, icon = "Interface\\QuestFrame\\UI-Quest-BulletPoint" },
 	progress = { color = { 0.72, 0.78, 0.85 }, icon = "Interface\\QuestFrame\\UI-Quest-BulletPoint" },
 	ahead = { color = { 0.52, 0.87, 0.62 }, icon = "Interface\\RaidFrame\\ReadyCheck-Ready" },
-	notice = { color = { 0.72, 0.78, 0.85 }, icon = "Interface\\FriendsFrame\\InformationIcon" },
+	noticeInfo = { color = { 0.72, 0.78, 0.85 }, icon = "Interface\\FriendsFrame\\InformationIcon" },
+	noticeAttention = { color = { 0.94, 0.95, 0.97 }, icon = "Interface\\DialogFrame\\UI-Dialog-Icon-AlertNew" },
+	-- Soft red, because an amber warning would read as a Missing row.
+	noticeAction = { color = { 1.00, 0.52, 0.45 }, icon = "Interface\\DialogFrame\\UI-Dialog-Icon-AlertNew" },
 }
 
 -- Warm gray stays distinct from the cool gray of muted rows and leaves pure white for You.
@@ -841,16 +844,90 @@ function QWF.Panel.hide()
 	end
 end
 
-local connectionLabels = {
-	offline = "Offline · sync resumes when online",
-	unknown = "Quest With Friends not detected",
-	native = "Limited Blizzard quest data · install QWF for full comparison",
-	waiting = "Waiting for quest snapshot · /qwf to refresh",
-	refreshing = "Refreshing · showing last snapshot",
-	stale = "Quest data stale · /qwf to refresh",
-	oversized = "Quest log too large to share · status unknown",
-	incompatible = "Incompatible addon protocol · update addon",
+local connectionNotices = {
+	waiting = {
+		style = "noticeInfo",
+		label = "Waiting for quest snapshot · /qwf to refresh",
+		title = "Waiting for quest snapshot",
+		help = "This player's quests have not arrived yet. They usually arrive on their own; type /qwf to request them again.",
+	},
+	refreshing = {
+		style = "noticeInfo",
+		label = "Refreshing · showing last snapshot",
+		title = "Refreshing quest data",
+		help = "The last complete snapshot stays visible while new data arrives. No action needed.",
+	},
+	native = {
+		style = "noticeInfo",
+		label = "Limited Blizzard quest data · install QWF for full comparison",
+		title = "Limited quest data",
+		help = "Only Blizzard's limited quest data is available for this player. "
+			.. "They need Quest With Friends installed and enabled for a full comparison.",
+	},
+	offline = {
+		style = "noticeInfo",
+		label = "Offline · sync resumes when online",
+		title = "Player offline",
+		help = "Sync resumes automatically when this player reconnects. No action needed.",
+	},
+	stale = {
+		style = "noticeAttention",
+		label = "Quest data stale · /qwf to refresh",
+		title = "Quest data may be out of date",
+		help = "No recent update has arrived from this player, so the last snapshot is shown. Type /qwf to refresh.",
+	},
+	unknown = {
+		style = "noticeAttention",
+		label = "Quest With Friends not detected",
+		title = "Addon not detected",
+		help = "This player's quests are unknown. They need Quest With Friends installed and enabled to compare quests.",
+	},
+	incompatible = {
+		style = "noticeAction",
+		label = "Incompatible addon protocol · update addon",
+		title = "Incompatible addon version",
+		help = "You and this player have versions of Quest With Friends that cannot sync. "
+			.. "Update the addon on both sides to compare quests.",
+	},
+	oversized = {
+		style = "noticeAction",
+		label = "Quest log too large to share · status unknown",
+		title = "Quest log too large",
+		help = "This player's quest log is too large to share. They need to abandon some quests until it fits.",
+		selfHelp = "Your quest log is too large to share with the party. Abandon some quests until it fits.",
+	},
 }
+local unknownNotice = {
+	style = "noticeAttention",
+	label = "Quest status unknown · /qwf to refresh",
+	title = "Quest status unknown",
+	help = "This player's quest status could not be determined. Type /qwf to refresh.",
+}
+
+local function setNoticeTooltip(row, notice, player, y, height)
+	if not row.noticeHover then
+		local hover = CreateFrame("Frame", nil, panel)
+		row.noticeHover = hover
+		hover:SetScript("OnEnter", function(self)
+			GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+			GameTooltip:SetText(self.title)
+			GameTooltip:AddLine(self.help, 1, 1, 1, true)
+			GameTooltip:Show()
+		end)
+		hover:SetScript("OnLeave", hideTooltip)
+		hover:SetScript("OnHide", hideTooltip)
+		-- Hover only: clicks keep passing through the panel to the game world.
+		hover:EnableMouse(true)
+		hover:SetMouseClickEnabled(false)
+	end
+	local hover = row.noticeHover
+	hover.title = notice.title
+	hover.help = player == "You" and notice.selfHelp or notice.help
+	hover:ClearAllPoints()
+	hover:SetPoint("TOPLEFT", panel, "TOPLEFT", DETAIL_X - 18, -y)
+	hover:SetSize(row:GetWidth() + 18, height)
+	hover:Show()
+end
 
 local labels = {
 	missing = "Missing",
@@ -1092,12 +1169,17 @@ function QWF.Panel.show(groups, complete, zoneFilter, onToggle, onShare, notices
 				if row.shareButton then
 					row.shareButton:Hide()
 				end
+				if row.noticeHover then
+					row.noticeHover:Hide()
+				end
 			end
 			activeRows = 0
 			local pinned = headerHeight
 			for _, notice in ipairs(notices or {}) do
-				local text = connectionLabels[notice.reason] or "Quest status unknown · /qwf to refresh"
-				pinned = addRow(playerRowText(notice.player, text), pinned, "notice", nil, nil, nil, panel, width)
+				local top, details = pinned, connectionNotices[notice.reason] or unknownNotice
+				local text = playerRowText(notice.player, details.label)
+				pinned = addRow(text, top, details.style, nil, nil, nil, panel, width)
+				setNoticeTooltip(rows[activeRows], details, notice.player, top, pinned - top)
 			end
 			if #(notices or {}) > 0 then
 				pinned = pinned + 3

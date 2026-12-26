@@ -4,6 +4,7 @@
 
 - Show player names in a neutral color, with only the status or objective text in the status color, so you can scan the names to see who needs help. **You** is brighter than other names.
 - Match WoW's quest symbols in the panel: a gold **!** marks missing quests and a gold **?** marks quests ready to turn in, so they stand apart from completed ones. Connection notices now use an information icon, and collapsed headings say **N ready** when every affected player is ready.
+- Show how serious each connection notice is: routine ones stay muted, stale data and a missing addon get a warning icon, and an incompatible addon or oversized quest log turns red. Hover a notice to see what it means and how to fix it.
 
 ## 0.1.14
 

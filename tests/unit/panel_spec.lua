@@ -118,6 +118,9 @@ describe("Quest With Friends panel", function()
 		function w:EnableMouse(value)
 			self.mouseEnabled = value
 		end
+		function w:SetMouseClickEnabled(value)
+			self.mouseClickEnabled = value
+		end
 		function w:RegisterForDrag(...) end
 		function w:RegisterForClicks(...)
 			self.clicks = { ... }
@@ -1183,8 +1186,8 @@ describe("Quest With Friends panel", function()
 		})
 		assert.are.equal(YOU_COLOR .. "You:|r Quest log too large to share · status unknown", fontStrings[4].text)
 		assert.are.equal(NAME_COLOR .. "Alex:|r Quest data stale · /qwf to refresh", fontStrings[5].text)
-		assert.same({ 0.72, 0.78, 0.85 }, fontStrings[4].color)
-		assert.same({ 0.72, 0.78, 0.85 }, fontStrings[5].color)
+		assert.same({ 1.00, 0.52, 0.45 }, fontStrings[4].color)
+		assert.same({ 0.94, 0.95, 0.97 }, fontStrings[5].color)
 	end)
 
 	it("wraps a long row in one string aligned under its name", function()
@@ -1226,7 +1229,7 @@ describe("Quest With Friends panel", function()
 		assert.are.equal("Bob: Quest With Friends not detected", plain(fontStrings[4].text))
 		assert.are.equal("You: Quest log too large to share · status unknown", plain(fontStrings[5].text))
 		for index = 4, 5 do
-			assert.are.equal("Interface\\FriendsFrame\\InformationIcon", fontStrings[index].icon.texture)
+			assert.are.equal("Interface\\DialogFrame\\UI-Dialog-Icon-AlertNew", fontStrings[index].icon.texture)
 		end
 		assert.are.equal("Errand", fontStrings[6].text)
 		assert.are.equal("Julia: Gnolls slain 5/8", plain(fontStrings[7].text))
@@ -1354,26 +1357,95 @@ describe("Quest With Friends panel", function()
 
 	it("distinguishes offline members and sync health without claiming the party is in sync", function()
 		loadPanel()
+		local info = { { 0.72, 0.78, 0.85 }, "Interface\\FriendsFrame\\InformationIcon" }
+		local attention = { { 0.94, 0.95, 0.97 }, "Interface\\DialogFrame\\UI-Dialog-Icon-AlertNew" }
+		local action = { { 1.00, 0.52, 0.45 }, "Interface\\DialogFrame\\UI-Dialog-Icon-AlertNew" }
 		local cases = {
-			{ "offline", "Offline · sync resumes when online" },
-			{ "waiting", "Waiting for quest snapshot · /qwf to refresh" },
-			{ "refreshing", "Refreshing · showing last snapshot" },
-			{ "stale", "Quest data stale · /qwf to refresh" },
-			{ "incompatible", "Incompatible addon protocol · update addon" },
+			{ "waiting", info, "Waiting for quest snapshot · /qwf to refresh", "Waiting for quest snapshot", "/qwf" },
+			{
+				"refreshing",
+				info,
+				"Refreshing · showing last snapshot",
+				"Refreshing quest data",
+				"last complete snapshot",
+			},
+			{
+				"native",
+				info,
+				"Limited Blizzard quest data · install QWF for full comparison",
+				"Limited quest data",
+				"installed and enabled",
+			},
+			{ "offline", info, "Offline · sync resumes when online", "Player offline", "resumes automatically" },
+			{ "stale", attention, "Quest data stale · /qwf to refresh", "Quest data may be out of date", "/qwf" },
+			{ "unknown", attention, "Quest With Friends not detected", "Addon not detected", "installed and enabled" },
+			{
+				"incompatible",
+				action,
+				"Incompatible addon protocol · update addon",
+				"Incompatible addon version",
+				"Update the addon",
+			},
+			{
+				"oversized",
+				action,
+				"Quest log too large to share · status unknown",
+				"Quest log too large",
+				"They need to abandon some quests",
+			},
+			{ "future", attention, "Quest status unknown · /qwf to refresh", "Quest status unknown", "/qwf" },
 		}
 		for _, case in ipairs(cases) do
+			local reason, severity, label, title, fix = unpack(case)
 			QuestWithFriends.Panel.show(
 				{ group(nil) },
 				false,
 				true,
 				nil,
 				nil,
-				{ { player = "Julia", reason = case[1] } }
+				{ { player = "Julia", reason = reason } }
 			)
 			assert.are.equal("Party status incomplete", panel.status.text)
-			assert.are.equal("Julia: " .. case[2], plain(fontStrings[4].text))
+			local row = fontStrings[4]
+			assert.are.equal("Julia: " .. label, plain(row.text))
+			assert.same(severity[1], row.color)
+			assert.are.equal(severity[2], row.icon.texture)
+			assert.same(severity[1], row.icon.color)
+			assert.is_true(row.icon.desaturated)
+			assert.is_true(row.icon.shown)
 			assert.are.equal("Errand", fontStrings[5].text)
+			local hover = row.noticeHover
+			assert.is_true(hover.shown)
+			hover.OnEnter(hover)
+			assert.is_true(GameTooltip.shown)
+			assert.is_true(GameTooltip:IsOwned(hover))
+			assert.are.equal(title, GameTooltip.text)
+			assert.is_not_nil(GameTooltip.line:find(fix, 1, true), reason)
+			hover.OnLeave(hover)
+			assert.is_false(GameTooltip.shown)
 		end
+	end)
+
+	it("covers wrapped notices with a hover area that leaves clicks alone and addresses you directly", function()
+		loadPanel()
+		QuestWithFriendsDB.panelSize = { width = 300, height = 360 }
+		QuestWithFriends.Panel.show({ group(nil) }, false, true, nil, nil, {
+			{ player = "You", reason = "oversized" },
+			{ player = "Julia", reason = "native" },
+		})
+		local first, second = fontStrings[4], fontStrings[5]
+		assert.is_true(second:GetStringHeight() > 15)
+		assert.same({ panel, "TOPLEFT", 23, first.points.TOPLEFT[2] }, first.noticeHover.points.TOPLEFT)
+		assert.are.equal(second.points.TOPLEFT[2], second.noticeHover.points.TOPLEFT[4])
+		assert.are.equal(second.width + 18, second.noticeHover.width)
+		assert.is_true(second.noticeHover.height >= second:GetStringHeight())
+		assert.is_true(first.noticeHover.mouseEnabled)
+		assert.is_false(first.noticeHover.mouseClickEnabled)
+		first.noticeHover.OnEnter(first.noticeHover)
+		assert.are.equal(
+			"Your quest log is too large to share with the party. Abandon some quests until it fits.",
+			GameTooltip.line
+		)
 	end)
 
 	it("clears icons, styling and actions when warning rows become quest headings", function()
@@ -1650,7 +1722,17 @@ describe("Quest With Friends panel", function()
 		assert.is_true(row.wordWrap)
 		row.toggleButton.OnClick()
 		assert.is_true(QuestWithFriendsDB.collapsedQuests[42])
+		local notice = fontStrings[4]
+		notice.noticeHover.OnEnter(notice.noticeHover)
+		assert.is_true(GameTooltip.shown)
 		QuestWithFriends.Panel.show({ group(43) }, true, true)
+		assert.is_false(GameTooltip.shown)
+		assert.is_false(notice.noticeHover.shown)
+		notice.toggleButton.OnEnter(notice.toggleButton)
+		assert.are.equal("Errand", GameTooltip.text)
+		assert.is_true(GameTooltip:IsOwned(notice.toggleButton))
+		notice.toggleButton.OnLeave(notice.toggleButton)
+		assert.is_false(GameTooltip.shown)
 		assert.is_false(fontStrings[4].collapsed)
 		assert.are.equal("Julia: Missing", plain(row.text))
 		assert.is_false(row.toggleButton.shown)

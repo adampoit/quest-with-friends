@@ -59,11 +59,23 @@ local members = {
 		},
 	},
 }
+-- One notice per severity, limited to states that keep a snapshot so the sample comparison stays plausible.
+local sampleNotices = {
+	{ player = "You", reason = "oversized" },
+	{ player = "Alex", reason = "refreshing" },
+	{ player = "Sam", reason = "stale" },
+}
 local syncedMembers = { { name = "Alex", quests = mine }, { name = "Sam", quests = mine } }
 
 function QWF.Preview.compare(zoneFilter, professions, classes, scenario, progressMode)
 	local roster = scenario == "synced" and syncedMembers or members
 	local groups, complete, notices, indices = QWF.Core.compare(mine, roster, zoneFilter and 1 or nil, progressMode)
+	if scenario == "notices" then
+		complete = false
+		for _, notice in ipairs(sampleNotices) do
+			notices[#notices + 1] = { player = notice.player, reason = notice.reason }
+		end
+	end
 	local visible = {}
 	for _, group in ipairs(groups) do
 		local category = mine[group.questID] and mine[group.questID].category
