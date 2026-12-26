@@ -33,7 +33,7 @@ The Missing Scout
   ? Julia: Ready to turn in
 ```
 
-Row icons use WoW's quest symbols in their original gold: **!** for missing and **?** for ready to turn in. Completed players show a checkmark and in-progress players a bullet. Connection notices use an information icon, never a quest symbol.
+Row icons use WoW's quest symbols in their original gold: **!** for missing and **?** for ready to turn in. Completed players show a checkmark and in-progress players a bullet. Connection notices use an information or warning icon, never a quest symbol.
 
 Each row shows the player's name in a neutral color and the text after it in its status color, so names scan separately from status. **You** uses a brighter neutral than other names. This applies to quest rows, connection notices, the ignored view and muted informational rows. Class colors are not used because they would compete with status colors.
 
@@ -52,7 +52,7 @@ Width and a maximum-height ceiling are user-controlled; fonts and controls follo
 
 While solo, **Preview appearance** in addon settings or `/qwf preview` shows plausible sample differences through the same panel. Filters, heading toggles, scrolling and unlocked layout controls work normally; sample sharing is disabled. The brighter, title-case addon heading leads the panel; live synchronization status remains prominent in the header, while preview shows the scope directly beneath the heading. The muted **Preview · Sample party data** notice sits beside **End preview** in the pinned bottom-left footer, distinguishing samples from live data and keeping both clear of the bottom-right resize handle. The notice wraps at narrow widths, with footer space reserved for all its lines. Preview is session-only and ends on joining a group or reloading. Sample quests never enter synchronization or saved collapse preferences.
 
-A hidden **Screenshot tools** section in addon settings offers quest-difference, collapsed-heading and party-in-sync scenarios. A maintainer slash command reveals or hides the section without changing the active view. Scenario buttons close settings and reuse isolated samples with the live header/status and no preview footer. Samples demonstrate multiple remaining objectives and progress alongside ready/completed friends. Share buttons look live but remain inert. Tool visibility and sample views are session-only; sample views end on joining a group or reloading, and normal appearance preview remains clearly labeled. Use [tools/capture_preview.sh](tools/capture_preview.sh) for promotional captures; `--help` lists the available options.
+A hidden **Screenshot tools** section in addon settings offers quest-difference, collapsed-heading, party-in-sync and connection-notice scenarios. The connection-notice scenario shows one notice of each severity. A maintainer slash command reveals or hides the section without changing the active view. Scenario buttons close settings and reuse isolated samples with the live header/status and no preview footer. Samples demonstrate multiple remaining objectives and progress alongside ready/completed friends. Share buttons look live but remain inert. Tool visibility and sample views are session-only; sample views end on joining a group or reloading, and normal appearance preview remains clearly labeled. Use [tools/capture_preview.sh](tools/capture_preview.sh) for promotional captures; `--help` lists the available options.
 
 ### Focus the view
 
@@ -102,7 +102,15 @@ For shareable quests, a missing member below the listed minimum shows their curr
 
 ### Show connection health
 
-Connection notices appear separately above quest groups. Distinguish offline members, addon detection, waiting for a snapshot, explicit refreshing, stale data and protocol incompatibility. Routine updates with a healthy cached snapshot retain the last-known comparison and header, with a muted **Updating** indicator beside the scope; its tooltip explains that the comparison uses the last complete snapshots. Reserve the indicator's space even while idle so updates do not reflow the panel. Initial loading, explicit refreshes, roster/reconnect recovery and stalled or invalid transfers keep prominent notices. Keep the last comparison visible during recovery or disconnection, with a clear status. Offline members keep party status incomplete; syncing resumes automatically when they reconnect. `/qwf` requests a fresh comparison for online members.
+Connection notices appear separately above quest groups. Distinguish offline members, addon detection, waiting for a snapshot, explicit refreshing, stale data, oversized quest logs and protocol incompatibility. Each notice has one of three severities:
+
+- **Informational** (waiting for a snapshot, refreshing, limited Blizzard data, offline): muted text and a muted information icon.
+- **Attention** (stale data, addon not detected, unrecognized status): default text color and a neutral warning icon.
+- **Action needed** (incompatible addon, oversized quest log): soft red text and warning icon, distinct from the gold used for missing quests.
+
+Hovering a notice shows a tooltip that explains the state and the fix, such as typing `/qwf`, updating the addon or abandoning quests, or says that no action is needed. Notices never capture clicks.
+
+Routine updates with a healthy cached snapshot retain the last-known comparison and header, with a muted **Updating** indicator beside the scope; its tooltip explains that the comparison uses the last complete snapshots. Reserve the indicator's space even while idle so updates do not reflow the panel. Initial loading, explicit refreshes, roster/reconnect recovery and stalled or invalid transfers keep prominent notices. Keep the last comparison visible during recovery or disconnection, with a clear status. Offline members keep party status incomplete; syncing resumes automatically when they reconnect. `/qwf` requests a fresh comparison for online members.
 
 ### Limited native quest data
 

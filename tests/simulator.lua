@@ -501,8 +501,8 @@ if QuestWithFriends.isDevelopment then
 		assertNativeSettingRows(visible)
 		SlashCmdList.QUESTWITHFRIENDS("screenshot")
 		assertTrue(header:ShouldShow())
-		-- Header plus the five screenshot buttons appear only while tools are revealed.
-		assertEquals(#NATIVE_SETTING_NAMES + 5, provider:GetSize())
+		-- Header plus the six screenshot buttons appear only while tools are revealed.
+		assertEquals(#NATIVE_SETTING_NAMES + 6, provider:GetSize())
 		assertFalse(QuestWithFriendsPanel:IsShown())
 		SlashCmdList.QUESTWITHFRIENDS("screenshot")
 		assertFalse(header:ShouldShow())
@@ -571,6 +571,25 @@ if QuestWithFriends.isDevelopment then
 			assertEquals("Party in sync", panel.status:GetText())
 			chooseFilter("Current zone only")
 			assertEquals("Party in sync", panel.status:GetText())
+			chooseScreenshotScenario("Connection notices")
+			assertEquals("Party status incomplete", panel.status:GetText())
+			assertContains(panelTexts(), "You: Quest log too large to share · status unknown")
+			assertContains(panelTexts(), "Alex: Refreshing · showing last snapshot")
+			assertContains(panelTexts(), "Sam: Quest data stale · /qwf to refresh")
+			local hover
+			for _, region in ipairs(panelRegions()) do
+				if region.noticeHover and region.noticeHover:IsShown() then
+					hover = hover or region.noticeHover
+				end
+			end
+			assertNotNil(hover)
+			assertTrue(hover:IsMouseMotionEnabled())
+			assertFalse(hover:IsMouseClickEnabled())
+			hover:GetScript("OnEnter")(hover)
+			assertTrue(GameTooltip:IsOwned(hover))
+			chooseScreenshotScenario("Quest differences")
+			assertFalse(hover:IsShown())
+			assertFalse(GameTooltip:IsOwned(hover) and GameTooltip:IsShown())
 			chooseScreenshotScenario("Screenshot view")
 			assertFalse(panel:IsShown())
 			chooseScreenshotScenario("Quest differences")
