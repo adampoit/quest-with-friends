@@ -31,7 +31,7 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ inputs.ref || github.sha }}
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - name: Load the development shell
         run: lua -v && busted --version && python3 --version
       - name: Run Lua unit tests
