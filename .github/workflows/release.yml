@@ -77,7 +77,7 @@ jobs:
         run: |
           printf '%s\n' "$RELEASE_PLAN" > plan.json
           python3 automation/tools/prepare_release.py build candidate plan.json dist > release-plan.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-package
           path: |
@@ -97,7 +97,7 @@ jobs:
           ref: ${{ needs.validate.outputs.automation_sha }}
           persist-credentials: false
           path: automation
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: release-package
       - name: Create or resume draft without replacing reviewed assets

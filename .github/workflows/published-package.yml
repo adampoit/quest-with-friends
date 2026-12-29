@@ -49,7 +49,7 @@ jobs:
           python3 automation/tools/prepare_release.py verify \
             "dist/QuestWithFriends-${RELEASE_TAG#v}.zip" release-plan.json release.json > verified.json
           jq -r 'to_entries[] | "\(.key)=\(.value)"' verified.json >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: published-package
           path: |
